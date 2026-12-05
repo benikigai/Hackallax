@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" font-family="Helvetica, Arial, sans-serif">
+<rect width="960" height="520" fill="#ffffff"/>
+<text x="480" y="40" text-anchor="middle" font-size="24" font-weight="700" fill="#1f2328">How the team works: Notion is what we see, GitHub is what we build</text>
+<rect x="30" y="70" width="400" height="400" rx="14" fill="#f4f1ea" stroke="#37352f" stroke-width="2"/>
+<text x="230" y="105" text-anchor="middle" font-size="22" font-weight="700" fill="#37352f">NOTION (visual)</text>
+<g font-size="16" fill="#37352f">
+<rect x="55" y="125" width="350" height="44" rx="8" fill="#fff" stroke="#c9c3b5"/><text x="70" y="153">Inventory: tools, materials, equipment, test gear</text>
+<rect x="55" y="179" width="350" height="44" rx="8" fill="#fff" stroke="#c9c3b5"/><text x="70" y="207">Ideas board: pitch, vote, lock one</text>
+<rect x="55" y="233" width="350" height="44" rx="8" fill="#fff" stroke="#c9c3b5"/><text x="70" y="261">Build log: photo first, one line what changed</text>
+<rect x="55" y="287" width="350" height="44" rx="8" fill="#fff" stroke="#c9c3b5"/><text x="70" y="315">Demo and judging: script, shot list</text>
+<rect x="55" y="341" width="350" height="44" rx="8" fill="#fff" stroke="#c9c3b5"/><text x="70" y="369">Decisions and blockers</text>
+<rect x="55" y="395" width="350" height="44" rx="8" fill="#fff" stroke="#c9c3b5"/><text x="70" y="423">Team roster and event info</text>
+</g>
+<rect x="530" y="70" width="400" height="400" rx="14" fill="#eef4ff" stroke="#0969da" stroke-width="2"/>
+<text x="730" y="105" text-anchor="middle" font-size="22" font-weight="700" fill="#0969da">GITHUB (code)</text>
+<g font-size="16" fill="#1f2328">
+<rect x="555" y="125" width="350" height="44" rx="8" fill="#fff" stroke="#b6cdf0"/><text x="570" y="153">Issues = task board (one card, one owner)</text>
+<rect x="555" y="179" width="350" height="44" rx="8" fill="#fff" stroke="#b6cdf0"/><text x="570" y="207">firmware/  software/  cad/</text>
+<rect x="555" y="233" width="350" height="44" rx="8" fill="#fff" stroke="#b6cdf0"/><text x="570" y="261">data/  (every measured number, CSV)</text>
+<rect x="555" y="287" width="350" height="44" rx="8" fill="#fff" stroke="#b6cdf0"/><text x="570" y="315">docs/  media/  inventory photos</text>
+<rect x="555" y="341" width="350" height="44" rx="8" fill="#fff" stroke="#b6cdf0"/><text x="570" y="369">Branch per card, PR closes the issue</text>
+<rect x="555" y="395" width="350" height="44" rx="8" fill="#fff" stroke="#b6cdf0"/><text x="570" y="423">README = judges' front door</text>
+</g>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#57606a"/></marker></defs>
+<g stroke="#57606a" stroke-width="2" fill="none" marker-end="url(#a)"><path d="M432 230 L528 230"/><path d="M528 330 L432 330"/></g>
+<text x="480" y="220" text-anchor="middle" font-size="13" fill="#57606a">idea locked = cards</text>
+<text x="480" y="352" text-anchor="middle" font-size="13" fill="#57606a">links + photos</text>
+<text x="480" y="500" text-anchor="middle" font-size="15" fill="#57606a">Rule: if it's a number, it goes in GitHub. If it's a picture or a decision, it goes in Notion.</text>
+</svg>
