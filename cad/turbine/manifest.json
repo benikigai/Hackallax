@@ -4,16 +4,16 @@
   "rpm": 45000.0,
   "nozzles": 4,
   "throat_d_mm": 2.1,
-  "mdot_g_s": 14.51,
-  "plenum_psig": 61.0,
+  "mdot_g_s": 13.44,
+  "plenum_psig": 55.4,
   "u_mean_m_s": 75.4,
-  "peak_W": 684.9,
-  "E30_J": 20070
+  "peak_W": 613.2,
+  "E30_J": 18148
  },
  "blade_angles_deg": {
-  "rotor1": 24.2,
-  "rotor2": 52.9,
-  "stator_in": 32.4,
+  "rotor1": 24.3,
+  "rotor2": 54.3,
+  "stator_in": 32.8,
   "stator_out": 25.0
  },
  "shaft_d_mm": 6.0,
@@ -22,7 +22,7 @@
   19.0,
   6.0
  ],
- "blade_beta_deg": 24.2,
+ "blade_beta_deg": 24.3,
  "parts": {
   "inlet-cap": {
    "kind": "",

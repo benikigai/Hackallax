@@ -29,7 +29,7 @@ T0 = 293.0
 
 # ---- supply (organizer, Discord 12:25 PM Dec 5) -------------------------------------------------
 P_TANK0_PSIG = 200.0
-P_REG_PSIG = 120.0
+P_REG_PSIG = 110.0                 # organizer, confirmed to Ben 12:54 PM (Discord post said 120)
 V_TANK = 15 * 3.785e-3              # m3
 MDOT_COMP = 4.0 * 0.000578          # 5 SCFM @ 90 psi nameplate, less at 150-200 psi (GUESS)
 N_POLY = 1.2                        # tank blowdown polytropic index (1.0 isothermal, 1.4 adiabatic)
@@ -221,7 +221,7 @@ def main():
     p_reg = P_REG_PSIG * PSI + P_AMB
     print(f"hose fL/D + K = {HOSE_FLD:.1f}")
     m_open, _ = operating_point(p_reg, 1e-3)
-    print(f"hose-only (open end) mdot at 120 psig regulated: {m_open*1e3:.1f} g/s = {m_open/0.000578:.0f} SCFM")
+    print(f"hose-only (open end) mdot at {P_REG_PSIG:.0f} psig regulated: {m_open*1e3:.1f} g/s = {m_open/0.000578:.0f} SCFM")
     design = {"inputs": dict(P_TANK0_PSIG=P_TANK0_PSIG, P_REG_PSIG=P_REG_PSIG, V_TANK_L=round(V_TANK * 1e3, 1), HOSE_FLD=round(HOSE_FLD, 1),
                              K_MINOR=K_MINOR, N_POLY=N_POLY, ALPHA_DEG=ALPHA_DEG, PHI=PHI, PSI_ROW=PSI_ROW, CD=CD,
                              R_MEAN_mm=R_MEAN * 1e3, MECH_LOSS_W=MECH_LOSS_W, GEAR_ETA=GEAR_ETA, GEN_RPM=GEN_RPM)}
