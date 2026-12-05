@@ -37,6 +37,38 @@ How to read it. Power on an impulse wheel climbs with blade speed until U/c1 rea
 
 The enclosure is six 76 mm discs stacked along the shaft and clamped by 4 M4 bolts. Inside, the two rotors and the spacer ride on the 6 mm shaft between two 626 bearings. The rotor hubs bear on the bearings' inner races, so nothing else locates them axially and there are no e-clips. Regenerate with `python3 tools/render_turbine_exploded.py`. The half-section in `cad/turbine/section-2stage.png` shows the same stack in 2D with dimensions.
 
+## Build plan: hand-in, print order, simulation checklist
+
+![Build plan](build-plan.png)
+
+**What we hand in Sunday 2 PM:**
+- the 1-min public demo video (film tonight's spin tests)
+- the public repo (Ben flips it just before submitting)
+- CAD (`cad/turbine/step/`, ready)
+- photos of the parts made here (start now, keep the timestamps)
+- the project description and engineering approach (this doc, plus test numbers)
+- a schematic (generator to load resistor to scope, not drawn yet)
+- the motor, ready for the 3 PM live test
+
+**Print order:**
+1. `plate-1-fastfail` and `plate-1b-fixtures` on two printers at once.
+2. `plate-3-rotors`
+3. `plate-2-stack`
+4. `plate-4-gears`
+5. SLS rotors only once the geometry is proven.
+
+Rotors print hub down with supports under the 0.5 mm step (Rev B will remove that step).
+
+**Why we can call it optimized:** each design choice has a model sweep behind it and a bench test that checks it.
+
+| Choice | Model behind it | Bench test that checks it |
+|---|---|---|
+| Nozzle area | Sweep against the hose | Plenum gauge |
+| Stage count | Variants A, B and C | 1-stage run, then 2-stage run |
+| Speed | Power-vs-rpm curve | Load sweep with resistors |
+| Burst margin | Stress check | Shielded spin test to 1.2x speed |
+| Gear ratio | Needs the generator spec | Not yet |
+
 ## Design point (variant C)
 
 - Mean blade radius 16 mm, blade height 5 mm (hub 13.5, tip 18.5), axial chord 6 mm, 24 buckets per rotor
