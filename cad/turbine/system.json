@@ -1,0 +1,119 @@
+{
+ "clock_deg": 45.0,
+ "H": 70.0,
+ "Y_INT": 36.0,
+ "Y_OUT": 69.0,
+ "Z_G1": 51.0,
+ "Z_G2": 61.0,
+ "Z_FL": [
+  40.5,
+  48.5
+ ],
+ "Z_RP": [
+  72.0,
+  80.0
+ ],
+ "Z_GP": [
+  105.0,
+  111.0
+ ],
+ "Z_GEN": [
+  145.0,
+  151.0
+ ],
+ "Z_PIPE0": -18.0,
+ "shafts": {
+  "turbine": [
+   -6.2,
+   59.0
+  ],
+  "intermediate": [
+   42.5,
+   78.0
+  ],
+  "output": [
+   60.5,
+   133.0
+  ]
+ },
+ "bolt_len_mm": 92.0,
+ "parts": {
+  "bench-mount": {
+   "valid": true,
+   "size_mm": [
+    115.0,
+    180.0,
+    234.0
+   ],
+   "volume_cm3": 558.5,
+   "print_extents_mm": [
+    234.0,
+    180.0,
+    115.0
+   ]
+  },
+  "shaft-turbine-6x65": {
+   "valid": true,
+   "size_mm": [
+    6.0,
+    6.0,
+    65.2
+   ],
+   "volume_cm3": 1.8
+  },
+  "shaft-intermediate-6x36": {
+   "valid": true,
+   "size_mm": [
+    6.0,
+    6.0,
+    35.5
+   ],
+   "volume_cm3": 1.0
+  },
+  "shaft-output-6x73": {
+   "valid": true,
+   "size_mm": [
+    6.0,
+    6.0,
+    72.5
+   ],
+   "volume_cm3": 2.0
+  },
+  "burst-ring-4in-sch40": {
+   "valid": true,
+   "size_mm": [
+    114.3,
+    114.3,
+    50.0
+   ],
+   "volume_cm3": 102.1
+  },
+  "shield-pc-3mm": {
+   "valid": true,
+   "size_mm": [
+    140.0,
+    3.0,
+    120.0
+   ],
+   "volume_cm3": 50.4
+  },
+  "coupler-5x6": {
+   "valid": true,
+   "size_mm": [
+    19.0,
+    19.0,
+    25.0
+   ],
+   "volume_cm3": 7.1
+  },
+  "generator-placeholder": {
+   "valid": true,
+   "size_mm": [
+    36.0,
+    36.0,
+    60.0
+   ],
+   "volume_cm3": 46.2
+  }
+ }
+}

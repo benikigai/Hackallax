@@ -65,12 +65,17 @@ At 45-70k rpm the 626 runs at a lower bearing speed factor (n x dm) and less dra
 | Rotor 2 | 1 (+2 spare) | PLA 100% + CF wrap | 40 OD x 7, 24 blades at 54 deg |
 | Rotor spacer | 1 | PLA or brass tube | 9.5 OD x 6.2 ID x 7 |
 | Outlet plate | 1 | PLA | 76 OD x 8, 12 outlet vanes, rear bearing pocket |
-| Shaft | 1 (+2 gear) | steel rod | 6 x 60 turbine, 6 x ~40 gear shafts |
+| Shaft | 3 | steel rod | 6 x 65 turbine, 6 x 36 middle, 6 x 73 output |
 | 626 bearing | 2 (+4 gear) | off the shelf | 6 x 19 x 6 |
 | Pinion 12T | 2 | PETG or PLA | m1 herringbone, 14 OD x 8 |
 | Wheel 60T / 54T | 1 / 1 | PLA | 62 / 56 OD x 8 |
-| Spin / gear stand | 1-2 | PLA | 150 x 70 x 60, two 626 pockets |
-| M4 x 65 bolts | 4 | steel | + 4 nuts, 8 washers, 4 wave washers |
+| Bench mount | 1 | PLA, 15% infill | 234 x 180 x 115, flange, gear plates, generator bracket, clamp slots (`plate-5-mount`) |
+| Burst ring | 1 | steel | 4 in Sch 40 pipe, 50 long |
+| Shield | 1 | polycarbonate | 3 mm, 140 x 120 |
+| Shaft coupler | 1 | off the shelf | 5 to 6 mm (assumes a 5 mm generator shaft) |
+| C-clamps | 4 | off the shelf | bench hold-down |
+| Air fittings | 1 set | off the shelf | 1/4 NPT male nipple, plug matching their coupler, PTFE tape |
+| M4 threaded rod | 4 | steel | ~95 long, + nuts, washers, 4 wave washers |
 | O-ring | 1 | nitrile | 2.0 mm cord, ~52 ID, cap to nozzle plate |
 
 ![Assembly steps](assembly-steps.png)
@@ -97,7 +102,8 @@ One sheet per printed part, plan cut plus section A-A, in `docs/drawings/` (SVG 
 2. `plate-3-rotors`
 3. `plate-2-stack`
 4. `plate-4-gears`
-5. SLS rotors only once the geometry is proven.
+5. `plate-5-mount` (long print; replaces the spin / gear stand for the real run)
+6. SLS rotors only once the geometry is proven.
 
 Rotors print hub down with supports under the 0.5 mm step (Rev B will remove that step).
 
@@ -193,6 +199,22 @@ Jascha's `handoff/turbine-cfd/` (merged in PR 2) is a serious piece of work: Ope
 5. **Identical rotors.** Rotor 2 needs its own blade angle.
 6. **Stack preload loss in the cold.** Wave washers on the through-bolts.
 7. **Bearings over their rated speed.** Small 626s, degreased, a drop of light oil, 30 s runs only.
+
+## Bench mount, air hookup and animation
+
+![Final assembly](system-final.png)
+![Exploded](system-exploded.png)
+![Assembly sequence](assembly-sequence.png)
+![Air hookup and mount layout](system-layout.svg)
+
+- Shaft centre line 70 mm above the bench. Stack clocked 45 deg so the M4 rods sit on the diagonals.
+- Exhaust leaves radially through the 12 mm standoff gap between the outlet plate and the flange.
+- Middle shaft +36 mm and output shaft +69 mm sideways; output bearings live in the rear gear plate and bearing plate (a flange pocket would clash with the 60T).
+- Generator bracket is generic (22 mm pilot, slotted M3 on 25 mm square) until the generator is known.
+- Air: compressor, regulator 110 psig, 25 ft 1/4 in hose (theirs), their coupler (type TBD), our plug + 1/4 NPT male nipple with PTFE into the cap. Zip-tie the hose to the mount anchor.
+- Animation: `turbine-assembly.mp4` / `.gif` (44 s, real CAD, parts fly in with captions, then a cut-away with airflow). `turbine-assembly-anim.svg` is the lean looping version for Notion.
+- Rebuild: `tools/make_turbine_mount.py`, `tools/render_system.py`, `tools/render_system_layout.py`, `tools/animate_assembly.py`, `tools/render_anim_svg.py`.
+- Known caveat: about 30 mm of turbine shaft overhang from the rear bearing to the pinion.
 
 ## Files
 
