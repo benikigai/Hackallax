@@ -36,7 +36,7 @@ DESIGN_ALL = json.loads((OUT / "design.json").read_text())
 DESIGN = DESIGN_ALL["C_curtis_2row_45k"]     # recommended operating point; A and B use the same parts
 
 # ---------------------------------------------------------------- parameters (edit here)
-SHAFT_D = 6.0            # recommended; 8.0 also builds (bearing table below)
+SHAFT_D = 6.0            # LOCKED by the team Dec 5 (626 bearings everywhere). 8.0 still builds.
 BEARINGS = {6.0: ("626", 19.0, 6.0), 8.0: ("608", 22.0, 7.0)}   # name, OD, width
 FIT_BORE = 0.20          # FDM holes print small: +0.2 mm, then ream / sand to a light press
 FIT_POCKET = 0.15        # bearing pocket diametral allowance (press by hand, retain with CA)
@@ -340,8 +340,8 @@ def build():
         "spin-fixture-6mm": (make_spin_fixture(6.0), "PLA/PETG", (0, 0, 1)),
         "spin-fixture-8mm": (make_spin_fixture(8.0), "PLA/PETG", (0, 0, 1)),
         "gear-pinion-12t": (make_herringbone(12, 1.0, 8.0, SHAFT_D), "PETG/PLA, 2 off", (0, 0, 1)),
-        "gear-wheel-60t": (make_herringbone(60, 1.0, 8.0, 8.0), "PLA, stage 1 (5:1)", (0, 0, 1)),
-        "gear-wheel-54t": (make_herringbone(54, 1.0, 8.0, 8.0), "PLA, stage 2 (4.5:1)", (0, 0, 1)),
+        "gear-wheel-60t": (make_herringbone(60, 1.0, 8.0, SHAFT_D), "PLA, stage 1 (5:1)", (0, 0, 1)),
+        "gear-wheel-54t": (make_herringbone(54, 1.0, 8.0, SHAFT_D), "PLA, stage 2 (4.5:1)", (0, 0, 1)),
     }
     return parts
 
@@ -379,8 +379,8 @@ def write_3mf(path: Path, items, title: str):
 
 
 PLATES = {
-    "plate-1-fastfail": ["inlet-cap", "nozzle-plate", "test-rotor-6mm", "test-rotor-6mm", "test-rotor-8mm"],
-    "plate-1b-fixtures": ["spin-fixture-6mm", "spin-fixture-8mm"],
+    "plate-1-fastfail": ["inlet-cap", "nozzle-plate", "test-rotor-6mm", "test-rotor-6mm", "test-rotor-6mm"],
+    "plate-1b-fixtures": ["spin-fixture-6mm"],
     "plate-2-stack": ["rotor-ring-1", "stator-redirect", "rotor-ring-2", "exhaust-outlet-vanes-2stage", "exhaust-outlet-vanes-1stage", "rotor-spacer"],
     "plate-3-rotors": ["rotor-1", "rotor-1", "rotor-1", "rotor-2", "rotor-2", "rotor-2"],
     "plate-4-gears": ["gear-pinion-12t", "gear-pinion-12t", "gear-wheel-60t", "gear-wheel-54t"],

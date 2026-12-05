@@ -219,7 +219,7 @@
    "kind": "herringbone",
    "material": "PLA, stage 1 (5:1)",
    "valid": true,
-   "volume_cm3": 18.54,
+   "volume_cm3": 18.72,
    "size_mm": [
     62.0,
     62.0,
@@ -231,7 +231,7 @@
    "kind": "herringbone",
    "material": "PLA, stage 2 (4.5:1)",
    "valid": true,
-   "volume_cm3": 14.93,
+   "volume_cm3": 15.12,
    "size_mm": [
     56.0,
     56.0,

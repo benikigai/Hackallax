@@ -37,6 +37,46 @@ How to read it. Power on an impulse wheel climbs with blade speed until U/c1 rea
 
 The enclosure is six 76 mm discs stacked along the shaft and clamped by 4 M4 bolts. Inside, the two rotors and the spacer ride on the 6 mm shaft between two 626 bearings. The rotor hubs bear on the bearings' inner races, so nothing else locates them axially and there are no e-clips. Regenerate with `python3 tools/render_turbine_exploded.py`. The half-section in `cad/turbine/section-2stage.png` shows the same stack in 2D with dimensions.
 
+## Decisions
+
+- **Dec 5, 1:39 PM: 6 mm shaft locked (Ben).** 626 bearings (6 x 19 x 6) everywhere: turbine front and rear, spin fixture, and both gear shafts. All gear bores are 6 mm. 8 mm parts (test-rotor-8mm, spin-fixture-8mm) stay in the repo for reference only.
+- Variant C (2-row Curtis, 45k rpm, 22.5:1) is the recommendation. Test A first on the same parts.
+- Inlet is 4 discrete 2.1 mm nozzles (partial admission), not a full vane ring.
+
+### Why 6 mm over 8 mm
+
+![6 mm vs 8 mm shaft](shaft-6-vs-8.png)
+
+At 45-70k rpm the 626 runs at a lower bearing speed factor (n x dm) and less drag than the 608, and the 12T pinion keeps a 1.75 mm wall around a 6 mm bore versus 0.75 mm around 8 mm. Torque is only about 0.14 N m at the rotor, so stiffness is not the limit: critical speed is about 280k rpm on 6 mm.
+
+## Every part, and how it fits together
+
+![Parts sheet](parts-sheet.png)
+
+| Part | Qty | Material | Key dims |
+|---|---|---|---|
+| Inlet cap | 1 | PLA | 76 OD x 31, 1/4" NPT boss (drill 11.1, tap) |
+| Nozzle plate | 1 | PLA | 76 OD x 12, 4 x 2.1 mm nozzles at 20 deg, O-ring groove, front bearing pocket |
+| Rotor 1 | 1 (+2 spare) | PLA 100% + CF wrap | 40 OD (43 wrapped) x 7, 24 blades at 24 deg |
+| Rotor ring 1, 2 | 2 | PLA | 76 OD x 45 ID x 7 |
+| Redirect stator | 1 | PLA | 76 OD x 7, 20 vanes 33 deg in / 25 deg out |
+| Rotor 2 | 1 (+2 spare) | PLA 100% + CF wrap | 40 OD x 7, 24 blades at 54 deg |
+| Rotor spacer | 1 | PLA or brass tube | 9.5 OD x 6.2 ID x 7 |
+| Outlet plate | 1 | PLA | 76 OD x 8, 12 outlet vanes, rear bearing pocket |
+| Shaft | 1 (+2 gear) | steel rod | 6 x 60 turbine, 6 x ~40 gear shafts |
+| 626 bearing | 2 (+4 gear) | off the shelf | 6 x 19 x 6 |
+| Pinion 12T | 2 | PETG or PLA | m1 herringbone, 14 OD x 8 |
+| Wheel 60T / 54T | 1 / 1 | PLA | 62 / 56 OD x 8 |
+| Spin / gear stand | 1-2 | PLA | 150 x 70 x 60, two 626 pockets |
+| M4 x 65 bolts | 4 | steel | + 4 nuts, 8 washers, 4 wave washers |
+| O-ring | 1 | nitrile | 2.0 mm cord, ~52 ID, cap to nozzle plate |
+
+![Assembly steps](assembly-steps.png)
+
+### Engineering drawings
+
+One sheet per printed part, plan cut plus section A-A, in `docs/drawings/` (SVG and PNG): inlet-cap, nozzle-plate, rotor-1, rotor-ring-1, stator-redirect, rotor-2, rotor-spacer, exhaust-outlet-vanes-2stage, gear-pinion-12t, gear-wheel-60t, gear-wheel-54t, spin-fixture-6mm.
+
 ## Build plan: hand-in, print order, simulation checklist
 
 ![Build plan](build-plan.png)
