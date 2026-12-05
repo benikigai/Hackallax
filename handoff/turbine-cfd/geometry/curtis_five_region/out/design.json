@@ -1,0 +1,158 @@
+{
+ "matched_rotor2": false,
+ "n_blades_per_row": 24,
+ "pitch_mm_at_mean_radius": 5.995205980600523,
+ "D_mean_mm": 45.8,
+ "D_tip_mm": 50.8,
+ "nozzle_type": "converging-diverging passage (real geometric throat + diverging section), exit cut by vertical plane at x=chord",
+ "axial_chord_mm": {
+  "nozzle": 9.0,
+  "rotor1": 7.0,
+  "redirect": 7.0,
+  "rotor2": 7.0
+ },
+ "axial_gap_mm": 1.5,
+ "outlet_annulus_length_mm": 15.0,
+ "x_start_mm": {
+  "nozzle": 0.0,
+  "rotor1": 10.5,
+  "redirect": 19.0,
+  "rotor2": 27.5,
+  "outlet": 36.0
+ },
+ "x_end_outlet_mm": 51.0,
+ "heights_mm": {
+  "nozzle": 5.0,
+  "rotor1": 5.0,
+  "redirect": 6.820524304279321,
+  "rotor2": 17.884101943651228
+ },
+ "hub_dia_mm": {
+  "nozzle": 40.8,
+  "rotor1": 40.8,
+  "redirect": 37.158951391441356,
+  "rotor2": 15.031796112697542
+ },
+ "metal_angles_deg": {
+  "nozzle_in": 0.0,
+  "nozzle_exit": 70.0,
+  "rotor1_in": 62.80092324701586,
+  "rotor1_out": -62.80092324701586,
+  "redirect_in": -45.983823217250425,
+  "redirect_out": 45.983823217250425,
+  "rotor2_in": 62.80092324701586,
+  "rotor2_out": -62.80092324701586
+ },
+ "nozzle": {
+  "throat_width_target_mm": 0.6737813977573313,
+  "throat_width_measured_mm": 0.6737813977573316,
+  "exit_opening_mm": 1.7504812087518975,
+  "area_ratio_exit_over_throat": 2.597995751408901,
+  "throat_x_mm": 4.5,
+  "divergence": "smoothstep, mean half-angle ~6.8 deg"
+ },
+ "bucket": {
+  "rotor": {
+   "Rp": 3.935132207127077,
+   "Rs": 1.494821903486533,
+   "w": 2.440310303640544,
+   "y0": 0.6563350843117074,
+   "straight": false,
+   "passage_arc_gap_range_mm": [
+    2.4401254371146845,
+    2.4401254371146868
+   ],
+   "flat_edge_vertical_mm": 0.6563350843117074
+  },
+  "redirect": {
+   "Rp": 4.866899726405217,
+   "Rs": 1.0010622667264597,
+   "w": 3.8658374596787572,
+   "y0": 0.4317407511907223,
+   "straight": false,
+   "passage_arc_gap_range_mm": [
+    3.8656803484225017,
+    3.865680348422503
+   ]
+  },
+  "rotor2": {
+   "Rp": 3.935132207127077,
+   "Rs": 1.494821903486533,
+   "w": 2.440310303640544,
+   "y0": 0.6563350843117074,
+   "straight": false,
+   "passage_arc_gap_range_mm": [
+    2.4401254371146845,
+    2.4401254371146868
+   ]
+  }
+ },
+ "throat_min_distance_mm": {
+  "nozzle": 0.6737868705075233,
+  "rotor1": 2.4401252420257027,
+  "redirect": 3.8656803484224995,
+  "rotor2": 2.440125242025697
+ },
+ "continuity_needed_passage_width_mm": {
+  "nozzle_throat": 0.6737813977573313,
+  "rotor1_in": 2.3393833955648726,
+  "rotor1_out": 2.9536668735579212,
+  "redirect_in": 3.2916703305020376,
+  "redirect_out": 3.8658374596787572,
+  "rotor2_in": 2.1217587122970105,
+  "rotor2_out": 2.4403103036405445
+ },
+ "available_passage_width_mm": {
+  "rotor1": 2.440310303640544,
+  "redirect": 3.8658374596787572,
+  "rotor2": 2.440310303640544
+ },
+ "checks": {
+  "nozzle": {
+   "self_intersect": false,
+   "overlaps_neighbour": false,
+   "min_segment_mm": 0.02002035729371568,
+   "n_pts": 1162,
+   "blade_xmin": 0.0,
+   "blade_xmax": 9.0
+  },
+  "rotor1": {
+   "self_intersect": false,
+   "overlaps_neighbour": false,
+   "min_segment_mm": 0.036818141243917815,
+   "n_pts": 208,
+   "blade_xmin": 10.5,
+   "blade_xmax": 17.5
+  },
+  "redirect": {
+   "self_intersect": false,
+   "overlaps_neighbour": false,
+   "min_segment_mm": 0.03610688117126458,
+   "n_pts": 163,
+   "blade_xmin": 19.0,
+   "blade_xmax": 26.0
+  },
+  "rotor2": {
+   "self_intersect": false,
+   "overlaps_neighbour": false,
+   "min_segment_mm": 0.03681814124391609,
+   "n_pts": 208,
+   "blade_xmin": 27.5,
+   "blade_xmax": 34.5
+  }
+ },
+ "warnings": [
+  "rotor1_out: continuity needs 2.95 mm, bucket passage is 2.44 mm at height 5.00 mm",
+  "Rotor 2 incidence -62.8 deg vs rotor-1 metal angle: flow will not follow; work in mean-line is optimistic",
+  "Rotor 1 exit needs 6.1 mm height, kept at 5.0 mm"
+ ],
+ "meanline_summary": {
+  "mdot": 0.2497078917523125,
+  "W_total": 110129.71336645671,
+  "power_kW": 27.500258544024376,
+  "eta_ts": 0.7217410963757341,
+  "rotor2_incidence_deg": -62.81194946011054,
+  "U_over_c1": 0.27416701938606425
+ },
+ "csv_frame": "common x axial (x=0 nozzle LE); y local to each row (blade periodic by pitch); mean radius section, unwrapped"
+}
