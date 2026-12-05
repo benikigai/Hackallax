@@ -1,0 +1,82 @@
+{
+  "cells": 32098,
+  "checkMesh": {
+    "result": "Mesh OK",
+    "max_non_orthogonality_deg": 58.595595,
+    "avg_non_orthogonality_deg": 4.4165958,
+    "max_skewness": 1.6712003,
+    "max_aspect_ratio": 3.3636142,
+    "cyclic_pair": "cycLower/cycUpper matched (translational, 8.4638 mm)"
+  },
+  "meshing": "gmsh 4.14 (periodic mid-passage curves = camber +/- pitch/2, quad boundary layer on vane) -> gmshToFoam -> createPatch (cyclic)",
+  "turbulence_model": "kOmegaSST",
+  "solver_module": "shockFluid (foamRun -solver shockFluid, Kurganov flux, vanAlbada reconstruction)",
+  "end_time_s": 0.0007,
+  "solver_wall_clock_s": 4197.0,
+  "mass_flow": {
+    "window": "last 20 pct of run (t >= 5.600e-04 s)",
+    "inlet_kg_s_per_m": {
+      "mean": 7.5831547926009595,
+      "min": 7.50589528,
+      "max": 7.676665119999999
+    },
+    "outlet_kg_s_per_m": {
+      "mean": 7.608679831750917,
+      "min": 7.320538439999999,
+      "max": 7.96042993
+    },
+    "inlet_last10pct": {
+      "mean": 7.583027668340859,
+      "min": 7.50589528,
+      "max": 7.676665119999999
+    },
+    "outlet_last10pct": {
+      "mean": 7.626369879904063,
+      "min": 7.40593717,
+      "max": 7.96042993
+    },
+    "expected_kg_s_per_m": 7.667,
+    "full_annulus_implied_kg_s": 0.646737785698828,
+    "full_annulus_design_kg_s": 0.6516616767379401
+  },
+  "station2_mass_flux_weighted_averages": {
+    "p_Pa": 411717.9538405027,
+    "p_psia": 59.71464314703226,
+    "T_K": 215.8266924578753,
+    "Mach": 1.3342024118026272,
+    "speed_m_s": 388.35652370056414,
+    "Ux_m_s": 145.24288005836337,
+    "Uy_m_s": 358.1884898967987,
+    "flow_angle_deg_from_avg_components": 67.9277964134905,
+    "flow_angle_deg_mass_avg_of_local": 67.1961781267396,
+    "p0_Pa": 1193661.918223372,
+    "p0_psia": 173.12603159522112,
+    "n_samples": 1198,
+    "line_coverage_fraction": 1.0,
+    "local_angle_min_max_deg": [
+      55.52472839443642,
+      79.21693205303984
+    ],
+    "local_Mach_min_max": [
+      0.8384267634585773,
+      1.7442269808698339
+    ]
+  },
+  "station2_expected": {
+    "p_psia": 52.80710179511843,
+    "T_K": 203.32418936207483,
+    "Mach": 1.4850057424290284,
+    "speed_m_s": 424.4510614565496,
+    "Ux_m_s": 145.17081287410136,
+    "Uy_m_s": 398.85353033546573,
+    "angle_deg": 70.0
+  },
+  "field_extrema": {
+    "Ma_max": 1.7827430132438635,
+    "p_min_psia": 20.53287302221094,
+    "p_max_psia": 195.37870587752406,
+    "T_min_K": 176.34332,
+    "T_max_K": 295.81165
+  },
+  "wall_clock_note": "2675 s (0-0.4 ms, 6 procs) + 1522 s (0.4-0.7 ms continuation, 4 procs), shared loaded host"
+}

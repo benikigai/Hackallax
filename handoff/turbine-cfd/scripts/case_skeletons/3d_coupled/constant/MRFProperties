@@ -1,0 +1,29 @@
+FoamFile { format ascii; class dictionary; location "constant"; object MRFProperties; }
+MRF_R1
+{
+    cellZone R1;
+    origin (0 0 0);
+    axis (1 0 0);
+    omega 60000 [rpm];
+}
+MRF_R2
+{
+    cellZone R2;
+    origin (0 0 0);
+    axis (1 0 0);
+    omega 60000 [rpm];
+}
+MRF_R3
+{
+    cellZone R3;
+    origin (0 0 0);
+    axis (1 0 0);
+    omega 60000 [rpm];
+}
+MRF_R4
+{
+    cellZone R4;
+    origin (0 0 0);
+    axis (1 0 0);
+    omega 60000 [rpm];
+}

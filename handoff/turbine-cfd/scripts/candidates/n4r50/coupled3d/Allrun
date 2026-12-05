@@ -1,0 +1,7 @@
+#!/bin/bash
+# full pipeline (gate 1: python3 build_mesh.py cases/gate1 1 0.25 0.06 3 ; setup_case.py cases/gate1 1307936 293 690079 8)
+cd "$(dirname "$0")"
+python3 build_mesh.py cases/full_coarse 1234 0.35 0.1 2 0.55
+python3 setup_case.py cases/full_coarse 1307936 293 101353 8
+./run_case.sh $PWD/cases/full_coarse 8 500 1200   # (stop early by editing endTime once flow/torque flat)
+cd cases && python3 ../post.py full_coarse ../out full

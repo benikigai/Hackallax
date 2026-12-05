@@ -1,0 +1,112 @@
+{
+  "cells": 42626,
+  "checkMesh": {
+    "result": "Mesh OK",
+    "max_non_orthogonality_deg": 60.52736,
+    "avg_non_orthogonality_deg": 4.7184174,
+    "max_skewness": 1.9778886,
+    "max_aspect_ratio": 3.7032829,
+    "cyclic_pair": "cycLower/cycUpper translational, 7.1509 mm"
+  },
+  "meshing": "gmsh 4.14 (periodic mid-passage curves = camber +/- pitch/2, quad boundary layer on vane) -> gmshToFoam -> createPatch (cyclic)",
+  "turbulence_model": "kOmegaSST",
+  "solver_module": "shockFluid (foamRun -solver shockFluid, Kurganov flux, vanAlbada reconstruction)",
+  "end_time_s": 0.001,
+  "solver_wall_clock_s": 7086.0,
+  "mass_flow": {
+    "window": "last 20 pct of run (t >= 8.000e-04 s)",
+    "inlet_kg_s_per_m": {
+      "mean": 6.68617385743622,
+      "min": 6.34347816,
+      "max": 7.02743218
+    },
+    "outlet_kg_s_per_m": {
+      "mean": 6.676522483546633,
+      "min": 6.24243746,
+      "max": 7.195951269999999
+    },
+    "inlet_last10pct": {
+      "mean": 6.685720560280451,
+      "min": 6.34347816,
+      "max": 7.0209074
+    },
+    "outlet_last10pct": {
+      "mean": 6.691784595521139,
+      "min": 6.24243746,
+      "max": 7.195951269999999
+    },
+    "expected_kg_s_per_m": 6.3857
+  },
+  "station2_mass_flux_weighted_averages": {
+    "p_Pa": 964744.7810985497,
+    "p_psia": 139.9244064872119,
+    "T_K": 269.6427427335656,
+    "Mach": 0.6333026607433399,
+    "speed_m_s": 208.56591513336747,
+    "Ux_m_s": 74.90358109604263,
+    "Uy_m_s": 194.23785890441394,
+    "flow_angle_deg_from_avg_components": 68.91195799011523,
+    "flow_angle_deg_mass_avg_of_local": 68.79788588153106,
+    "p0_Pa": 1271703.4426363944,
+    "p0_psia": 184.44499822639065,
+    "n_samples": 1198,
+    "line_coverage_fraction": 1.0,
+    "local_angle_min_max_deg": [
+      62.461490092736106,
+      77.65431946353822
+    ],
+    "local_Mach_min_max": [
+      0.5053545888008413,
+      0.7799346592957284
+    ]
+  },
+  "station2_expected": {
+    "p_psia": 139.82,
+    "T_K": 270.92,
+    "Mach": 0.638,
+    "speed_m_s": 210.6,
+    "angle_deg": 70.0,
+    "note": "static p at exit = outlet BC target; mdot 6.386 kg/s/m"
+  },
+  "field_extrema": {
+    "Ma_max": 0.8153672472209862,
+    "p_min_psia": 103.05683869641817,
+    "p_max_psia": 215.64420616999266,
+    "T_min_K": 249.51655,
+    "T_max_K": 305.09353,
+    "Ma_max_location_mm": [
+      8.8661451,
+      13.310146
+    ],
+    "p_max_location_mm": [
+      -1.2453086999999998,
+      2.0030705999999996
+    ],
+    "p_min_location_mm": [
+      7.048036199999999,
+      5.5488288
+    ],
+    "supersonic_cells": 0
+  },
+  "p0_inlet_psia": 189.7000866020369,
+  "outlet_patch_mean_pressure_Pa": {
+    "mean_0.8_to_1.0ms": 969794.768909091,
+    "psia": 140.6568453259616,
+    "target_Pa": 963996,
+    "dev_pct": 0.6015345405054662,
+    "min": 962030.102,
+    "max": 976112.562,
+    "samples": "11 write times 0.8..1.0 ms"
+  },
+  "station2_note": "station-2 averages are from the final snapshot t=1.0 ms (acoustic ringing present), not time-averaged",
+  "models_BCs": {
+    "turbulence": "kOmegaSST, kqRWallFunction/omegaWallFunction/nutkWallFunction, alphatWallFunction",
+    "thermo": "hePsiThermo perfectGas eConst Cv717.5 mu1.8e-5 Pr0.71",
+    "inlet": "p: totalPressure p0=1307936; T: totalTemperature T0=293; U: directionMixed fixing flow axial (valueFraction (0 0 0 1 0 1)); k: intensity 5pct; omega: mixingLength 0.3mm",
+    "outlet": "p: waveTransmissive fieldInf=963996 lInf=0.005 (unchanged); U inletOutlet; T zeroGradient",
+    "vane": "noSlip wall",
+    "sides": "cyclic pair, empty front/back",
+    "numerics": "Kurganov flux, vanAlbada reconstruction, Euler ddt, maxCo 0.3 to 30us, 0.5 to 100us, 0.7 afterwards",
+    "init": "p=1.1e6, U=(80 0 0), T=285 uniform (a first attempt with p=963996, U=30 crashed with SIGFPE at 29 us)"
+  }
+}

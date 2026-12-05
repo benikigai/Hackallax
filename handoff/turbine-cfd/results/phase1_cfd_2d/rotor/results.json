@@ -1,0 +1,141 @@
+{
+  "cells": 42156,
+  "checkMesh": {
+    "result": "Mesh OK",
+    "max_non_orthogonality_deg": 46.60599,
+    "avg_non_orthogonality_deg": 6.0320692,
+    "max_skewness": 1.5682698,
+    "max_aspect_ratio": 2.6316489,
+    "cyclic_pair": "cycLower/cycUpper matched (translational, 6.2559 mm)"
+  },
+  "meshing": "gmsh -> gmshToFoam -> createPatch (cyclic); periodic curves = camber line -/+ pitch/2 extended along end tangents (+60/-60 deg); quad boundary layer (first cell 0.08 mm, 3 layers); 0.2 mm fillets on the two lower LE/TE corners of the blade (deviation from csv)",
+  "turbulence_model": "kOmegaSST",
+  "solver_module": "shockFluid (foamRun -solver shockFluid, Kurganov flux, vanAlbada reconstruction), perfect gas air, relative (blade) frame, no source terms",
+  "boundary_conditions": "inlet totalPressure 711500 Pa, totalTemperature 246.2 K, pressureDirectedInletVelocity dir (cos60.34,sin60.34); outlet waveTransmissive p=364100 Pa; blade noSlip wall + wall functions",
+  "end_time_s": 0.0004,
+  "solver_wall_clock_s": 4524.0,
+  "mass_flow": {
+    "window": "last 20 pct of run (t >= 3.200e-04 s)",
+    "inlet_kg_s_per_m": {
+      "mean": 4.2141140702428075,
+      "min": 4.19768366,
+      "max": 4.22153114,
+      "std": 0.004995740334795698
+    },
+    "outlet_kg_s_per_m": {
+      "mean": 4.199455297199789,
+      "min": 4.09942224,
+      "max": 4.27763077,
+      "std": 0.044073808877296984
+    },
+    "inlet_last10pct": {
+      "mean": 4.212311666906019,
+      "min": 4.2097449000000005,
+      "max": 4.2161781,
+      "std": 0.0019009918870383767
+    },
+    "outlet_last10pct": {
+      "mean": 4.233120989308342,
+      "min": 4.17343801,
+      "max": 4.27763077,
+      "std": 0.024163439501863056
+    },
+    "design_kg_s_per_m": 5.66695652173913,
+    "inlet_mean_20pct_before_that_window": 4.169933327783056,
+    "outlet_mean_20pct_before_that_window": 4.1700440802164165,
+    "full_rotor_implied_kg_s": 0.48293735917797576
+  },
+  "station2_x10p116mm_mass_flux_weighted_averages": {
+    "x_mm": 10.115510078340412,
+    "p_Pa": 383884.29548913304,
+    "p_psia": 55.677712135341835,
+    "T_K": 205.69376469598978,
+    "Mach_rel": 0.9834576233560801,
+    "speed_rel_m_s": 279.48066479333033,
+    "Ux_rel_m_s": 113.29802352212045,
+    "Uy_rel_m_s": 254.86401381939214,
+    "flow_angle_rel_deg_from_avg_components": 66.03279389460602,
+    "flow_angle_rel_deg_mass_avg_of_local": 66.35073787188013,
+    "p0_rel_Pa": 702442.9163455679,
+    "p0_rel_psia": 101.88073580338914,
+    "T0_rel_K": 246.3186815545657,
+    "n_samples": 1600,
+    "line_coverage_fraction": 1.0,
+    "local_angle_rel_min_max_deg": [
+      60.97875485342256,
+      73.9907724689055
+    ],
+    "local_Mach_rel_min_max": [
+      0.7151605176110997,
+      1.3830469344344987
+    ]
+  },
+  "station3_x19p116mm_mass_flux_weighted_averages": {
+    "x_mm": 19.115510078340414,
+    "p_Pa": 347886.3310354115,
+    "p_psia": 50.45664858607947,
+    "T_K": 210.30828696035644,
+    "Mach_rel": 0.9161921918661593,
+    "speed_rel_m_s": 264.8921337570356,
+    "Ux_rel_m_s": 127.93769502924795,
+    "Uy_rel_m_s": -231.63934409528798,
+    "flow_angle_rel_deg_from_avg_components": -61.08750696868653,
+    "flow_angle_rel_deg_mass_avg_of_local": -61.07756259946146,
+    "p0_rel_Pa": 614545.6811289507,
+    "p0_rel_psia": 89.13231911276216,
+    "T0_rel_K": 246.48791860585425,
+    "n_samples": 1600,
+    "line_coverage_fraction": 1.0,
+    "local_angle_rel_min_max_deg": [
+      -66.46385176883359,
+      -55.17099091936126
+    ],
+    "local_Mach_rel_min_max": [
+      0.2764333878083681,
+      1.0244676469274832
+    ],
+    "Uy_abs_m_s": -87.75440056087551,
+    "speed_abs_m_s_mass_avg_of_local": 160.0908388068734,
+    "speed_abs_m_s_from_avg_components": 155.1415116182495,
+    "flow_angle_abs_deg_from_avg_components": -34.446815692779595,
+    "flow_angle_abs_deg_mass_avg_of_local": -30.172784002359414,
+    "Mach_abs_mass_avg_of_local": 0.5538503039743592,
+    "Mach_abs_from_avg_components_and_avg_T": 0.5336971203572792
+  },
+  "design_intent": {
+    "p_psia_in_out": 52.81,
+    "speed_rel_m_s": 293.4,
+    "exit_rel_angle_deg": -60.34,
+    "inlet_rel_angle_deg": 60.34,
+    "mass_flow_kg_s_per_m": 5.66695652173913,
+    "M2_rel": 1.0265038466224472,
+    "abs_c3_m_s": 182.79535199757584,
+    "abs_alpha3_deg": -37.42295210143996,
+    "M3_abs": 0.6395369738839111
+  },
+  "static_pressure_drop_2_to_3_Pa": 35997.964453721535,
+  "blade_forces": {
+    "sign_convention": "force exerted by the fluid on the blade; +x axial (downstream), +y tangential = direction of rotor motion; N per metre of span",
+    "window": "last 20 pct of run",
+    "Fx_total_N_per_m": 180.91230476101344,
+    "Fy_total_N_per_m": 2042.6448782040748,
+    "Fx_pressure_N_per_m": 172.16409917629983,
+    "Fy_pressure_N_per_m": 2037.440988091845,
+    "Fx_viscous_N_per_m": 8.748205584713643,
+    "Fy_viscous_N_per_m": 5.203890112230139,
+    "Fy_total_std_N_per_m": 7.716975740406976,
+    "Fy_total_mean_prev_20pct_N_per_m": 2040.7388217210398,
+    "shaft_power_full_rotor_W": 33799.17194054377,
+    "power_formula": "Fy_per_m * 0.005 m * 23 blades * 143.88 m/s",
+    "design_power_W": 47813.9039426556,
+    "momentum_check_Fy_from_stations_N_per_m": 2043.0491035002883,
+    "momentum_check_Fx_from_stations_N_per_m": 163.71983580002043
+  },
+  "field_extrema": {
+    "Ma_rel_max": 1.885956976695439,
+    "p_min_psia": 9.298460844957988,
+    "p_max_psia": 112.08262452179243,
+    "T_min_K": 143.47421,
+    "T_max_K": 260.46378
+  }
+}

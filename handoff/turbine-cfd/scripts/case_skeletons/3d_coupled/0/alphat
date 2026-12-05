@@ -1,0 +1,11 @@
+FoamFile { format ascii; class volScalarField; location "0"; object alphat; }
+dimensions [dynamicDiffusivity];
+internalField uniform 0;
+boundaryField
+{
+    inlet { type calculated; value uniform 0; }
+    outlet { type calculated; value uniform 0; }
+    "(blade|hub|cas)_.*" { type compressible::alphatWallFunction; nut nut; value uniform 0; }
+    #includeEtc "caseDicts/setConstraintTypes"
+    nonCouple { type calculated; value uniform 0; }
+}

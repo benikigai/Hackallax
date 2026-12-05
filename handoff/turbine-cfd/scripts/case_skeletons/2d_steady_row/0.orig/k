@@ -1,0 +1,16 @@
+FoamFile
+{
+    format ascii;
+    class volScalarField;
+    location "0";
+    object k;
+}
+dimensions      [turbulentKineticEnergy];
+internalField   uniform 100;
+boundaryField
+{
+    inlet  { type turbulentKineticEnergy; intensity 0.05; value uniform 100; }
+    outlet { type inletOutlet; inletValue uniform 100; value uniform 100; }
+    vane   { type kqRWallFunction; value uniform 100; }
+    #includeEtc "caseDicts/setConstraintTypes"
+}

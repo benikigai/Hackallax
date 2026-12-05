@@ -1,0 +1,73 @@
+{
+  "cells": 42626,
+  "checkMesh": {
+    "result": "Mesh OK",
+    "max_non_orthogonality_deg": 60.52736,
+    "avg_non_orthogonality_deg": 4.7184174,
+    "max_skewness": 1.9778886,
+    "max_aspect_ratio": 3.7032829,
+    "cyclic_pair": "cycLower/cycUpper translational, 7.1509 mm"
+  },
+  "meshing": "gmsh 4.14 (periodic mid-passage curves = camber +/- pitch/2, quad boundary layer on vane) -> gmshToFoam -> createPatch (cyclic)",
+  "turbulence_model": "kOmegaSST",
+  "solver_module": "fluid (foamRun -solver fluid, steadyState, pressure-based SIMPLE-consistent, transonic no)",
+  "iterations": 1027,
+  "solver_wall_clock_s_incl_restart": 851.0,
+  "mass_flow": {
+    "inlet_kg_s_per_m": 6.756964699999999,
+    "outlet_kg_s_per_m": 6.75696352,
+    "imbalance_pct": 1.746346253734067e-05,
+    "last50_iter_inlet_min_max": [
+      6.75677387,
+      6.756964699999999
+    ],
+    "expected_kg_s_per_m": 6.3857
+  },
+  "station2_mass_flux_weighted_averages": {
+    "p_Pa": 963650.1066330347,
+    "p_psia": 139.76563737243166,
+    "T_K": 269.67925086017084,
+    "Mach": 0.6565267328040587,
+    "speed_m_s": 216.04154584264882,
+    "Ux_m_s": 76.22278852044532,
+    "Uy_m_s": 202.083145479226,
+    "flow_angle_deg_from_avg_components": 69.3342627443027,
+    "flow_angle_deg_mass_avg_of_local": 69.29010237927169,
+    "p0_Pa": 1288887.3631065958,
+    "p0_psia": 186.937315282699,
+    "n_samples": 1198,
+    "line_coverage_fraction": 1.0,
+    "local_angle_min_max_deg": [
+      67.52257974956993,
+      71.4145087363596
+    ],
+    "local_Mach_min_max": [
+      0.5319104753919329,
+      0.708622596142862
+    ]
+  },
+  "station2_expected": {
+    "p_psia": 139.82,
+    "T_K": 270.92,
+    "Mach": 0.638,
+    "speed_m_s": 210.6,
+    "angle_deg": 70.0,
+    "note": "static p at exit = outlet BC target; mdot 6.386 kg/s/m"
+  },
+  "field_extrema": {
+    "Ma_max": 0.7412637584577774,
+    "p_min_psia": 130.53998277241678,
+    "p_max_psia": 189.75449025977278,
+    "T_min_K": 264.10983,
+    "T_max_K": 292.95015
+  },
+  "solver_cpu_s": 360,
+  "final_initial_residuals": {
+    "Ux": 3.4e-06,
+    "h": 8.9e-06,
+    "p": 4.5e-06,
+    "omega": 1.8e-06,
+    "note": "all below 1e-5 residualControl at iter 1027"
+  },
+  "transient_source_results": "not available at time of writing (no nozzle/results.json)"
+}

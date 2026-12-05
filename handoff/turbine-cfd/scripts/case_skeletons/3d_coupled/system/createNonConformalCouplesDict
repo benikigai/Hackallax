@@ -1,0 +1,39 @@
+FoamFile { format ascii; class dictionary;  object createNonConformalCouplesDict; }
+nonConformalCouples
+{
+    if_N1_R1
+    {
+        patches (out_N1 in_R1);
+        transform none;
+    }
+    if_R1_N2
+    {
+        patches (out_R1 in_N2);
+        transform none;
+    }
+    if_N2_R2
+    {
+        patches (out_N2 in_R2);
+        transform none;
+    }
+    if_R2_N3
+    {
+        patches (out_R2 in_N3);
+        transform none;
+    }
+    if_N3_R3
+    {
+        patches (out_N3 in_R3);
+        transform none;
+    }
+    if_R3_N4
+    {
+        patches (out_R3 in_N4);
+        transform none;
+    }
+    if_N4_R4
+    {
+        patches (out_N4 in_R4);
+        transform none;
+    }
+}

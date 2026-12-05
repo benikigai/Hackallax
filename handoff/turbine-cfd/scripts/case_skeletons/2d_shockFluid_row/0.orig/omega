@@ -1,0 +1,16 @@
+FoamFile
+{
+    format ascii;
+    class volScalarField;
+    location "0";
+    object omega;
+}
+dimensions      [turbulentOmega];
+internalField   uniform 100000;
+boundaryField
+{
+    inlet  { type turbulentOmega; mixingLength 0.0003; value uniform 100000; }
+    outlet { type inletOutlet; inletValue uniform 100000; value uniform 100000; }
+    vane   { type omegaWallFunction; value uniform 100000; }
+    #includeEtc "caseDicts/setConstraintTypes"
+}

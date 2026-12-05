@@ -1,0 +1,102 @@
+{
+  "cells": 48866,
+  "checkMesh": {
+    "result": "Mesh OK",
+    "max_non_orthogonality_deg": 49.624612,
+    "avg_non_orthogonality_deg": 5.3778467,
+    "max_skewness": 1.8723128,
+    "max_aspect_ratio": 2.8987534,
+    "cyclic_pair": "cycLower/cycUpper matched (translational, 7.5729 mm)"
+  },
+  "meshing": "gmsh 4.14 (periodic mid-passage curves = camber +/- pitch/2, quad boundary layer on vane) -> gmshToFoam -> createPatch (cyclic)",
+  "turbulence_model": "kOmegaSST",
+  "solver_module": "shockFluid (foamRun -solver shockFluid, Kurganov flux, vanAlbada reconstruction)",
+  "end_time_s": 0.0004,
+  "solver_wall_clock_s": 2863.0,
+  "mass_flow": {
+    "window": "last 20 pct of run (t >= 3.200e-04 s)",
+    "inlet_kg_s_per_m": {
+      "mean": 6.693942608500742,
+      "min": 6.6683780399999995,
+      "max": 6.71149214
+    },
+    "outlet_kg_s_per_m": {
+      "mean": 6.772555212093023,
+      "min": 6.66015258,
+      "max": 6.8816745500000005
+    },
+    "inlet_last10pct": {
+      "mean": 6.705679423619329,
+      "min": 6.70082818,
+      "max": 6.71149214
+    },
+    "outlet_last10pct": {
+      "mean": 6.763486970295858,
+      "min": 6.66015258,
+      "max": 6.8563453899999995
+    },
+    "expected_kg_s_per_m": 6.86,
+    "full_annulus_implied_kg_s": 0.6433927451488373,
+    "full_annulus_design_kg_s": 0.6516616767379401,
+    "full_annulus_implied_from_inlet_kg_s": 0.6359245478075706
+  },
+  "station3_upstream_mass_flux_weighted_averages": {
+    "x_mm": 19.116,
+    "p_Pa": 368039.4015203597,
+    "p_psia": 53.37960446181928,
+    "T_K": 203.89442267139566,
+    "Mach": 0.6251238760722557,
+    "speed_m_s": 178.76858281986185,
+    "Ux_m_s": 142.5100300799678,
+    "Uy_m_s": -106.99164711047035,
+    "flow_angle_deg_from_avg_components": -36.89796619800896,
+    "flow_angle_deg_mass_avg_of_local": -36.880543455457556,
+    "p0_Pa": 479441.0082832787,
+    "p0_psia": 69.53704217324537,
+    "mass_flow_kg_s_per_m": 6.7034075447174954,
+    "n_samples": 1200,
+    "line_coverage_fraction": 1.0,
+    "local_Mach_min_max": [
+      0.5133319336561376,
+      0.7122365747232
+    ]
+  },
+  "station4_downstream_mass_flux_weighted_averages": {
+    "x_mm": 30.25,
+    "p_Pa": 175157.33639537345,
+    "p_psia": 25.404424897842443,
+    "T_K": 167.32652932813951,
+    "Mach": 1.2460620640339881,
+    "speed_m_s": 319.1619134968496,
+    "Ux_m_s": 256.72920219737694,
+    "Uy_m_s": 187.26079999268433,
+    "flow_angle_deg_from_avg_components": 36.10737839239076,
+    "flow_angle_deg_mass_avg_of_local": 35.34739920275624,
+    "p0_Pa": 448168.19226965844,
+    "p0_psia": 65.00130349331506,
+    "mass_flow_kg_s_per_m": 6.720286458066286,
+    "n_samples": 1200,
+    "line_coverage_fraction": 1.0,
+    "local_Mach_min_max": [
+      0.6024767324745648,
+      1.774653263526326
+    ]
+  },
+  "expected": {
+    "M4": 1.6717181945666229,
+    "alpha4_deg": 24.606976219506347,
+    "T4_K": 141.094627917218,
+    "p4_psia": 14.7,
+    "c4_m_s": 398.03684459436045,
+    "M3": 0.6395369738839111,
+    "alpha3_deg": -37.42295210143996,
+    "mass_flow_kg_s_per_m": 6.86
+  },
+  "field_extrema": {
+    "Ma_max": 1.8826960768409968,
+    "p_min_psia": 7.883987644524673,
+    "p_max_psia": 70.98883397921058,
+    "T_min_K": 128.42091,
+    "T_max_K": 222.97012
+  }
+}
