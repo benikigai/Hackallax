@@ -187,8 +187,9 @@ Jascha's `handoff/turbine-cfd/` (merged in PR 2) is a serious piece of work: Ope
 1. **Flow test, about 1 h print** (`plate-1-fastfail`: `inlet-cap` + `nozzle-plate`, plus 3 test rotors). Bolt the cap to the nozzle plate with the O-ring, tap the 1/4" NPT and the M5 port, put a gauge on the M5 port and open the valve at 110 psig. The model says about 55 psig in the plenum at 110 psig regulated. This single number calibrates the whole hose model. If it reads much lower, the fittings lose more than assumed: shrink the throats with a smaller drill.
 2. **CF wrap spin test** (`plate-1b-fixtures` + test rotors). Wrap 3 rotors, static-balance them, spin them in the 6 mm fixture with bench air inside the blast chamber. Measure rpm with a phone tachometer app or by audio pitch. Keep the best one.
 3. **Bearing drag.** Degrease a 626 and a 608 and compare spin-down times on the fixture. That confirms the 6 mm call.
-4. **Gear mesh** (`plate-4-gears`). Run the pinion and wheel on a drill for 30 s and feel for heat and backlash.
-5. **Single-stage stack** (`plate-2-stack` minus stator and ring 2), loaded, at reduced pressure in the blast chamber. Then add the stator and rotor 2.
+4. **Spline socket fit** (`cad/turbine/dyno-drive/socket-fit-test.stl`, about 1 h, floor down, no supports). Slide it onto the organizer hub: no rock, no force. Adjust the 0.25 mm clearance if it binds.
+5. **Gear mesh** (`cad/turbine/dyno-drive/gear-pinion-12t.stl` + `gear-wheel-240t-socket.stl`). Run the pinion and wheel on a drill for 30 s and feel for heat and backlash. Do **not** print `plate-4-gears`: those old 2-stage gears share one helix hand and will not mesh.
+6. **Single-stage stack** (`plate-2-stack` minus stator and ring 2), loaded, at reduced pressure in the blast chamber. Then add the stator and rotor 2.
 
 ## Ranked risks and what to change
 
