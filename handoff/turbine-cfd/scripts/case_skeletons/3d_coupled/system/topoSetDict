@@ -1,0 +1,116 @@
+FoamFile{format ascii;class dictionary;object topoSetDict;}
+actions
+(
+    {
+        name N1;
+        type cellSet;
+        action new;
+        source boxToCell;
+        box (-0.0001 -1 -1) (0.0171022 1 1);
+    }
+    {
+        name N1;
+        type cellZoneSet;
+        action new;
+        source setToCellZone;
+        set N1;
+    }
+    {
+        name R1;
+        type cellSet;
+        action new;
+        source boxToCell;
+        box (0.0171022 -1 -1) (0.0287382 1 1);
+    }
+    {
+        name R1;
+        type cellZoneSet;
+        action new;
+        source setToCellZone;
+        set R1;
+    }
+    {
+        name N2;
+        type cellSet;
+        action new;
+        source boxToCell;
+        box (0.0287382 -1 -1) (0.0413857 1 1);
+    }
+    {
+        name N2;
+        type cellZoneSet;
+        action new;
+        source setToCellZone;
+        set N2;
+    }
+    {
+        name R2;
+        type cellSet;
+        action new;
+        source boxToCell;
+        box (0.0413857 -1 -1) (0.055517 1 1);
+    }
+    {
+        name R2;
+        type cellZoneSet;
+        action new;
+        source setToCellZone;
+        set R2;
+    }
+    {
+        name N3;
+        type cellSet;
+        action new;
+        source boxToCell;
+        box (0.055517 -1 -1) (0.0706543 1 1);
+    }
+    {
+        name N3;
+        type cellZoneSet;
+        action new;
+        source setToCellZone;
+        set N3;
+    }
+    {
+        name R3;
+        type cellSet;
+        action new;
+        source boxToCell;
+        box (0.0706543 -1 -1) (0.0907803 1 1);
+    }
+    {
+        name R3;
+        type cellZoneSet;
+        action new;
+        source setToCellZone;
+        set R3;
+    }
+    {
+        name N4;
+        type cellSet;
+        action new;
+        source boxToCell;
+        box (0.0907803 -1 -1) (0.111908 1 1);
+    }
+    {
+        name N4;
+        type cellZoneSet;
+        action new;
+        source setToCellZone;
+        set N4;
+    }
+    {
+        name R4;
+        type cellSet;
+        action new;
+        source boxToCell;
+        box (0.111908 -1 -1) (0.132137 1 1);
+    }
+    {
+        name R4;
+        type cellZoneSet;
+        action new;
+        source setToCellZone;
+        set R4;
+    }
+);

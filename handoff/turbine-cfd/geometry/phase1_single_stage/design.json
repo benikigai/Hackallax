@@ -1,0 +1,108 @@
+{
+  "U_m_s": 143.88494353441249,
+  "D_mean_mm": 45.79999999999999,
+  "dh_total_J_kg": 152588.94625715454,
+  "p2_psia": 52.80710179511843,
+  "p4_psia": 14.7,
+  "T2_K": 203.32418936207483,
+  "c2_m_s": 424.4510614565496,
+  "M2": 1.4850057424290284,
+  "c2x_m_s": 145.17081287410136,
+  "c2y_m_s": 398.85353033546573,
+  "w2_m_s": 293.39997472026744,
+  "w2x_m_s": 145.17081287410136,
+  "w2y_m_s": 254.96858680105325,
+  "beta2_deg": 60.34422232605295,
+  "M2_rel": 1.0265038466224472,
+  "beta3_deg": -60.34422232605295,
+  "c3_m_s": 182.79535199757584,
+  "c3x_m_s": 145.17081287410136,
+  "c3y_m_s": -111.08364326664076,
+  "alpha3_deg": -37.42295210143996,
+  "M3": 0.6395369738839111,
+  "T03_K": 219.95641470399502,
+  "p03_psia": 69.53586665846842,
+  "T4_K": 141.094627917218,
+  "c4_m_s": 398.03684459436045,
+  "M4": 1.6717181945666229,
+  "alpha4_deg": 24.606976219506347,
+  "c4x_m_s": 361.8892944506526,
+  "c4y_m_s": 165.73915716161918,
+  "rho3": 6.239367120590853,
+  "rho4": 2.5029035415128233,
+  "on_over_sn": 0.29328364367353715,
+  "oo_over_so": 0.693235521772798,
+  "oo_over_so_crosscheck_cosalpha4_over_AR_M4": 0.6932355217727982,
+  "oo_so_crosscheck_diff_pct": 3.2030182809617264e-14,
+  "mass_flow_kg_s": 0.6516616767379401,
+  "specific_work_J_kg": 73372.28142983699,
+  "power_W": 47813.9039426556,
+  "efficiency_work_over_dh": 0.4808492569716316,
+  "pitch_mm": {
+    "nozzle": 8.463820207906618,
+    "rotor": 6.255867110191849,
+    "outlet_stator": 7.5728917649690795
+  },
+  "n_blades": {
+    "nozzle": 17,
+    "rotor": 23,
+    "outlet_stator": 19
+  },
+  "axial_chord_mm": {
+    "nozzle": 9.0,
+    "rotor": 7.0,
+    "outlet_stator": 8.0
+  },
+  "nozzle_throat_target_mm": 2.482300029972568,
+  "nozzle_throat_measured_mm": 2.4822880278597084,
+  "nozzle_throat_points_mm_global": [
+    [
+      8.11109680494695,
+      9.760876625307382
+    ],
+    [
+      6.043465163905813,
+      11.134431593345129
+    ]
+  ],
+  "outlet_stator_throat_target_mm": 5.249797574017265,
+  "outlet_stator_throat_measured_mm": 5.249797635102678,
+  "outlet_stator_throat_points_mm_global": [
+    [
+      28.05854358595569,
+      1.784577797400611
+    ],
+    [
+      25.448904888880275,
+      6.339812267793567
+    ]
+  ],
+  "nozzle_inlet_metal_deg": 0.0,
+  "nozzle_exit_metal_deg": 67.53012716770172,
+  "nozzle_tmax_frac": 0.18,
+  "outlet_stator_inlet_metal_deg": -37.42295210143996,
+  "outlet_stator_exit_metal_deg": 49.98795658349991,
+  "outlet_stator_tmax_frac": 0.15,
+  "rotor": {
+    "Rp_mm": 4.027554627041978,
+    "Rs_mm": 1.1822260930679365,
+    "channel_width_w_mm": 2.8453285339740413,
+    "arc_gap_min_mm": 2.8451293258304626,
+    "arc_gap_max_mm": 2.845129325830464,
+    "min_distance_between_neighbours_overall_mm": 2.845129309143179,
+    "flat_edge_height_mm": 0.5052668110612514
+  },
+  "global_x_offsets_mm": {
+    "nozzle": 0.0,
+    "rotor": 11.115510078340412,
+    "outlet_stator": 20.154282250205124
+  },
+  "stations_x_mm": {
+    "1": -2.0,
+    "2": 10.115510078340412,
+    "3": 19.115510078340414,
+    "4": 30.25002091445456
+  },
+  "csv_frame": "global: x=0 at nozzle camber LE; all rows at axial positions; y local to each row (y=0 at each row's camber/blade LE)",
+  "hand_check_mismatches_over_3pct": {}
+}

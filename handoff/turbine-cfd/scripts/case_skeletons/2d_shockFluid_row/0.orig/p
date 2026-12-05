@@ -1,0 +1,16 @@
+FoamFile
+{
+    format ascii;
+    class volScalarField;
+    location "0";
+    object p;
+}
+dimensions      [pressure];
+internalField   uniform 1300000;
+boundaryField
+{
+    inlet  { type totalPressure; rho none; psi psi; gamma 1.4; p0 uniform 1307937; value uniform 1307937; }
+    outlet { type waveTransmissive; field p; psi psi; gamma 1.4; fieldInf 364100; lInf 0.005; value uniform 364100; }
+    vane   { type zeroGradient; }
+    #includeEtc "caseDicts/setConstraintTypes"
+}

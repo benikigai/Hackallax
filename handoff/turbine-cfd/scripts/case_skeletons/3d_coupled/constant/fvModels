@@ -1,0 +1,133 @@
+FoamFile { format ascii; class dictionary; location "constant"; object fvModels; }
+rothalpy_R1
+{
+    type            coded;
+    cellZone        R1;
+    field           h;
+    name            rothalpy_R1;
+    codeInclude
+    #{
+        #include "fvcGrad.H"
+    #};
+    codeAddSup
+    #{
+    #};
+    codeAddAlphaRhoSup
+    #{
+    #};
+    codeAddRhoSup
+    #{
+        const volScalarField& pp = mesh().lookupObject<volScalarField>("p");
+        const volVectorField gradp(fvc::grad(pp));
+        const volVectorField& CC = mesh().C();
+        const scalarField& VV = mesh().V();
+        const labelList& cells = zone_.zone();
+        scalarField& src = eqn.source();
+        const scalar Om = 6283.185307;
+        forAll(cells, i)
+        {
+            const label c = cells[i];
+            const vector Ur(0, -Om*CC[c].z(), Om*CC[c].y());
+            src[c] += VV[c]*(Ur & gradp[c]);
+        }
+    #};
+}
+rothalpy_R2
+{
+    type            coded;
+    cellZone        R2;
+    field           h;
+    name            rothalpy_R2;
+    codeInclude
+    #{
+        #include "fvcGrad.H"
+    #};
+    codeAddSup
+    #{
+    #};
+    codeAddAlphaRhoSup
+    #{
+    #};
+    codeAddRhoSup
+    #{
+        const volScalarField& pp = mesh().lookupObject<volScalarField>("p");
+        const volVectorField gradp(fvc::grad(pp));
+        const volVectorField& CC = mesh().C();
+        const scalarField& VV = mesh().V();
+        const labelList& cells = zone_.zone();
+        scalarField& src = eqn.source();
+        const scalar Om = 6283.185307;
+        forAll(cells, i)
+        {
+            const label c = cells[i];
+            const vector Ur(0, -Om*CC[c].z(), Om*CC[c].y());
+            src[c] += VV[c]*(Ur & gradp[c]);
+        }
+    #};
+}
+rothalpy_R3
+{
+    type            coded;
+    cellZone        R3;
+    field           h;
+    name            rothalpy_R3;
+    codeInclude
+    #{
+        #include "fvcGrad.H"
+    #};
+    codeAddSup
+    #{
+    #};
+    codeAddAlphaRhoSup
+    #{
+    #};
+    codeAddRhoSup
+    #{
+        const volScalarField& pp = mesh().lookupObject<volScalarField>("p");
+        const volVectorField gradp(fvc::grad(pp));
+        const volVectorField& CC = mesh().C();
+        const scalarField& VV = mesh().V();
+        const labelList& cells = zone_.zone();
+        scalarField& src = eqn.source();
+        const scalar Om = 6283.185307;
+        forAll(cells, i)
+        {
+            const label c = cells[i];
+            const vector Ur(0, -Om*CC[c].z(), Om*CC[c].y());
+            src[c] += VV[c]*(Ur & gradp[c]);
+        }
+    #};
+}
+rothalpy_R4
+{
+    type            coded;
+    cellZone        R4;
+    field           h;
+    name            rothalpy_R4;
+    codeInclude
+    #{
+        #include "fvcGrad.H"
+    #};
+    codeAddSup
+    #{
+    #};
+    codeAddAlphaRhoSup
+    #{
+    #};
+    codeAddRhoSup
+    #{
+        const volScalarField& pp = mesh().lookupObject<volScalarField>("p");
+        const volVectorField gradp(fvc::grad(pp));
+        const volVectorField& CC = mesh().C();
+        const scalarField& VV = mesh().V();
+        const labelList& cells = zone_.zone();
+        scalarField& src = eqn.source();
+        const scalar Om = 6283.185307;
+        forAll(cells, i)
+        {
+            const label c = cells[i];
+            const vector Ur(0, -Om*CC[c].z(), Om*CC[c].y());
+            src[c] += VV[c]*(Ur & gradp[c]);
+        }
+    #};
+}

@@ -1,0 +1,170 @@
+{
+  "tag": "p152.60",
+  "p2_bc_psia": 152.6,
+  "design_p2_psia": 139.82,
+  "mdot_per_passage_kg_s_m": {
+    "nozzle": 6.143201739999999,
+    "rotor": 5.16107127,
+    "rotor_inlet": 5.16107817
+  },
+  "matched_total_kg_s_m": {
+    "21x_nozzle": 129.00723653999998,
+    "25x_rotor": 129.02678175,
+    "mismatch_pct": -0.015148180660573551,
+    "meanline_134.1": 134.1
+  },
+  "nozzle_station1_x-2mm": {
+    "x_mm": -2.0,
+    "p_Pa": 1283508.2830140216,
+    "p_psia": 186.15714564182923,
+    "T_K": 291.42535906578837,
+    "Ux": 56.11047918528952,
+    "Uy": 0.0055304631422798955,
+    "Mach": 0.16416320725836436,
+    "speed": 56.17447180601173,
+    "angle_deg": 0.0056472908515501005,
+    "p0_Pa": 1307939.830482688,
+    "T0_K": 292.9997343938099,
+    "coverage": 1.0,
+    "Mach_min_max": [
+      0.151964507958893,
+      0.17466174987636762
+    ]
+  },
+  "nozzle_station2_abs": {
+    "p_psia": 152.5578821383485,
+    "Mach": 0.5508228768530283,
+    "speed": 183.4485343997252,
+    "angle_deg": 69.24629249014245,
+    "T_K": 276.17785866312164,
+    "p0_Pa": 1293961.5719060763,
+    "T0_K": 292.99463724307594
+  },
+  "rotor_inlet_relative_from_nozzle_station2": {
+    "p0_rel": 1083221.0645189672,
+    "T0_rel": 278.50664840524746,
+    "dir": [
+      0.9501236791485926,
+      0.3118733626348073
+    ],
+    "M_rel": 0.20533156292623628,
+    "speed_rel": 68.39984350808669,
+    "angle_rel_deg": 18.17216434641805,
+    "design_beta2_deg": 33.53,
+    "incidence_deg_flow_minus_metal": -15.357835653581951
+  },
+  "rotor_station2_in_rotor_domain": {
+    "x_mm": 9.113913945720741,
+    "p_Pa": 1051273.8142001843,
+    "p_psia": 152.47438222988632,
+    "T_K": 276.07990006805517,
+    "Ux": 65.18668016623042,
+    "Uy": 21.367743612110488,
+    "Mach": 0.20656949864174623,
+    "speed": 68.79656218923861,
+    "angle_deg": 18.14878650394187,
+    "p0_Pa": 1083189.1457103477,
+    "T0_K": 278.44967345850563,
+    "coverage": 1.0,
+    "Mach_min_max": [
+      0.18045600550034993,
+      0.2269249785558599
+    ],
+    "Uy_abs": 171.53587245370255,
+    "speed_abs": 183.50438362488055,
+    "angle_abs_deg": 69.192319187029,
+    "Mach_abs": 0.5509650905177892,
+    "p0_abs_Pa": 1292587.6741575995,
+    "T0_abs_K": 292.86877503709206
+  },
+  "rotor_station3": {
+    "x_mm": 19.2596042749559,
+    "p_Pa": 689222.4257795003,
+    "p_psia": 99.96326567847139,
+    "T_K": 246.23830913675346,
+    "Ux": 88.7038920601683,
+    "Uy": -238.02307849857908,
+    "Mach": 0.807914390461473,
+    "speed": 254.03249886208306,
+    "angle_deg": -69.56112034331629,
+    "p0_Pa": 1060755.444377332,
+    "T0_K": 278.45918349031393,
+    "coverage": 1.0,
+    "Mach_min_max": [
+      0.6873670882038819,
+      0.85344214330457
+    ],
+    "Uy_abs": -87.85494965698705,
+    "speed_abs": 124.84739743324134,
+    "angle_abs_deg": -44.72450860328227,
+    "Mach_abs": 0.3969142736908582,
+    "p0_abs_Pa": 769504.8947374478,
+    "T0_abs_K": 254.10055047950806
+  },
+  "static_pressure_drop_Pa": {
+    "nozzle_(station1-station2)": 231658.75723546837,
+    "rotor_(station2_nozzle-station3_rotor)": 362627.09999905294,
+    "rotor_p3_rotor_domain_psia": 99.96326567847139
+  },
+  "degree_of_reaction": {
+    "enthalpy_based": 0.6625692443606622,
+    "pressure_drop_based": 0.6101896849548457,
+    "dh_nozzle_J_kg": 15316.114154478732,
+    "dh_rotor_J_kg": 30074.27749923684
+  },
+  "max_Mach": {
+    "nozzle_abs": 0.6174475848490079,
+    "rotor_rel": 0.9348713515527184,
+    "cells_supersonic_nozzle": 0,
+    "cells_supersonic_rotor": 0
+  },
+  "total_pressure_loss": {
+    "nozzle_Pa": 13974.428093923721,
+    "nozzle_pct_of_p01": 1.0684336308446118,
+    "nozzle_pct_of_dynamic(p01-p2)": 5.456917682360511,
+    "rotor_rel_Pa": 22465.620141635183,
+    "rotor_pct_of_p0rel_in": 2.0739644821818226,
+    "rotor_pct_of_(p0rel_in-p3)": 5.701953746213489
+  },
+  "forces_per_m_span_N": {
+    "Fy_tangential": 1339.0143109,
+    "Fx_axial": 2053.5120211,
+    "meanline_Fy": 1399.7
+  },
+  "stage_work_kJ_kg": 38.96037528657628,
+  "meanline_work_kJ_kg": 39.19,
+  "stage_work_from_Euler_kJ_kg": null,
+  "efficiency_total_to_static": {
+    "using_rotor_station3_p": 0.7914416846931668,
+    "using_p3_bc": 0.792842671513238
+  },
+  "rotor_total_state_exit_abs": {
+    "p0_abs_Pa": 769504.8947374478,
+    "T0_abs_K": 254.10055047950806,
+    "T0_drop_K": 38.89944952049194,
+    "work_from_T0_drop_kJ_kg": 39.07449704333416
+  },
+  "matching": {
+    "evaluations_p2_psia_mismatch_pct": [
+      [
+        150.0,
+        4.01
+      ],
+      [
+        156.0,
+        -5.29
+      ],
+      [
+        152.6,
+        0.04
+      ],
+      [
+        153.6,
+        -1.52
+      ]
+    ],
+    "method": "3-point bracket+secant, each solve warm-started; tol 1e-4 residual in loop, matched point repolished to 1e-5",
+    "approx_wall_clock_min": 55,
+    "processes": "<=4 serial foamRun"
+  }
+}

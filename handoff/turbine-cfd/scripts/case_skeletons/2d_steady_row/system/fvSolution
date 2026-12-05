@@ -1,0 +1,18 @@
+FoamFile { format ascii; class dictionary; location "system"; object fvSolution; }
+solvers
+{
+    p { solver GAMG; smoother DIC; tolerance 1e-8; relTol 0.01; }
+    "(U|k|omega|h)" { solver PBiCGStab; preconditioner DILU; tolerance 1e-10; relTol 0.1; }
+}
+PIMPLE
+{
+    nNonOrthogonalCorrectors 0;
+    transonic       no;
+    consistent      yes;
+    residualControl { p 1e-5; U 1e-5; h 1e-5; "(k|omega)" 1e-5; }
+}
+relaxationFactors
+{
+    fields { p 0.3; rho 0.05; }
+    equations { U 0.7; h 0.7; "(k|omega)" 0.7; }
+}

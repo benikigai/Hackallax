@@ -1,0 +1,139 @@
+{
+  "source": "explore/meanline.py machine(4,0.5,60000,70,'lossy',0.010), stage 1",
+  "pitch_mm": {
+    "nozzle": 6.103665726974454,
+    "rotor": 5.127079210658541
+  },
+  "n_blades": {
+    "nozzle": 21,
+    "rotor": 25
+  },
+  "axial_chord_mm": {
+    "nozzle": 8.0,
+    "rotor": 7.0
+  },
+  "metal_angles_deg": {
+    "nozzle_in": -34.374950991173485,
+    "nozzle_exit": 66.38699561357498,
+    "rotor_in": 31.114739697633535,
+    "rotor_exit": -62.676001489162445
+  },
+  "tmax_frac": {
+    "nozzle": 0.16,
+    "rotor": 0.14,
+    "nozzle_requested": 0.16,
+    "rotor_requested": 0.14
+  },
+  "o_over_s_rotor": 0.4203486554153446,
+  "o_over_s_rotor_continuity": 0.4203486554153446,
+  "throat_mm": {
+    "nozzle_target": 2.0875766267517752,
+    "nozzle_measured": 2.0875769782452225,
+    "rotor_target": 2.1551608524082844,
+    "rotor_measured": 2.155161054216239
+  },
+  "throat_points_mm_global": {
+    "nozzle": [
+      [
+        7.804557959301596,
+        6.336351831366209
+      ],
+      [
+        6.042724367506588,
+        7.45613754074196
+      ]
+    ],
+    "rotor": [
+      [
+        15.323479901405179,
+        -0.9122705288002052
+      ],
+      [
+        17.026810429142298,
+        0.4081022529888001
+      ]
+    ]
+  },
+  "stations_x_mm": {
+    "1": -2.044440717734968,
+    "2": 9.114533979874492,
+    "3": 19.248916691131438
+  },
+  "row_axial_gap_mm": 2.0,
+  "rotor_x_offset_mm": 10.137863560136868,
+  "D_mean_mm": 40.8,
+  "blade_height_mm": 10.0,
+  "admission_fraction_eps": 1.0,
+  "U_m_s": 128.17698026646354,
+  "mdot_machine_kg_s": 0.2321972811320697,
+  "cfd": {
+    "nozzle_case": {
+      "p0_Pa": 1307935.972,
+      "T0_K": 293.0,
+      "inlet_direction": [
+        1.0,
+        0.0
+      ],
+      "outlet_static_p_Pa": 146955.05254245014,
+      "expected_exit_Mach": 0.6708409450186438,
+      "expected_exit_speed_m_s": 174.80597476027228,
+      "expected_exit_angle_deg": 70.0,
+      "expected_exit_static_T_K": 168.99096595653768,
+      "expected_exit_density_kg_m3": 3.0299756422042194,
+      "expected_mdot_per_passage_per_m_span_kg_s_m": 1.1057013387241414
+    },
+    "rotor_case_relative_frame": {
+      "p0_rel_Pa": 154476.91382465832,
+      "T0_rel_K": 171.4184272331996,
+      "inlet_direction_unit_xy": [
+        0.8561341748380974,
+        0.516753591834919
+      ],
+      "inlet_rel_angle_deg": 31.114739697633535,
+      "outlet_static_p_Pa": 101352.972,
+      "expected_exit_rel_Mach": 0.7551831238111393,
+      "expected_exit_rel_speed_m_s": 187.7723511957767,
+      "expected_exit_rel_angle_deg": -70.0,
+      "expected_exit_static_T_K": 153.8681754295211,
+      "inlet_rel_speed_m_s": 69.83387218831425,
+      "inlet_rel_Mach": 0.26799667961788004,
+      "expected_mdot_per_passage_per_m_span_kg_s_m": 0.9287891245282788,
+      "expected_tangential_force_per_m_span_N_m": 197.40037963791406,
+      "blade_speed_U_m_s": 128.17698026646354
+    }
+  },
+  "config": {
+    "stage": 4,
+    "p0in_Pa": 205606.78117420975,
+    "T0in_K": 184.20108482756254,
+    "inlet_angle_deg": -34.374950991173485,
+    "p2_design_Pa": 146955.05254245014,
+    "p3_Pa": 101352.972,
+    "U": 128.17698026646354,
+    "T2": 168.99096595653768,
+    "p0rel": 154476.91382465832,
+    "T0rel": 171.4184272331996,
+    "beta2_deg": 31.114739697633535,
+    "mp_rotor_meanline": 0.9287891245282787,
+    "mp_nozzle_meanline": 1.1057013387241412,
+    "meanline": {
+      "p2": 146955.05254245014,
+      "p3": 101352.972,
+      "M2": 0.6708409450186438,
+      "M2rel": 0.26799667961788004,
+      "M3rel": 0.7551831238111393,
+      "alpha3": -36.92972785929425,
+      "beta2": 31.114739697633535,
+      "beta3": -70.0,
+      "work": 27242.119763506067,
+      "p03": 108955.34185147539,
+      "T03": 157.08100542138428,
+      "U": 128.17698026646354,
+      "h": 0.01,
+      "Dm": 0.040799999999999996,
+      "T2": 168.99096595653768,
+      "T3": 153.8681754295211
+    },
+    "next_stage_assumed_inlet": null
+  }
+}

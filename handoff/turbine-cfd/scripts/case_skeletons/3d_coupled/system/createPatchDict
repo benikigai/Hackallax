@@ -1,0 +1,21 @@
+FoamFile { format ascii; class dictionary;  object createPatchDict; }
+pointSync false;
+patches
+(
+  { name cyclo_N1; patchInfo { type cyclic; matchTolerance 1e-3; neighbourPatch cycup_N1; transformType rotational; rotationAxis (1 0 0); rotationCentre (0 0 0); } constructFrom patches; patches (lo_N1); }
+  { name cycup_N1; patchInfo { type cyclic; matchTolerance 1e-3; neighbourPatch cyclo_N1; transformType rotational; rotationAxis (1 0 0); rotationCentre (0 0 0); } constructFrom patches; patches (up_N1); }
+  { name cyclo_R1; patchInfo { type cyclic; matchTolerance 1e-3; neighbourPatch cycup_R1; transformType rotational; rotationAxis (1 0 0); rotationCentre (0 0 0); } constructFrom patches; patches (lo_R1); }
+  { name cycup_R1; patchInfo { type cyclic; matchTolerance 1e-3; neighbourPatch cyclo_R1; transformType rotational; rotationAxis (1 0 0); rotationCentre (0 0 0); } constructFrom patches; patches (up_R1); }
+  { name cyclo_N2; patchInfo { type cyclic; matchTolerance 1e-3; neighbourPatch cycup_N2; transformType rotational; rotationAxis (1 0 0); rotationCentre (0 0 0); } constructFrom patches; patches (lo_N2); }
+  { name cycup_N2; patchInfo { type cyclic; matchTolerance 1e-3; neighbourPatch cyclo_N2; transformType rotational; rotationAxis (1 0 0); rotationCentre (0 0 0); } constructFrom patches; patches (up_N2); }
+  { name cyclo_R2; patchInfo { type cyclic; matchTolerance 1e-3; neighbourPatch cycup_R2; transformType rotational; rotationAxis (1 0 0); rotationCentre (0 0 0); } constructFrom patches; patches (lo_R2); }
+  { name cycup_R2; patchInfo { type cyclic; matchTolerance 1e-3; neighbourPatch cyclo_R2; transformType rotational; rotationAxis (1 0 0); rotationCentre (0 0 0); } constructFrom patches; patches (up_R2); }
+  { name cyclo_N3; patchInfo { type cyclic; matchTolerance 1e-3; neighbourPatch cycup_N3; transformType rotational; rotationAxis (1 0 0); rotationCentre (0 0 0); } constructFrom patches; patches (lo_N3); }
+  { name cycup_N3; patchInfo { type cyclic; matchTolerance 1e-3; neighbourPatch cyclo_N3; transformType rotational; rotationAxis (1 0 0); rotationCentre (0 0 0); } constructFrom patches; patches (up_N3); }
+  { name cyclo_R3; patchInfo { type cyclic; matchTolerance 1e-3; neighbourPatch cycup_R3; transformType rotational; rotationAxis (1 0 0); rotationCentre (0 0 0); } constructFrom patches; patches (lo_R3); }
+  { name cycup_R3; patchInfo { type cyclic; matchTolerance 1e-3; neighbourPatch cyclo_R3; transformType rotational; rotationAxis (1 0 0); rotationCentre (0 0 0); } constructFrom patches; patches (up_R3); }
+  { name cyclo_N4; patchInfo { type cyclic; matchTolerance 1e-3; neighbourPatch cycup_N4; transformType rotational; rotationAxis (1 0 0); rotationCentre (0 0 0); } constructFrom patches; patches (lo_N4); }
+  { name cycup_N4; patchInfo { type cyclic; matchTolerance 1e-3; neighbourPatch cyclo_N4; transformType rotational; rotationAxis (1 0 0); rotationCentre (0 0 0); } constructFrom patches; patches (up_N4); }
+  { name cyclo_R4; patchInfo { type cyclic; matchTolerance 1e-3; neighbourPatch cycup_R4; transformType rotational; rotationAxis (1 0 0); rotationCentre (0 0 0); } constructFrom patches; patches (lo_R4); }
+  { name cycup_R4; patchInfo { type cyclic; matchTolerance 1e-3; neighbourPatch cyclo_R4; transformType rotational; rotationAxis (1 0 0); rotationCentre (0 0 0); } constructFrom patches; patches (up_R4); }
+);

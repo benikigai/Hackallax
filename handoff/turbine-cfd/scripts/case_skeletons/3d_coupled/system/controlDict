@@ -1,0 +1,27 @@
+FoamFile { format ascii; class dictionary; location "system"; object controlDict; }
+solver fluid;
+startFrom latestTime;
+startTime 0;
+stopAt endTime;
+endTime 500;
+deltaT 1;
+writeControl timeStep;
+writeInterval 500;
+purgeWrite 2;
+writeFormat ascii;
+writePrecision 8;
+timeFormat general;
+runTimeModifiable true;
+functions
+{
+    #includeFunc patchFlowRate(name=inletFlow, patch=inlet)
+    #includeFunc patchFlowRate(name=outletFlow, patch=outlet)
+    #includeFunc forcesCompressible(name=forces_R1, patches=(blade_R1 hub_R1 cas_R1), CofR=(0 0 0), pitchAxis=(0 1 0))
+    #includeFunc forcesCompressible(name=forcesBlade_R1, patches=(blade_R1), CofR=(0 0 0), pitchAxis=(0 1 0))
+    #includeFunc forcesCompressible(name=forces_R2, patches=(blade_R2 hub_R2 cas_R2), CofR=(0 0 0), pitchAxis=(0 1 0))
+    #includeFunc forcesCompressible(name=forcesBlade_R2, patches=(blade_R2), CofR=(0 0 0), pitchAxis=(0 1 0))
+    #includeFunc forcesCompressible(name=forces_R3, patches=(blade_R3 hub_R3 cas_R3), CofR=(0 0 0), pitchAxis=(0 1 0))
+    #includeFunc forcesCompressible(name=forcesBlade_R3, patches=(blade_R3), CofR=(0 0 0), pitchAxis=(0 1 0))
+    #includeFunc forcesCompressible(name=forces_R4, patches=(blade_R4 hub_R4 cas_R4), CofR=(0 0 0), pitchAxis=(0 1 0))
+    #includeFunc forcesCompressible(name=forcesBlade_R4, patches=(blade_R4), CofR=(0 0 0), pitchAxis=(0 1 0))
+}

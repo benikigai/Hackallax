@@ -1,0 +1,20 @@
+FoamFile { format ascii; class dictionary; location "system"; object controlDict; }
+solver          fluid;
+startFrom latestTime;
+startTime       0;
+stopAt          endTime;
+endTime 1500;
+deltaT          1;
+writeControl    timeStep;
+writeInterval   500;
+purgeWrite      2;
+writeFormat     ascii;
+writePrecision  8;
+timeFormat      general;
+runTimeModifiable true;
+functions
+{
+    #includeFunc patchFlowRate(name=inletFlow, patch=inlet)
+    #includeFunc patchFlowRate(name=outletFlow, patch=outlet)
+    #includeFunc MachNo
+}

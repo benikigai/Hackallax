@@ -1,0 +1,17 @@
+FoamFile{format ascii;class dictionary;object createPatchDict;}
+pointSync false;
+patches
+(
+    {
+        name cycLower; patchInfo { type cyclic; neighbourPatch cycUpper; transformType translational; separationVector (0 -8.463820207906618e-3 0); }
+        constructFrom patches; patches (lower);
+    }
+    {
+        name cycUpper; patchInfo { type cyclic; neighbourPatch cycLower; transformType translational; separationVector (0 8.463820207906618e-3 0); }
+        constructFrom patches; patches (upper);
+    }
+    {
+        name frontAndBack; patchInfo { type empty; }
+        constructFrom patches; patches (front back);
+    }
+);

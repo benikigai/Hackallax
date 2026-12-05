@@ -1,0 +1,10 @@
+FoamFile { format ascii; class volScalarField; location "0"; object T; }
+dimensions      [temperature];
+internalField   uniform 285;
+boundaryField
+{
+    inlet  { type totalTemperature; gamma 1.4; psi psi; T0 uniform 293; value uniform 293; }
+    outlet { type inletOutlet; inletValue uniform 270; value uniform 285; }
+    vane   { type zeroGradient; }
+    #includeEtc "caseDicts/setConstraintTypes"
+}
