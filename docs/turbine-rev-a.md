@@ -31,6 +31,12 @@ How to read it. Power on an impulse wheel climbs with blade speed until U/c1 rea
 
 **Recommendation: build Ben's 2-stage stack and run it at 45k to 55k rpm (variant C).** Test A first tonight because it needs fewer parts. If a wrapped rotor survives a spin test well past 70k, A is the peak-power play. If not, C is the one that finishes the 30 s run.
 
+## What it looks like
+
+![Exploded and assembled views](../cad/turbine/exploded-2stage.png)
+
+The enclosure is six 76 mm discs stacked along the shaft and clamped by 4 M4 bolts. Inside, the two rotors and the spacer ride on the 6 mm shaft between two 626 bearings. The rotor hubs bear on the bearings' inner races, so nothing else locates them axially and there are no e-clips. Regenerate with `python3 tools/render_turbine_exploded.py`. The half-section in `cad/turbine/section-2stage.png` shows the same stack in 2D with dimensions.
+
 ## Design point (variant C)
 
 - Mean blade radius 16 mm, blade height 5 mm (hub 13.5, tip 18.5), axial chord 6 mm, 24 buckets per rotor
