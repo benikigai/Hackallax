@@ -51,6 +51,8 @@ At 45-70k rpm the 626 runs at a lower bearing speed factor (n x dm) and less dra
 
 ## Every part, and how it fits together
 
+![BOM explosion](bom-explosion.svg)
+
 ![Parts sheet](parts-sheet.png)
 
 | Part | Qty | Material | Key dims |
@@ -75,7 +77,7 @@ At 45-70k rpm the 626 runs at a lower bearing speed factor (n x dm) and less dra
 
 ### Engineering drawings
 
-One sheet per printed part, plan cut plus section A-A, in `docs/drawings/` (SVG and PNG): inlet-cap, nozzle-plate, rotor-1, rotor-ring-1, stator-redirect, rotor-2, rotor-spacer, exhaust-outlet-vanes-2stage, gear-pinion-12t, gear-wheel-60t, gear-wheel-54t, spin-fixture-6mm.
+One sheet per printed part, plan cut plus section A-A, in `docs/drawings/` (SVG and PNG; SVGs are shrunk with `tools/lean_svg.py` so they upload to Notion). Notion page: Hackallax team hub, Turbine Rev A proposal: inlet-cap, nozzle-plate, rotor-1, rotor-ring-1, stator-redirect, rotor-2, rotor-spacer, exhaust-outlet-vanes-2stage, gear-pinion-12t, gear-wheel-60t, gear-wheel-54t, spin-fixture-6mm.
 
 ## Build plan: hand-in, print order, simulation checklist
 

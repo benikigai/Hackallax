@@ -6,6 +6,8 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 matplotlib.rcParams["svg.fonttype"] = "none"
+matplotlib.rcParams["svg.hashsalt"] = "turbine"
+matplotlib.rcParams["hatch.linewidth"] = 0.4
 import matplotlib.pyplot as plt
 from matplotlib.path import Path as MP
 from matplotlib.patches import PathPatch
@@ -63,6 +65,7 @@ def polys(sec, proj):
 
 def draw_polys(ax, ps, fc, hatch=None):
     for g in ps:
+        g = g.simplify(0.04, preserve_topology=True)
         rings = [np.asarray(g.exterior.coords)] + [np.asarray(i.coords) for i in g.interiors]
         verts = np.concatenate(rings)
         codes = np.concatenate([[MP.MOVETO] + [MP.LINETO] * (len(r) - 2) + [MP.CLOSEPOLY] for r in rings])
@@ -122,7 +125,7 @@ for name, (title, mat, notes) in PARTS.items():
     tb.text(0.015, 0.16, "FDM holes print ~0.2 undersize: nominal bores are +0.2 in CAD, ream to fit.", fontsize=9, color="#475569", transform=tb.transAxes, va="top")
     for i, n in enumerate(notes):
         tb.text(0.52, 0.88 - i * 0.18, "- " + n, fontsize=10.5, transform=tb.transAxes, va="top")
-    fig.savefig(OUT / f"{name}.svg")
+    fig.savefig(OUT / f"{name}.svg")  # then run tools/lean_svg.py on it
     fig.savefig(OUT / f"{name}.png", dpi=110)
     plt.close(fig)
     print(name, (OUT / f"{name}.svg").stat().st_size // 1024, "KB")
