@@ -1,0 +1,638 @@
+{
+ "5.0": [
+  {
+   "ratio": 10,
+   "R": 5.0,
+   "turbine_rpm": 9838,
+   "gen_rpm": 984,
+   "volts": 30.1,
+   "amps": 6.03,
+   "shaft_W": 220,
+   "load_W": 182
+  },
+  {
+   "ratio": 11,
+   "R": 5.0,
+   "turbine_rpm": 11769,
+   "gen_rpm": 1070,
+   "volts": 32.8,
+   "amps": 6.55,
+   "shaft_W": 258,
+   "load_W": 215
+  },
+  {
+   "ratio": 12,
+   "R": 5.0,
+   "turbine_rpm": 13804,
+   "gen_rpm": 1150,
+   "volts": 35.2,
+   "amps": 7.05,
+   "shaft_W": 296,
+   "load_W": 248
+  },
+  {
+   "ratio": 13,
+   "R": 5.0,
+   "turbine_rpm": 15926,
+   "gen_rpm": 1225,
+   "volts": 37.5,
+   "amps": 7.51,
+   "shaft_W": 334,
+   "load_W": 282
+  },
+  {
+   "ratio": 14,
+   "R": 5.0,
+   "turbine_rpm": 18115,
+   "gen_rpm": 1294,
+   "volts": 39.6,
+   "amps": 7.93,
+   "shaft_W": 371,
+   "load_W": 314
+  },
+  {
+   "ratio": 15,
+   "R": 5.0,
+   "turbine_rpm": 20356,
+   "gen_rpm": 1357,
+   "volts": 41.6,
+   "amps": 8.31,
+   "shaft_W": 407,
+   "load_W": 346
+  },
+  {
+   "ratio": 16,
+   "R": 5.0,
+   "turbine_rpm": 22634,
+   "gen_rpm": 1415,
+   "volts": 43.3,
+   "amps": 8.67,
+   "shaft_W": 440,
+   "load_W": 376
+  },
+  {
+   "ratio": 17,
+   "R": 5.0,
+   "turbine_rpm": 24933,
+   "gen_rpm": 1467,
+   "volts": 44.9,
+   "amps": 8.99,
+   "shaft_W": 472,
+   "load_W": 404
+  },
+  {
+   "ratio": 18,
+   "R": 5.0,
+   "turbine_rpm": 27240,
+   "gen_rpm": 1513,
+   "volts": 46.4,
+   "amps": 9.27,
+   "shaft_W": 502,
+   "load_W": 430
+  },
+  {
+   "ratio": 19,
+   "R": 5.0,
+   "turbine_rpm": 29545,
+   "gen_rpm": 1555,
+   "volts": 47.6,
+   "amps": 9.53,
+   "shaft_W": 529,
+   "load_W": 454
+  },
+  {
+   "ratio": 20,
+   "R": 5.0,
+   "turbine_rpm": 31837,
+   "gen_rpm": 1592,
+   "volts": 48.8,
+   "amps": 9.75,
+   "shaft_W": 553,
+   "load_W": 476
+  },
+  {
+   "ratio": 21,
+   "R": 5.0,
+   "turbine_rpm": 34106,
+   "gen_rpm": 1624,
+   "volts": 49.7,
+   "amps": 9.95,
+   "shaft_W": 575,
+   "load_W": 495
+  },
+  {
+   "ratio": 22,
+   "R": 5.0,
+   "turbine_rpm": 36344,
+   "gen_rpm": 1652,
+   "volts": 50.6,
+   "amps": 10.12,
+   "shaft_W": 594,
+   "load_W": 512
+  },
+  {
+   "ratio": 23,
+   "R": 5.0,
+   "turbine_rpm": 38546,
+   "gen_rpm": 1676,
+   "volts": 51.3,
+   "amps": 10.27,
+   "shaft_W": 611,
+   "load_W": 527
+  },
+  {
+   "ratio": 24,
+   "R": 5.0,
+   "turbine_rpm": 40705,
+   "gen_rpm": 1696,
+   "volts": 52.0,
+   "amps": 10.39,
+   "shaft_W": 625,
+   "load_W": 540
+  },
+  {
+   "ratio": 25,
+   "R": 5.0,
+   "turbine_rpm": 42817,
+   "gen_rpm": 1713,
+   "volts": 52.5,
+   "amps": 10.49,
+   "shaft_W": 637,
+   "load_W": 550
+  },
+  {
+   "ratio": 26,
+   "R": 5.0,
+   "turbine_rpm": 44878,
+   "gen_rpm": 1726,
+   "volts": 52.9,
+   "amps": 10.57,
+   "shaft_W": 647,
+   "load_W": 559
+  },
+  {
+   "ratio": 27,
+   "R": 5.0,
+   "turbine_rpm": 46885,
+   "gen_rpm": 1736,
+   "volts": 53.2,
+   "amps": 10.64,
+   "shaft_W": 654,
+   "load_W": 566
+  },
+  {
+   "ratio": 28,
+   "R": 5.0,
+   "turbine_rpm": 48837,
+   "gen_rpm": 1744,
+   "volts": 53.4,
+   "amps": 10.69,
+   "shaft_W": 660,
+   "load_W": 571
+  },
+  {
+   "ratio": 29,
+   "R": 5.0,
+   "turbine_rpm": 50732,
+   "gen_rpm": 1749,
+   "volts": 53.6,
+   "amps": 10.72,
+   "shaft_W": 664,
+   "load_W": 574
+  },
+  {
+   "ratio": 30,
+   "R": 5.0,
+   "turbine_rpm": 52568,
+   "gen_rpm": 1752,
+   "volts": 53.7,
+   "amps": 10.74,
+   "shaft_W": 666,
+   "load_W": 576
+  }
+ ],
+ "10.0": [
+  {
+   "ratio": 10,
+   "R": 10.0,
+   "turbine_rpm": 17306,
+   "gen_rpm": 1731,
+   "volts": 55.2,
+   "amps": 5.52,
+   "shaft_W": 358,
+   "load_W": 304
+  },
+  {
+   "ratio": 11,
+   "R": 10.0,
+   "turbine_rpm": 20385,
+   "gen_rpm": 1853,
+   "volts": 59.1,
+   "amps": 5.91,
+   "shaft_W": 407,
+   "load_W": 349
+  },
+  {
+   "ratio": 12,
+   "R": 10.0,
+   "turbine_rpm": 23530,
+   "gen_rpm": 1961,
+   "volts": 62.5,
+   "amps": 6.25,
+   "shaft_W": 453,
+   "load_W": 391
+  },
+  {
+   "ratio": 13,
+   "R": 10.0,
+   "turbine_rpm": 26705,
+   "gen_rpm": 2054,
+   "volts": 65.5,
+   "amps": 6.55,
+   "shaft_W": 495,
+   "load_W": 429
+  },
+  {
+   "ratio": 14,
+   "R": 10.0,
+   "turbine_rpm": 29877,
+   "gen_rpm": 2134,
+   "volts": 68.0,
+   "amps": 6.8,
+   "shaft_W": 532,
+   "load_W": 463
+  },
+  {
+   "ratio": 15,
+   "R": 10.0,
+   "turbine_rpm": 33020,
+   "gen_rpm": 2201,
+   "volts": 70.2,
+   "amps": 7.02,
+   "shaft_W": 565,
+   "load_W": 493
+  },
+  {
+   "ratio": 16,
+   "R": 10.0,
+   "turbine_rpm": 36111,
+   "gen_rpm": 2257,
+   "volts": 72.0,
+   "amps": 7.2,
+   "shaft_W": 592,
+   "load_W": 518
+  },
+  {
+   "ratio": 17,
+   "R": 10.0,
+   "turbine_rpm": 39131,
+   "gen_rpm": 2302,
+   "volts": 73.4,
+   "amps": 7.34,
+   "shaft_W": 615,
+   "load_W": 539
+  },
+  {
+   "ratio": 18,
+   "R": 10.0,
+   "turbine_rpm": 42067,
+   "gen_rpm": 2337,
+   "volts": 74.5,
+   "amps": 7.45,
+   "shaft_W": 633,
+   "load_W": 555
+  },
+  {
+   "ratio": 19,
+   "R": 10.0,
+   "turbine_rpm": 44908,
+   "gen_rpm": 2364,
+   "volts": 75.4,
+   "amps": 7.54,
+   "shaft_W": 647,
+   "load_W": 568
+  },
+  {
+   "ratio": 20,
+   "R": 10.0,
+   "turbine_rpm": 47646,
+   "gen_rpm": 2382,
+   "volts": 75.9,
+   "amps": 7.59,
+   "shaft_W": 657,
+   "load_W": 577
+  },
+  {
+   "ratio": 21,
+   "R": 10.0,
+   "turbine_rpm": 50277,
+   "gen_rpm": 2394,
+   "volts": 76.3,
+   "amps": 7.63,
+   "shaft_W": 663,
+   "load_W": 583
+  },
+  {
+   "ratio": 22,
+   "R": 10.0,
+   "turbine_rpm": 52798,
+   "gen_rpm": 2400,
+   "volts": 76.5,
+   "amps": 7.65,
+   "shaft_W": 666,
+   "load_W": 585
+  },
+  {
+   "ratio": 23,
+   "R": 10.0,
+   "turbine_rpm": 55209,
+   "gen_rpm": 2400,
+   "volts": 76.5,
+   "amps": 7.65,
+   "shaft_W": 666,
+   "load_W": 586
+  },
+  {
+   "ratio": 24,
+   "R": 10.0,
+   "turbine_rpm": 57508,
+   "gen_rpm": 2396,
+   "volts": 76.4,
+   "amps": 7.64,
+   "shaft_W": 664,
+   "load_W": 584
+  },
+  {
+   "ratio": 25,
+   "R": 10.0,
+   "turbine_rpm": 59699,
+   "gen_rpm": 2388,
+   "volts": 76.1,
+   "amps": 7.61,
+   "shaft_W": 660,
+   "load_W": 580
+  },
+  {
+   "ratio": 26,
+   "R": 10.0,
+   "turbine_rpm": 61783,
+   "gen_rpm": 2376,
+   "volts": 75.8,
+   "amps": 7.58,
+   "shaft_W": 654,
+   "load_W": 574
+  },
+  {
+   "ratio": 27,
+   "R": 10.0,
+   "turbine_rpm": 63765,
+   "gen_rpm": 2362,
+   "volts": 75.3,
+   "amps": 7.53,
+   "shaft_W": 646,
+   "load_W": 567
+  },
+  {
+   "ratio": 28,
+   "R": 10.0,
+   "turbine_rpm": 65646,
+   "gen_rpm": 2345,
+   "volts": 74.7,
+   "amps": 7.47,
+   "shaft_W": 637,
+   "load_W": 559
+  },
+  {
+   "ratio": 29,
+   "R": 10.0,
+   "turbine_rpm": 67432,
+   "gen_rpm": 2325,
+   "volts": 74.1,
+   "amps": 7.41,
+   "shaft_W": 627,
+   "load_W": 550
+  },
+  {
+   "ratio": 30,
+   "R": 10.0,
+   "turbine_rpm": 69127,
+   "gen_rpm": 2304,
+   "volts": 73.5,
+   "amps": 7.35,
+   "shaft_W": 616,
+   "load_W": 540
+  }
+ ],
+ "20.0": [
+  {
+   "ratio": 10,
+   "R": 20.0,
+   "turbine_rpm": 29003,
+   "gen_rpm": 2900,
+   "volts": 94.4,
+   "amps": 4.72,
+   "shaft_W": 522,
+   "load_W": 445
+  },
+  {
+   "ratio": 11,
+   "R": 20.0,
+   "turbine_rpm": 33358,
+   "gen_rpm": 3033,
+   "volts": 98.7,
+   "amps": 4.93,
+   "shaft_W": 568,
+   "load_W": 487
+  },
+  {
+   "ratio": 12,
+   "R": 20.0,
+   "turbine_rpm": 37604,
+   "gen_rpm": 3134,
+   "volts": 102.0,
+   "amps": 5.1,
+   "shaft_W": 604,
+   "load_W": 520
+  },
+  {
+   "ratio": 13,
+   "R": 20.0,
+   "turbine_rpm": 41698,
+   "gen_rpm": 3208,
+   "volts": 104.4,
+   "amps": 5.22,
+   "shaft_W": 631,
+   "load_W": 545
+  },
+  {
+   "ratio": 14,
+   "R": 20.0,
+   "turbine_rpm": 45609,
+   "gen_rpm": 3258,
+   "volts": 106.0,
+   "amps": 5.3,
+   "shaft_W": 650,
+   "load_W": 562
+  },
+  {
+   "ratio": 15,
+   "R": 20.0,
+   "turbine_rpm": 49319,
+   "gen_rpm": 3288,
+   "volts": 107.0,
+   "amps": 5.35,
+   "shaft_W": 661,
+   "load_W": 572
+  },
+  {
+   "ratio": 16,
+   "R": 20.0,
+   "turbine_rpm": 52817,
+   "gen_rpm": 3301,
+   "volts": 107.4,
+   "amps": 5.37,
+   "shaft_W": 666,
+   "load_W": 577
+  },
+  {
+   "ratio": 17,
+   "R": 20.0,
+   "turbine_rpm": 56102,
+   "gen_rpm": 3300,
+   "volts": 107.4,
+   "amps": 5.37,
+   "shaft_W": 666,
+   "load_W": 577
+  },
+  {
+   "ratio": 18,
+   "R": 20.0,
+   "turbine_rpm": 59176,
+   "gen_rpm": 3288,
+   "volts": 107.0,
+   "amps": 5.35,
+   "shaft_W": 661,
+   "load_W": 572
+  },
+  {
+   "ratio": 19,
+   "R": 20.0,
+   "turbine_rpm": 62045,
+   "gen_rpm": 3266,
+   "volts": 106.3,
+   "amps": 5.31,
+   "shaft_W": 653,
+   "load_W": 565
+  },
+  {
+   "ratio": 20,
+   "R": 20.0,
+   "turbine_rpm": 64718,
+   "gen_rpm": 3236,
+   "volts": 105.3,
+   "amps": 5.27,
+   "shaft_W": 642,
+   "load_W": 555
+  },
+  {
+   "ratio": 21,
+   "R": 20.0,
+   "turbine_rpm": 67205,
+   "gen_rpm": 3200,
+   "volts": 104.1,
+   "amps": 5.21,
+   "shaft_W": 628,
+   "load_W": 542
+  },
+  {
+   "ratio": 22,
+   "R": 20.0,
+   "turbine_rpm": 69517,
+   "gen_rpm": 3160,
+   "volts": 102.8,
+   "amps": 5.14,
+   "shaft_W": 613,
+   "load_W": 529
+  },
+  {
+   "ratio": 23,
+   "R": 20.0,
+   "turbine_rpm": 71666,
+   "gen_rpm": 3116,
+   "volts": 101.4,
+   "amps": 5.07,
+   "shaft_W": 598,
+   "load_W": 514
+  },
+  {
+   "ratio": 24,
+   "R": 20.0,
+   "turbine_rpm": 73661,
+   "gen_rpm": 3069,
+   "volts": 99.9,
+   "amps": 4.99,
+   "shaft_W": 581,
+   "load_W": 499
+  },
+  {
+   "ratio": 25,
+   "R": 20.0,
+   "turbine_rpm": 75516,
+   "gen_rpm": 3021,
+   "volts": 98.3,
+   "amps": 4.92,
+   "shaft_W": 564,
+   "load_W": 483
+  },
+  {
+   "ratio": 26,
+   "R": 20.0,
+   "turbine_rpm": 77240,
+   "gen_rpm": 2971,
+   "volts": 96.7,
+   "amps": 4.83,
+   "shaft_W": 546,
+   "load_W": 467
+  },
+  {
+   "ratio": 27,
+   "R": 20.0,
+   "turbine_rpm": 78843,
+   "gen_rpm": 2920,
+   "volts": 95.0,
+   "amps": 4.75,
+   "shaft_W": 529,
+   "load_W": 452
+  },
+  {
+   "ratio": 28,
+   "R": 20.0,
+   "turbine_rpm": 80334,
+   "gen_rpm": 2869,
+   "volts": 93.4,
+   "amps": 4.67,
+   "shaft_W": 512,
+   "load_W": 436
+  },
+  {
+   "ratio": 29,
+   "R": 20.0,
+   "turbine_rpm": 81723,
+   "gen_rpm": 2818,
+   "volts": 91.7,
+   "amps": 4.59,
+   "shaft_W": 495,
+   "load_W": 421
+  },
+  {
+   "ratio": 30,
+   "R": 20.0,
+   "turbine_rpm": 83018,
+   "gen_rpm": 2767,
+   "volts": 90.1,
+   "amps": 4.5,
+   "shaft_W": 479,
+   "load_W": 406
+  }
+ ]
+}

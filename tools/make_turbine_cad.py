@@ -314,6 +314,9 @@ def make_herringbone(z, m, width, bore, helix_deg=25.0):
     return g
 
 
+GEAR_W = 10.0            # face width of the single-stage dyno drive (tools/make_dyno_drive.py)
+
+
 # axial stations, 2-stage stack (rotor 1 blades at z 0..6)
 Z_R1 = 0.0
 Z_STATOR = CHORD + GAP                    # 6.5

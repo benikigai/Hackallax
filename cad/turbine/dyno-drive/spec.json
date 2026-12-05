@@ -1,0 +1,61 @@
+{
+ "ratio": 20.0,
+ "module": 1.0,
+ "teeth": [
+  12,
+  240
+ ],
+ "centre_distance_mm": 126.0,
+ "face_mm": 10.0,
+ "turbine_rpm_at_2400": 48000.0,
+ "helix_deg": 25.0,
+ "note": "wheel is STL only (OCC twist-extrude fails at 240T); socket-boss.step is its CAD reference",
+ "placeholders": [
+  "SOCK_*",
+  "SLOT_*",
+  "LOBES",
+  "FLANGE_*"
+ ],
+ "parts": {
+  "gear-pinion-12t": {
+   "valid": true,
+   "kind": "herringbone",
+   "size_mm": [
+    14.0,
+    14.0,
+    10.0
+   ],
+   "volume_cm3": 0.9
+  },
+  "dyno-flange-plate": {
+   "valid": true,
+   "kind": "",
+   "size_mm": [
+    140.0,
+    246.0,
+    8.0
+   ],
+   "volume_cm3": 256.2
+  },
+  "socket-boss": {
+   "valid": true,
+   "kind": "",
+   "size_mm": [
+    50.0,
+    50.0,
+    25.5
+   ],
+   "volume_cm3": 22.7
+  },
+  "gear-wheel-240t-socket": {
+   "valid": true,
+   "kind": "herringbone (mesh sweep, STL only)",
+   "size_mm": [
+    242.0,
+    242.0,
+    35.0
+   ],
+   "volume_cm3": 394.6
+  }
+ }
+}

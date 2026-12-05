@@ -216,6 +216,19 @@ Jascha's `handoff/turbine-cfd/` (merged in PR 2) is a serious piece of work: Ope
 - Rebuild: `tools/make_turbine_mount.py`, `tools/render_system.py`, `tools/render_system_layout.py`, `tools/animate_assembly.py`, `tools/render_anim_svg.py`.
 - Known caveat: about 30 mm of turbine shaft overhang from the rear bearing to the pinion.
 
+## Dyno drive: one herringbone stage into the 1 HP generator
+
+The organizer dyno is a Baldor CDP3450 (1 HP, 90 V PMDC, 2,500 rpm) loaded by power resistors. We chose it over the 2 HP CDP3590, which has twice the Ke and brakes about 4 times harder into the same resistor.
+
+- Ratio: **20:1**, a 12T PETG pinion into a 240T wheel at module 1 (242 mm across, 126 mm centre distance, 10 mm face, 25 deg helix). At a 10 ohm load the model settles at turbine 47.6k rpm, generator 2,380 rpm, 76 V, 7.6 A, about 577 W into the resistor. 22:1 is 1.5 % better on paper but puts the rotor at 52.8k, near the 55k cap. See `tools/gen_ratio_sweep.py` and `docs/gen-ratio-sweep.png`.
+- The best ratio moves with the load: about 28:1 at 5 ohm, 16:1 at 20 ohm. **Confirm the resistance with the organizers.**
+- Coupling: their shaft carries a printed 6-lobe male "pinwheel". We print the female 6-slot socket as one part with the wheel. The wheel runs on a 6 mm stub shaft in two 626 bearings in our flange plate, which bolts to the brass inserts on their adapter. The pinwheel slides axially, so the herringbone can centre itself.
+- Socket and flange numbers (`SOCK_*`, `SLOT_*`, `FLANGE_*` in `tools/make_dyno_drive.py`) are **placeholders** from photos until the organizer drawing or a caliper check.
+- The wheel is built as a mesh sweep (STL only) because OCC cannot twist-extrude a valid 240T solid. Its helix hand is opposite to the pinion's.
+- Note: the old 2-stage gears in `make_turbine_cad.py` were all built with the same helix hand, which would not mesh. They are reference only.
+
+Outputs: `cad/turbine/dyno-drive/` (pinion, wheel with socket, flange plate, spec.json) and `docs/drawings/dyno-interface.svg`.
+
 ## Files
 
 - `cad/turbine/step/`: STEP per part, plus `assembly-2stage.step` and `assembly-1stage.step` (open in Onshape or FreeCAD to look around)
