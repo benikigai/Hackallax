@@ -9,3 +9,9 @@ shaft power 487-731 W; runaway (ideal, unloaded) 76,884 rpm
   304T · 19:1            dyno 1,895 rpm, torque 2.38-3.57 N m
 tip speed 127 m/s: PETG SF bare 1.85, wrapped 2.43 (+32 %)
 figures -> /Users/ctraweek/Documents/airmotor-out/Hackallax/presentation/assets/figures
+
+CFD (slide 6)  [source: reaction-turbine-mvp cadcfd results_pa4b.json (3D CFD of cad/curtis_blockout.step at 51fb160)]
+  3D CFD (OpenFOAM), full 360 deg mesh, 297k cells, four adjacent nozzle passages, frozen rotor, 36,000 rpm
+  nozzle jet Mach 1.7, 458 m/s
+  turbine inlet 63 psia at 11.4 g/s
+  net shaft power 205 W
