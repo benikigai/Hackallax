@@ -20,21 +20,22 @@ Jupyter slide deck for the Parallax Hackathon final: the Curtis air turbine.
 5. The device: interactive exploded CAD
 6. How we adapted: two stages down to one (timeline + designed vs as-built CAD)
 7. Why stage 2 came out: assembly-order deadlock animation (`assets/assembly_deadlock.html`, iframe)
-8. What we built, next to the CAD (labeled photo of the three as-built pieces)
-9. Built to be changed: the modular choices, with the labeled assembled photo
-10. Key design decisions, and why
-11. Carbon-fibre hoop wrap
-12. From air to the dyno: speed, power and gearing
-13. CFD: 3D flow animation (`assets/cfd_flow.html`, iframe), mid-span Mach map, key numbers (from the `feat/cfd-slide` branch)
-14. Results: predicted values shown, measured values **to fill in**
+8. Two-stage design vs one-stage as built (table)
+9. What we built, next to the CAD (labeled photo of the three as-built pieces)
+10. Built to be changed: the modular choices, with the labeled assembled photo
+11. The plate: one part, three gear ratios
+12. How we used Claude Code for CAD and design
+13. Key design decisions, and why
+14. Carbon-fibre hoop wrap
+15. From air to the dyno: speed, power and gearing
+16. CFD: 3D flow animation (`assets/cfd_flow.html`, iframe), mid-span Mach map, key numbers (from the `feat/cfd-slide` branch)
 
 Each content slide ends with an orange `key` box: the one point to remember.
 
-Still to fill in: dyno motor model / Kv (slide 8), measured results (slide 10).
 
 ## Editing
 
-Fill in the blank slides: replace the `<div class="placeholder">…</div>` in the CFD / Results cell with your content, for example
+Fill in the blank slides: replace the `<div class="placeholder">…</div>` in the CFD cell with your content, for example
 `<img src="assets/figures/cfd_mach.png">`. Put images in `assets/figures/`. Then run `./build.sh`.
 
 To present from Jupyter instead (RISE / JupyterLab slideshow), the notebook works as is. The exported `slides.html` is the reliable option: it has no internet dependency.

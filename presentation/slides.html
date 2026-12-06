@@ -7503,11 +7503,13 @@ main {
 .reveal .slides section .jp-RenderedHTMLCommon .cmp { display: flex; gap: 18px; margin-top: 22px; }
 .reveal .slides section .jp-RenderedHTMLCommon .cmp .stat { flex: 1; }
 .reveal .slides section .jp-RenderedHTMLCommon .cmp .m { font-size: 15px !important; color: #ffd38a; margin-top: 6px; }
+.reveal .slides section .jp-RenderedHTMLCommon table.dec.cmp3 td { font-size: 16px !important; padding: 6px 10px; }
+.reveal .slides section .jp-RenderedHTMLCommon table.dec.cmp3 td:first-child { width: 24%; }
 </style>
 <div class="kicker">Team Just Impulse · Hackallax 30-Second Air Motor Challenge · December 2026</div>
 <h1 id="Curtis-Air-Turbine">Curtis Air Turbine<a class="anchor-link" href="#Curtis-Air-Turbine">¶</a></h1><div class="sub">A 3D-printed, carbon-wrapped <b>impulse</b> turbine that turns 30 seconds of shop air into shaft power. Designed with two stages, built with one.</div>
 <div class="stats">
-<div class="stat"><div class="v">36,000</div><div class="l">rpm design speed</div></div>
+<div class="stat"><div class="v">36,000</div><div class="l">simulated target rpm</div></div>
 <div class="stat"><div class="v">~205 W</div><div class="l">shaft power, 3D CFD of the two-stage design</div></div>
 <div class="stat"><div class="v">~6 kJ</div><div class="l">predicted energy in 30 s (CFD)</div></div>
 <div class="stat"><div class="v">15 : 1</div><div class="l">herringbone drive to the dyno</div></div>
@@ -7726,6 +7728,44 @@ main {
 </div>
 </div>
 </aside></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fec340c7">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Two-stage-design-vs-one-stage-as-built">Two-stage design vs one-stage as built<a class="anchor-link" href="#Two-stage-design-vs-one-stage-as-built">¶</a></h2><table class="dec cmp3">
+<tr><td></td><td><b>Two-stage design</b></td><td><b>One-stage as built</b></td></tr>
+<tr><td>Rotor rows</td><td>2 (rotor 1 + rotor 2, same part)</td><td>1</td></tr>
+<tr><td>Flow path</td><td>nozzle → rotor 1 → redirect stator → rotor 2 → outlet vanes</td><td>nozzle → rotor → outlet vanes</td></tr>
+<tr><td>Housing sections</td><td>3 (L1, L3+L4, L5+L6)</td><td>2 (L1, L5+L6)</td></tr>
+<tr><td>Turbine stack length</td><td>116 mm</td><td>90 mm (−26 mm)</td></tr>
+<tr><td>Parts removed</td><td></td><td>L3+L4, rotor 2 with its carbon wrap, hub and 4 M3 screws, rotor spacer</td></tr>
+<tr><td>Ideal blade work</td><td>102 kJ/kg (73.5 + 28.6)</td><td>73.5 kJ/kg, 72 % of the two-row ideal</td></tr>
+<tr><td>Ideal blade efficiency</td><td>88 %</td><td>63 %</td></tr>
+<tr><td>3D CFD (205 W, 18 %)</td><td>applies</td><td>not run</td></tr>
+<tr><td>Rotor 2 share of shaft work (estimate)</td><td>~15–30 %, ~30–60 W of the 205 W</td><td>keeps ~70–85 %, roughly 145–175 W</td></tr>
+<tr><td>Nozzle, shaft, bearings, gears, plate</td><td>same</td><td>same</td></tr>
+</table>
+<div class="key">Same jet, one fewer bite. The ideal ceiling drops by <b>28 %</b>. The parts on either side of the rotor are unchanged.</div>
+</div>
+</div>
+</div>
+</div><aside class="notes">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=22958985">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Ideal values are lossless, at the 85 psia design point and 36,000 rpm (impulse slide). Ideal blade efficiency is the ideal blade work over the jet's kinetic energy, 116 kJ/kg at 482 m/s: 102.1/116 = 88 % for two rows, 73.5/116 = 63 % for one.</p>
+<p>Stack length is the CAD from the inlet face to the outlet face: 116 mm designed, 90 mm as built.</p>
+<p>The 205 W CFD is a frozen-rotor model of the two-stage design. Losses in one stage differ (no stator or rotor-2 incidence loss, but more energy leaves in the exhaust), so it can't simply be scaled. The CFD reports total power only, not torque by rotor, so the rotor-2 row is a velocity-triangle estimate: Jascha's mean-line gives rotor 2 14 % of the work (same blade as rotor 1), and our triangle at the design point with an incidence loss gives 26–28 %. Rotor 2 adds torque on the same shaft at the same rpm, so its torque is power. It adds little because rotor 1 has already taken most of the jet's energy and the same-part blade meets the flow at a poor angle. The official run is the measurement.</p>
+</div>
+</div>
+</div>
+</div>
+</aside></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5c95129c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -7763,7 +7803,7 @@ main {
 <li><b>Bolt-together housing.</b> Three printed sections, lipped joints, 8 through-bolts. Any section can come out and the stack still locates and seals.</li>
 <li><b>One rotor part.</b> Rotor 1 and rotor 2 are the same print, clamped by a flange with M3 screws. It runs in either pocket.</li>
 <li><b>Swappable nozzle throat.</b> 6, 7.5 and 9 mm² cartridges for a weaker or stronger supply.</li>
-<li><b>Swappable gears.</b> 200T, 240T and 304T output gears on the same 16T pinion: 12.5, 15 or 19 : 1 for the dyno.</li>
+<li><b>Swappable gears.</b> 200T, 240T and 304T output gears on the same 16T pinion: 12.5, 15 or 19 : 1. The plate has a turbine position for each.</li>
 <li><b>One shaft size.</b> 6 mm shaft and 626 bearings everywhere, so spares fit anywhere.</li>
 </ul>
 </div>
@@ -7785,6 +7825,64 @@ main {
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>The output gear in the photo is the 240-tooth part (15 : 1). We checked it by counting teeth from the top-down photo: a Fourier count around the rim peaks at 236 to 241, which rules out the 200T.</p>
 <p>Gear tooth counts and throat areas are from the design-decisions and power slides. The 6 mm shaft and 626 bearings were locked on day one so every shaft and bore matches.</p>
+</div>
+</div>
+</div>
+</div>
+</aside></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3b1565a6">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="The-plate:-one-part,-three-gear-ratios">The plate: one part, three gear ratios<a class="anchor-link" href="#The-plate:-one-part,-three-gear-ratios">¶</a></h2><img alt="Bare motor plate with the dyno motor cutout and three turbine positions labeled, next to the turbine and 240T gear mounted on the dyno motor" src="assets/figures/plate_positions.png" style="width:100%"/>
+<div class="key">The dyno motor bolts on once. The turbine bolts at <b>108, 128 or 160 mm</b> from it to mesh a <b>200T, 240T or 304T</b> gear. Changing the ratio means swapping the gear and moving the turbine. The plate stays.</div>
+</div>
+</div>
+</div>
+</div><aside class="notes">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c82f8bf8">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Each turbine position repeats the full hole set: a shaft hole, eight stator bolt holes and three bracket holes. The positions sit 32 and 52 mm apart, matching the 16T pinion's centre distance to each output gear at module 1: (16+200)/2 = 108, (16+240)/2 = 128, (16+304)/2 = 160 mm.</p>
+<p>Hole positions come from the plate drill template (v3, Dec 5 6:08 PM) generated from the CAD.</p>
+</div>
+</div>
+</div>
+</div>
+</aside></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b804f395">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="How-we-used-Claude-Code-for-CAD-and-design">How we used Claude Code for CAD and design<a class="anchor-link" href="#How-we-used-Claude-Code-for-CAD-and-design">¶</a></h2><div class="stats">
+<div class="stat"><div class="v">34 of 63</div><div class="l">repo commits co-authored by Claude</div></div>
+<div class="stat"><div class="v">25</div><div class="l">CAD revisions, Saturday 2 to 11 PM</div></div>
+</div>
+<ul class="reasons">
+<li><b>Measurement to geometry.</b> Dump test to operating point to mean-line blade layout.</li>
+<li><b>CAD revised while we printed.</b> Rotor resize, nozzles, gears, bracket and print clearances, one commit each.</li>
+<li><b>Sunday rebuild.</b> A script regenerated the one-stage STEP and the as-built viewer.</li>
+</ul>
+<div class="key">We made the engineering calls. Claude Code kept the CAD moving as fast as the printers.</div>
+</div>
+</div>
+</div>
+</div><aside class="notes">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d65147fb">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Numbers are from git history: 34 of the repo's 63 commits carry a Claude co-author line. The 25 feat(cad)/fix(cad) commits run from the layer-cake block-out at 2:15 PM Saturday to the bracket fillets at 11:01 PM.</p>
+<p>Sunday's as-built STEP is cad/curtis_as_built_1stage.step, generated by presentation/build/make_as_built_step.py.</p>
 </div>
 </div>
 </div>
@@ -7870,7 +7968,7 @@ main {
 <h2 id="From-air-to-the-dyno:-speed,-power-and-gearing">From air to the dyno: speed, power and gearing<a class="anchor-link" href="#From-air-to-the-dyno:-speed,-power-and-gearing">¶</a></h2><ol class="steps row three">
 <li><b>Energy.</b> 10.5 g/s × 116 kJ/kg = <b>1.22 kW</b> ideal.</li>
 <li><b>Speed.</b> The Curtis sweet spot sets <b>36,000 rpm</b>. 3D CFD gives <b>205 W</b> there, 18 % efficient.</li>
-<li><b>Gearing.</b> 15 : 1 puts the dyno at <b>2,400 rpm and ~0.8 N·m</b>. 200T / 304T gears also fit. <span class="todo">Dyno motor model / Kv: fill in</span></li>
+<li><b>Gearing.</b> 15 : 1 puts the dyno at <b>2,400 rpm and ~0.8 N·m</b>. 200T / 304T gears also fit. Dyno: a <b>1 hp</b> (~746 W) motor, well above our output.</li>
 </ol>
 <div class="cols2 short">
 <img alt="Projected shaft power versus turbine speed" src="assets/figures/projected_power.png"/>
@@ -7932,24 +8030,7 @@ main {
 </div>
 </div>
 </div>
-</aside></section></section><section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell-17">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Results">Results<a class="anchor-link" href="#Results">¶</a></h2><div class="muted">Measured on the as-built one-stage turbine. Predictions are for the two-stage design, so expect less.</div>
-<div class="cmp">
-<div class="stat"><div class="l">Peak power</div><div class="v">pending</div><div class="m">predicted 205 W (3D CFD) · simple model 490–730 W</div></div>
-<div class="stat"><div class="l">Energy in 30 s</div><div class="v">pending</div><div class="m">predicted 6 kJ (3D CFD) · simple model 15–22 kJ</div></div>
-<div class="stat"><div class="l">Turbine speed at peak</div><div class="v">pending</div><div class="m">design 36,000 rpm</div></div>
-</div>
-<div class="placeholder" style="height:330px; margin-top:22px">Test-stand results go here</div>
-</div>
-</div>
-</div>
-</div></section></section>
+</aside></section></section>
 </div>
 </div>
 </main>

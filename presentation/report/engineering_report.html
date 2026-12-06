@@ -46,11 +46,11 @@
 <p>At assembly, stage 2 had no order that worked: every path left a screw we couldn't reach. The housing bolts together in sections and both rotors are the same part, so we removed the middle section and rotor 2 and built one stage with no reprints.</p>
 <div class="stats">
   <div class="stat"><div class="v">~10.5 g/s</div><div class="l">air at the turbine, ~85 psia (supply model, measured dump test)</div></div>
-  <div class="stat"><div class="v">36,000 rpm</div><div class="l">design speed, 127 m/s tip</div></div>
+  <div class="stat"><div class="v">36,000 rpm</div><div class="l">simulated target speed, 127 m/s tip</div></div>
   <div class="stat"><div class="v">205 W</div><div class="l">3D CFD, two-stage design (18 % of ideal)</div></div>
   <div class="stat"><div class="v">15 : 1</div><div class="l">16T : 240T drive, ~2,400 rpm at the dyno</div></div>
 </div>
-<div class="box">All predictions in this report are for the two-stage design. The as-built turbine has one stage, so expect less. Measured results from the official rig: <b>pending</b>.</div>
+<div class="box">All predictions in this report are for the two-stage design. The as-built turbine has one stage, so expect less.</div>
 
 <h2>2. Requirement: a hose-limited air supply</h2>
 <p>Each run is 30 s, scored on peak watts and total joules. Open-hose dump test: the tank fell from 200 to 120 psig in 30 s. A hose-and-fittings model calibrated to that test gives about <b>85 psia and 10.5 g/s at the motor</b> (band 9 to 12 g/s). Expanding that to atmosphere is 116 kJ/kg of isentropic work, so <b>~1.2 kW is in the air</b> if converted perfectly. The tank stays above the regulator set point for about 28 of the 30 s, so a run is close to constant pressure.</p>
@@ -144,8 +144,21 @@
 
 <figure><img src="../assets/figures/design_evolution.png"><figcaption>Designed vs as built, exploded CAD. The as-built STEP is cad/curtis_as_built_1stage.step.</figcaption></figure>
 
-<h3>What the change costs</h3>
-<p>The flow path is still nozzle, rotor, outlet, and the nozzle does all the expansion, so the rotor sees its design jet. We give up the second row, ideally 28 % of the blade work, which now leaves through the outlet. We have not re-run CFD for one stage.</p>
+<h3>Two-stage design vs one-stage as built</h3>
+<table>
+<tr><th style="width:24%"></th><th>Two-stage design</th><th>One-stage as built</th></tr>
+<tr><td>Rotor rows</td><td>2 (rotor 1 + rotor 2, same part)</td><td>1</td></tr>
+<tr><td>Flow path</td><td>nozzle → rotor 1 → redirect stator → rotor 2 → outlet vanes</td><td>nozzle → rotor → outlet vanes</td></tr>
+<tr><td>Housing sections</td><td>3 (L1, L3+L4, L5+L6)</td><td>2 (L1, L5+L6)</td></tr>
+<tr><td>Turbine stack length</td><td>116 mm</td><td>90 mm (−26 mm)</td></tr>
+<tr><td>Parts removed</td><td></td><td>L3+L4, rotor 2 with its carbon wrap, hub and 4 M3 screws, rotor spacer</td></tr>
+<tr><td>Ideal blade work</td><td>102 kJ/kg (73.5 + 28.6)</td><td>73.5 kJ/kg, 72 % of the two-row ideal</td></tr>
+<tr><td>Ideal blade efficiency</td><td>88 %</td><td>63 %</td></tr>
+<tr><td>3D CFD (205 W, 18 %)</td><td>applies</td><td>not run</td></tr>
+<tr><td>Rotor 2 share of shaft work (estimate)</td><td>~15–30 %, ~30–60 W of the 205 W</td><td>keeps ~70–85 %, roughly 145–175 W</td></tr>
+<tr><td>Nozzle, shaft, bearings, gears, plate</td><td>same</td><td>same</td></tr>
+</table>
+<p>Ideal values are lossless at 85 psia and 36,000 rpm; blade efficiency is ideal blade work over the 116 kJ/kg jet energy. The CFD modeled the two-stage design only. One stage has no stator or rotor-2 losses but sends more energy out the exhaust. The CFD reports total power only, so the rotor-2 share is a velocity-triangle estimate: 14 % from the mean-line with the same-part blade, 26–28 % from our design-point triangle with an incidence loss. Rotor 2's torque acts on the same shaft at the same rpm, so it is power; it adds little because rotor 1 has already taken most of the jet's energy. The official run is the measurement.</p>
 
 <h2>7. Built to be changed</h2>
 <table>
@@ -153,18 +166,19 @@
 <tr><td>Bolt-together housing (L1, L3+L4, L5+L6)</td><td>Lipped joints and 8 through-bolts. Remove any section and the stack still locates and seals. On Sunday, L5+L6 mated directly to L1.</td></tr>
 <tr><td>One rotor part</td><td>Rotors 1 and 2 are the same print, flange-clamped with M3 screws, so the remaining rotor fits either pocket.</td></tr>
 <tr><td>Nozzle throat cartridges</td><td>6, 7.5 and 9 mm² for a weaker or stronger supply.</td></tr>
-<tr><td>Output gears</td><td>200T, 240T, 304T on the same 16T pinion: 12.5, 15 or 19 : 1 to match the dyno.</td></tr>
+<tr><td>Output gears and motor plate</td><td>200T, 240T, 304T on the same 16T pinion: 12.5, 15 or 19 : 1. The dyno is a 1 hp (~746 W) motor, well above our output. The 1/8 in aluminium plate has a turbine position for each, at 108, 128 and 160 mm from the dyno shaft, each with the full shaft, stator-bolt and bracket hole set. A ratio change means swapping the gear and moving the turbine; the plate stays.</td></tr>
 <tr><td>One shaft and bearing size</td><td>6 mm shaft, 626 bearings everywhere.</td></tr>
 <tr><td>CAD in code, small PRs</td><td>Geometry, nozzle, fits and gears changed in small reviewed PRs while the printers ran. The CAD viewer has an As built mode for this configuration.</td></tr>
 </table>
+<figure><img src="../assets/figures/plate_positions.png"><figcaption>Motor plate: dyno motor cutout and three turbine positions (left); turbine and 240T gear on the dyno motor (right).</figcaption></figure>
 
-<h2>8. Results</h2>
-<table>
-<tr><th>Metric</th><th>Measured (as built)</th><th>Predicted (two-stage design)</th></tr>
-<tr><td>Peak power</td><td>pending</td><td class="n">205 W (CFD) · 490 to 730 W (simple model, upper bound)</td></tr>
-<tr><td>Energy in 30 s</td><td>pending</td><td class="n">6.2 kJ (CFD) · 15 to 22 kJ (simple model)</td></tr>
-<tr><td>Turbine speed at peak</td><td>pending</td><td class="n">36,000 rpm design</td></tr>
-</table>
+<h2>8. How we used Claude Code</h2>
+<p>34 of the repo's 63 commits are co-authored by Claude, including 25 CAD revisions on Saturday from 2:15 to 11:01 PM. We made the engineering calls. Claude Code kept the CAD moving as fast as the printers.</p>
+<ul>
+<li><b>Measurement to geometry.</b> Dump test to operating point to mean-line blade layout.</li>
+<li><b>CAD revised while we printed.</b> Rotor resize, nozzles, gears, bracket and print clearances, one commit each.</li>
+<li><b>Sunday rebuild.</b> A script regenerated the one-stage STEP and the as-built viewer.</li>
+</ul>
 
 <h2>9. Lessons and next revision</h2>
 <ul>
