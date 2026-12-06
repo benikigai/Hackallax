@@ -7763,7 +7763,7 @@ main {
 <li><b>Bolt-together housing.</b> Three printed sections, lipped joints, 8 through-bolts. Any section can come out and the stack still locates and seals.</li>
 <li><b>One rotor part.</b> Rotor 1 and rotor 2 are the same print, clamped by a flange with M3 screws. It runs in either pocket.</li>
 <li><b>Swappable nozzle throat.</b> 6, 7.5 and 9 mm² cartridges for a weaker or stronger supply.</li>
-<li><b>Swappable gears.</b> 200T, 240T and 304T output gears on the same 16T pinion: 12.5, 15 or 19 : 1 for the dyno.</li>
+<li><b>Swappable gears.</b> 200T, 240T and 304T output gears on the same 16T pinion: 12.5, 15 or 19 : 1. The plate has a turbine position for each.</li>
 <li><b>One shaft size.</b> 6 mm shaft and 626 bearings everywhere, so spares fit anywhere.</li>
 </ul>
 </div>
@@ -7785,6 +7785,75 @@ main {
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>The output gear in the photo is the 240-tooth part (15 : 1). We checked it by counting teeth from the top-down photo: a Fourier count around the rim peaks at 236 to 241, which rules out the 200T.</p>
 <p>Gear tooth counts and throat areas are from the design-decisions and power slides. The 6 mm shaft and 626 bearings were locked on day one so every shaft and bore matches.</p>
+</div>
+</div>
+</div>
+</div>
+</aside></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3b1565a6">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="The-plate:-one-part,-three-gear-ratios">The plate: one part, three gear ratios<a class="anchor-link" href="#The-plate:-one-part,-three-gear-ratios">¶</a></h2><img alt="Bare motor plate with the dyno motor cutout and three turbine positions labeled, next to the turbine and 240T gear mounted on the dyno motor" src="assets/figures/plate_positions.png" style="width:100%"/>
+<div class="key">The dyno motor bolts on once. The turbine bolts at <b>108, 128 or 160 mm</b> from it to mesh a <b>200T, 240T or 304T</b> gear. Changing the ratio means swapping the gear and moving the turbine. The plate stays.</div>
+</div>
+</div>
+</div>
+</div><aside class="notes">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c82f8bf8">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Each turbine position repeats the full hole set: a shaft hole, eight stator bolt holes and three bracket holes. The positions sit 32 and 52 mm apart, matching the 16T pinion's centre distance to each output gear at module 1: (16+200)/2 = 108, (16+240)/2 = 128, (16+304)/2 = 160 mm.</p>
+<p>Hole positions come from the plate drill template (v3, Dec 5 6:08 PM) generated from the CAD.</p>
+</div>
+</div>
+</div>
+</div>
+</aside></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b804f395">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="How-we-used-Claude-Code-for-CAD-and-design">How we used Claude Code for CAD and design<a class="anchor-link" href="#How-we-used-Claude-Code-for-CAD-and-design">¶</a></h2><div class="stats">
+<div class="stat"><div class="v">34 of 63</div><div class="l">repo commits co-authored by Claude</div></div>
+<div class="stat"><div class="v">25</div><div class="l">CAD revisions in 9 hours, Saturday 2 to 11 PM</div></div>
+<div class="stat"><div class="v">1 change</div><div class="l">per commit, each one reviewable and reversible</div></div>
+</div>
+<div class="cols">
+<div>
+<ul class="reasons">
+<li><b>Measurement to geometry.</b> Turned the dump test into an operating point, then a five-region mean-line layout.</li>
+<li><b>CAD, one revision at a time.</b> Block-out, blades and vanes, resize to 2.5 in and 36 krpm, bracket and inserts, three gear options, print clearances, then the C-D nozzle neck and flare.</li>
+<li><b>Built for printing.</b> STEP and STL exports per part, clearances and insert holes sized to the hardware we had.</li>
+</ul>
+</div>
+<div>
+<ul class="reasons">
+<li><b>Communicating it.</b> This deck, the figures and the 3D viewer are generated from the STEP by scripts.</li>
+<li><b>Adapting on Sunday.</b> The As built viewer mode and the one-stage STEP come from a script that edits the assembly. We labeled the build photos against the CAD and checked the gear tooth count from a photo.</li>
+</ul>
+</div>
+</div>
+<div class="key">Claude Code kept the CAD moving as fast as the printers. We made the engineering calls; it made each one a clean, checkable change.</div>
+</div>
+</div>
+</div>
+</div><aside class="notes">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d65147fb">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Numbers are from git history: 34 of the repo's 63 commits carry a Claude co-author line. The 25 feat(cad)/fix(cad) commits run from the layer-cake block-out at 2:15 PM Saturday to the bracket fillets at 11:01 PM.</p>
+<p>Sunday's as-built STEP is cad/curtis_as_built_1stage.step, generated by presentation/build/make_as_built_step.py.</p>
 </div>
 </div>
 </div>

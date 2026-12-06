@@ -115,3 +115,25 @@ a.annotate("Removed on Sunday:\nmiddle section (rotor-1 casing\n+ redirect stato
            arrowprops=dict(arrowstyle="->", color=RED, lw=2))
 fig.tight_layout(pad=0.6)
 save(fig, "design_evolution.png")
+
+# 4. Motor plate: bare, and with the turbine and 240T gear on the dyno motor
+fig, (a, b) = plt.subplots(1, 2, figsize=(17, 6.6), gridspec_kw=dict(width_ratios=[1.6, 1]))
+fig.patch.set_facecolor(BG)
+show(a, Image.open(P + "plate-bare.jpg"), "1/8 in aluminium plate, 293 x 178 mm")
+callouts(a, [
+    ("Dyno motor shaft + bolt holes", (512, 480), (420, 100)),
+    ("Turbine for 200T\n108 mm centres", (1006, 490), (930, 860)),
+    ("Turbine for 240T (as built)\n128 mm centres", (1096, 490), (1080, 120)),
+    ("Turbine for 304T\n160 mm centres", (1242, 488), (1380, 860)),
+])
+im = Image.open(P + "plate-mounted.jpg")
+show(b, im, "Turbine and 240T gear on the dyno motor")
+s = im.size[0] / 1876
+callouts(b, [
+    ("Dyno motor", (980 * s, 330 * s), (1000 * s, 120 * s)),
+    ("Motor plate", (110 * s, 820 * s), (260 * s, 600 * s)),
+    ("One-stage turbine", (420 * s, 1250 * s), (380 * s, 1820 * s)),
+    ("240T gear on splined hub", (1180 * s, 1230 * s), (1300 * s, 1700 * s)),
+])
+fig.tight_layout(pad=1.4)
+save(fig, "plate_positions.png")
