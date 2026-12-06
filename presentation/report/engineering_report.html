@@ -154,10 +154,11 @@
 <tr><td>Parts removed</td><td></td><td>L3+L4, rotor 2 with its carbon wrap, hub and 4 M3 screws, rotor spacer</td></tr>
 <tr><td>Ideal blade work</td><td>102 kJ/kg (73.5 + 28.6)</td><td>73.5 kJ/kg, 72 % of the two-row ideal</td></tr>
 <tr><td>Ideal blade efficiency</td><td>88 %</td><td>63 %</td></tr>
-<tr><td>3D CFD (205 W, 18 %)</td><td>applies</td><td>not run; don't scale it</td></tr>
+<tr><td>3D CFD (205 W, 18 %)</td><td>applies</td><td>not run</td></tr>
+<tr><td>Rotor 2 share of shaft work (estimate)</td><td>~15–30 %, ~30–60 W of the 205 W</td><td>keeps ~70–85 %, roughly 145–175 W</td></tr>
 <tr><td>Nozzle, shaft, bearings, gears, plate</td><td>same</td><td>same</td></tr>
 </table>
-<p>Ideal values are lossless at 85 psia and 36,000 rpm; blade efficiency is ideal blade work over the 116 kJ/kg jet energy. The CFD modeled the two-stage design only. One stage has no stator or rotor-2 losses but sends more energy out the exhaust, so we do not scale the 205 W. The official run is the measurement.</p>
+<p>Ideal values are lossless at 85 psia and 36,000 rpm; blade efficiency is ideal blade work over the 116 kJ/kg jet energy. The CFD modeled the two-stage design only. One stage has no stator or rotor-2 losses but sends more energy out the exhaust. The CFD reports total power only, so the rotor-2 share is a velocity-triangle estimate: 14 % from the mean-line with the same-part blade, 26–28 % from our design-point triangle with an incidence loss. Rotor 2's torque acts on the same shaft at the same rpm, so it is power; it adds little because rotor 1 has already taken most of the jet's energy. The official run is the measurement.</p>
 
 <h2>7. Built to be changed</h2>
 <table>
@@ -165,7 +166,7 @@
 <tr><td>Bolt-together housing (L1, L3+L4, L5+L6)</td><td>Lipped joints and 8 through-bolts. Remove any section and the stack still locates and seals. On Sunday, L5+L6 mated directly to L1.</td></tr>
 <tr><td>One rotor part</td><td>Rotors 1 and 2 are the same print, flange-clamped with M3 screws, so the remaining rotor fits either pocket.</td></tr>
 <tr><td>Nozzle throat cartridges</td><td>6, 7.5 and 9 mm² for a weaker or stronger supply.</td></tr>
-<tr><td>Output gears and motor plate</td><td>200T, 240T, 304T on the same 16T pinion: 12.5, 15 or 19 : 1. The 1/8 in aluminium plate has a turbine position for each, at 108, 128 and 160 mm from the dyno shaft, each with the full shaft, stator-bolt and bracket hole set. A ratio change means swapping the gear and moving the turbine; the plate stays.</td></tr>
+<tr><td>Output gears and motor plate</td><td>200T, 240T, 304T on the same 16T pinion: 12.5, 15 or 19 : 1. The dyno is a 1 hp (~746 W) motor, well above our output. The 1/8 in aluminium plate has a turbine position for each, at 108, 128 and 160 mm from the dyno shaft, each with the full shaft, stator-bolt and bracket hole set. A ratio change means swapping the gear and moving the turbine; the plate stays.</td></tr>
 <tr><td>One shaft and bearing size</td><td>6 mm shaft, 626 bearings everywhere.</td></tr>
 <tr><td>CAD in code, small PRs</td><td>Geometry, nozzle, fits and gears changed in small reviewed PRs while the printers ran. The CAD viewer has an As built mode for this configuration.</td></tr>
 </table>
