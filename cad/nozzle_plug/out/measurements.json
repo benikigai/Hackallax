@@ -1,0 +1,25 @@
+{
+  "rh": 26.75,
+  "rt": 31.75,
+  "throat_width_mm": 2.437056816936518,
+  "throat_area_mm2": 12.208747638691147,
+  "pressure_load_N": 9.25940233562764,
+  "screw_dir_deg_from_tangential": 32.0,
+  "throat_chord_normal_deg": 33.32597450296573,
+  "screw_pitch_mm_per_rev": 114.84047047658787,
+  "plug_volume_mm3": 40.526489706459536,
+  "plug_z_max": 58.75000010000114,
+  "recess": 0.25,
+  "glue_gap": 0.1,
+  "bond_area_mm2": 51.330740767130685,
+  "min_wall_mm": 0.5979484867816627,
+  "open_area_mm2": 1.4520946597377922,
+  "gap_ring_mm2": 1.491788310776003,
+  "hole": {
+    "added": true,
+    "theta_deg": 30.192606956836965,
+    "wall_left_mm": 0.8020460729201895
+  },
+  "max_sweep_interference_mm3": 0.0,
+  "sweep_steps": 46
+}
