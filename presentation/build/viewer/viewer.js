@@ -26,7 +26,7 @@ const role = (p) => {
   if (/^Flange screw/.test(n)) return r({ off: z0 < 75 ? -62 : 18, spin: 1 });
   if (/^Rotor 1 CF/.test(n)) return r({ off: -30, spin: 1, mat: 'cf', label: 'Carbon-fibre hoop wrap' });
   if (/^Rotor 2 CF/.test(n)) return r({ off: 58, spin: 1, mat: 'cf' });
-  if (/^Rotor 1$/.test(n)) return r({ off: -14, spin: 1, mat: 'rotor', label: 'Rotor 1', below: true });
+  if (/^Rotor 1$/.test(n)) return r({ off: -14, spin: 1, mat: 'rotor', label: 'Rotor 1', labelAsBuilt: 'Rotor (single row)', below: true });
   if (/^Rotor 2/.test(n)) return r({ off: 42, spin: 1, mat: 'rotor', label: 'Rotor 2', below: true });
   if (/^Rotor spacer/.test(n)) return r({ off: 6, spin: 1 });
   if (/^Shaft$/.test(n)) return r({ off: 0, spin: 1 });
@@ -41,6 +41,14 @@ const role = (p) => {
   if (/^solid_/.test(n)) return r({ dyno: true, off: 240, mat: /^solid_(9|15|16)$/.test(n) ? 'dyno' : 'steel', section: false });
   return r({});
 };
+
+// As built (Sun Dec 6): the middle housing (L3+L4: rotor-1 casing + redirect stator), the second rotor
+// and the rotor spacer were left out after a fit problem. The outlet housing bolts straight to the
+// inlet housing, so everything downstream of the cut moves 26 mm towards the inlet, and the single
+// rotor runs in what was the rotor-2 casing.
+const AS_BUILT_CUT = 26;   // mm: L3+L4 stack height between its two mating faces (z 59 -> 85)
+const removedAsBuilt = (p) => /^L3\+L4|^Rotor 2|^Rotor spacer/.test(p.name) || (/^Flange screw/.test(p.name) && p.bbox[0][2] > 75);
+const shiftAsBuilt = (p) => (p.bbox[0][2] >= 83 && !/^Shaft$|^Case (bolt|nut)/.test(p.name)) ? -AS_BUILT_CUT : 0;
 
 // ---------- renderer / scene ----------
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
@@ -128,7 +136,7 @@ for (const p of PARTS) {
   const pivot = new THREE.Group(); pivot.position.set(ax[0], ax[1], 0); pivot.add(mesh);
   root.add(pivot);
   const c = p.bbox[0].map((v, i) => (v + p.bbox[1][i]) / 2);
-  items.push({ p, R, pivot, mesh, c });
+  items.push({ p, R, pivot, mesh, c, gone: removedAsBuilt(p), shift: shiftAsBuilt(p) });
 }
 
 // ---------- labels ----------
@@ -140,7 +148,7 @@ for (const it of items) if (it.R.label) {
 }
 
 // ---------- UI ----------
-const ui = { dyno: false, auto: true, explode: 0, manual: null, section: false, xray: false, idleUntil: 0 };
+const ui = { asbuilt: false, dyno: false, auto: true, explode: 0, manual: null, section: false, xray: false, idleUntil: 0 };
 const $ = (id) => document.getElementById(id);
 $('play').onclick = () => { ui.auto = !ui.auto; $('play').textContent = ui.auto ? '❚❚' : '▶'; };
 $('explode').oninput = (e) => { ui.manual = +e.target.value; };
@@ -148,6 +156,7 @@ $('explode').ondblclick = () => { ui.manual = null; };
 const autoSection = (t) => { const s = t % LOOP; return s > 17 && s < 21.5; };
 $('section').onclick = () => { ui.sectionTouched = true; ui.section = !ui.section; $('section').classList.toggle('on', ui.section); };
 $('dyno').onclick = () => { ui.dyno = !ui.dyno; $('dyno').classList.toggle('on', ui.dyno); };
+$('asbuilt').onclick = () => { ui.asbuilt = !ui.asbuilt; $('asbuilt').classList.toggle('on', ui.asbuilt); };
 $('xray').onclick = () => { ui.xray = !ui.xray; $('xray').classList.toggle('on', ui.xray); };
 controls.addEventListener('start', () => { ui.idleUntil = performance.now() + 8000; });
 // Forward slide-navigation keys to the reveal.js deck that hosts this iframe.
@@ -182,7 +191,7 @@ const clock = new THREE.Clock();
 const q = new URLSearchParams(location.search);
 let t = +(q.get('t') ?? 0), spin = 0, yaw = THREE.MathUtils.degToRad(+(q.get('yaw') ?? 20)), camDist = 700;
 if (q.has('t')) ui.explode = autoExplode(t);
-for (const k of ['section', 'xray', 'dyno']) if (q.has(k)) { ui[k] = true; ui.sectionTouched ||= k === 'section'; $(k).classList.add('on'); }
+for (const k of ['section', 'xray', 'dyno', 'asbuilt']) if (q.has(k)) { ui[k] = true; ui.sectionTouched ||= k === 'section'; $(k).classList.add('on'); }
 const box = new THREE.Box3(), v = new THREE.Vector3(), sphere = new THREE.Sphere();
 function frame() {
   const dt = Math.min(clock.getDelta(), 0.05);
@@ -196,9 +205,10 @@ function frame() {
   centre.rotation.y = yaw;
 
   for (const it of items) {
-    it.pivot.visible = !it.R.dyno || ui.dyno;
+    it.pivot.visible = (!it.R.dyno || ui.dyno) && !(ui.asbuilt && it.gone);
     if (it.label) it.label.hidden = !it.pivot.visible;
-    it.pivot.position.z = it.R.off * ui.explode;
+    if (it.label && it.R.labelAsBuilt) it.label.lastChild.textContent = ui.asbuilt ? it.R.labelAsBuilt : it.R.label;
+    it.pivot.position.z = it.R.off * ui.explode + (ui.asbuilt ? it.shift : 0);
     it.pivot.rotation.z = spin * it.R.spin;
   }
   const cut = ui.sectionTouched || !ui.auto ? ui.section : autoSection(t);
@@ -212,7 +222,7 @@ function frame() {
   box.makeEmpty();
   for (const it of items) {
     if (!it.pivot.visible) continue;
-    const [a, b] = it.p.bbox, o = it.R.off * ui.explode;
+    const [a, b] = it.p.bbox, o = it.R.off * ui.explode + (ui.asbuilt ? it.shift : 0);
     box.expandByPoint(v.set(a[2] + o, a[0], a[1])); box.expandByPoint(v.set(b[2] + o, b[0], b[1]));
   }
   box.getBoundingSphere(sphere);
@@ -238,7 +248,7 @@ function frame() {
   const w = innerWidth, h = innerHeight;
   for (const it of items) if (it.label) {
     const [a, b] = it.p.bbox;
-    v.set(it.R.below ? a[0] - 4 : b[0] + 4, it.c[1], it.c[2] + it.R.off * ui.explode);   // CAD x is world up
+    v.set(it.R.below ? a[0] - 4 : b[0] + 4, it.c[1], it.c[2] + it.R.off * ui.explode + (ui.asbuilt ? it.shift : 0));   // CAD x is world up
     v.applyMatrix4(root.matrixWorld).project(camera);
     it.label.style.left = `${(v.x * 0.5 + 0.5) * w}px`;
     it.label.style.top = `${(-v.y * 0.5 + 0.5) * h}px`;

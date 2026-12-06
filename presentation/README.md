@@ -18,11 +18,15 @@ Jupyter slide deck for the Parallax Hackathon final: the Curtis air turbine.
 3. How an impulse turbine works: nozzle, blades, second row
 4. Why a Curtis turbine
 5. The device: interactive exploded CAD
-6. Key design decisions, and why
-7. Carbon-fibre hoop wrap
-8. From air to the dyno: speed, power and gearing
-9. CFD: 3D flow animation (`assets/cfd_flow.html`, iframe), mid-span Mach map, key numbers (from the `feat/cfd-slide` branch)
-10. Results: predicted values shown, measured values **to fill in**
+6. How we adapted: two stages down to one (timeline + designed vs as-built CAD)
+7. Why stage 2 came out: assembly-order deadlock animation (`assets/assembly_deadlock.html`, iframe)
+8. What we built, next to the CAD (labeled photo of the three as-built pieces)
+9. Built to be changed: the modular choices, with the labeled assembled photo
+10. Key design decisions, and why
+11. Carbon-fibre hoop wrap
+12. From air to the dyno: speed, power and gearing
+13. CFD: 3D flow animation (`assets/cfd_flow.html`, iframe), mid-span Mach map, key numbers (from the `feat/cfd-slide` branch)
+14. Results: predicted values shown, measured values **to fill in**
 
 Each content slide ends with an orange `key` box: the one point to remember.
 
@@ -38,8 +42,8 @@ To present from Jupyter instead (RISE / JupyterLab slideshow), the notebook work
 ## CAD viewer
 
 - The loop runs: assembled, explode along the shaft, hold, collapse, section cut. Drag to orbit (the auto-rotate pauses for 8 s), scroll to zoom.
-- Buttons: pause, explode slider (double-click to return to auto), Section, X-ray, Dyno (the organizers' dyno motor and mount, hidden by default).
-- URL options for stills: `cad_viewer.html?t=9&yaw=15&section` (`t` = seconds into the 22 s loop; also `xray`, `dyno`).
+- Buttons: pause, explode slider (double-click to return to auto), Section, As built (middle section and rotor 2 removed, outlet moved 26 mm toward the inlet), X-ray, Dyno (the organizers' dyno motor and mount, hidden by default).
+- URL options for stills: `cad_viewer.html?t=9&yaw=15&section` (`t` = seconds into the 22 s loop; also `xray`, `dyno`, `asbuilt`).
 - Source geometry: `../cad/curtis_blockout.step`. After a CAD change: `OCP_PYTHON=/path/to/python-with-cadquery-ocp ./build.sh --all`
   (`pip install cadquery-ocp numpy`). Part roles (explode offset, colour, spin) are matched by part name in `build/viewer/viewer.js`.
 - The gears are the assembly's pitch cylinders. The separate herringbone exports don't match the assembly's module (240T at m 1.25 vs pinion at m 1).
@@ -50,3 +54,7 @@ To present from Jupyter instead (RISE / JupyterLab slideshow), the notebook work
 - Turbine-type chart: textbook lossless blade efficiency (nozzle at 70° from axial), with rpm at our 482 m/s ideal jet and 56 mm mean diameter.
 - Carbon-fibre chart: `handoff/turbine-cfd/results/phase2_structure/stress_summary.md` (closed form, earlier 2 in rotor), re-plotted against tip speed.
 - Power and torque curves: ideal two-row Curtis curve shape, scaled to a 40–60 % overall-efficiency band; 97 % gear mesh efficiency assumed.
+
+## Build photos
+
+`assets/photos/` holds the team's as-built photos (downscaled) and CAD viewer stills. `python3 build/make_photo_figures.py` draws the labeled figures into `assets/figures/` (callout positions are set by hand in the script).
