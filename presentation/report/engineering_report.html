@@ -42,8 +42,8 @@
 <div class="meta">Benjamin Shyong · Fan Wang · Jascha Wilcox · Claire Traweek &nbsp;|&nbsp; Repository: github.com/benikigai/Hackallax &nbsp;|&nbsp; Deck: presentation/slides.html</div>
 
 <h2>1. Summary</h2>
-<p>We built a 3D-printed impulse air turbine sized around the one air supply we'd actually get: a 15 gal tank feeding 25 ft of ¼ in hose. We designed it as a two-stage Curtis turbine, two rotor rows on one shaft, because that extracts the most from a small, fast jet at an rpm printed plastic can survive.</p>
-<p>At assembly on Sunday we found that stage 2 had no assembly order that worked. Every path left a screw we couldn't reach. Because the housing bolts together in sections and the rotors are one shared part, we removed the middle section and rotor 2 and built a working one-stage turbine with no reprints.</p>
+<p>A 3D-printed impulse air turbine, sized to the measured event supply: a 15 gal tank through 25 ft of ¼ in hose. We designed two stages (two rotor rows on one shaft) because that gets the most from a small, fast jet at an rpm printed plastic survives.</p>
+<p>At assembly, stage 2 had no order that worked: every path left a screw we couldn't reach. The housing bolts together in sections and both rotors are the same part, so we removed the middle section and rotor 2 and built one stage with no reprints.</p>
 <div class="stats">
   <div class="stat"><div class="v">~10.5 g/s</div><div class="l">air at the turbine, ~85 psia (supply model, measured dump test)</div></div>
   <div class="stat"><div class="v">36,000 rpm</div><div class="l">design speed, 127 m/s tip</div></div>
@@ -53,8 +53,8 @@
 <div class="box">All predictions in this report are for the two-stage design. The as-built turbine has one stage, so expect less. Measured results from the official rig: <b>pending</b>.</div>
 
 <h2>2. Requirement: a hose-limited air supply</h2>
-<p>Each run is 30 s, scored on peak watts and total joules. We measured the supply with an open-hose dump test: the tank fell from 200 to 120 psig in 30 s. A hose-and-fittings model calibrated to that test gives about <b>85 psia and 10.5 g/s at the motor</b> (band 9 to 12 g/s). Expanding that to atmosphere is 116 kJ/kg of isentropic work, so <b>~1.2 kW is in the air</b> if converted perfectly. The tank stays above the regulator set point for about 28 of the 30 s, so a run is close to constant pressure.</p>
-<p><b>Design consequence:</b> the hose, not the tank, limits us. We get a small, fast stream, so we need a machine that makes torque from a small, fast jet.</p>
+<p>Each run is 30 s, scored on peak watts and total joules. Open-hose dump test: the tank fell from 200 to 120 psig in 30 s. A hose-and-fittings model calibrated to that test gives about <b>85 psia and 10.5 g/s at the motor</b> (band 9 to 12 g/s). Expanding that to atmosphere is 116 kJ/kg of isentropic work, so <b>~1.2 kW is in the air</b> if converted perfectly. The tank stays above the regulator set point for about 28 of the 30 s, so a run is close to constant pressure.</p>
+<p><b>Design consequence:</b> the hose sets the power. We need torque from a small, fast jet.</p>
 
 <h2>3. Design</h2>
 <h3>Why an impulse Curtis stage</h3>
@@ -95,7 +95,7 @@
 <tr><td>Leaving velocity</td><td class="n">167 m/s</td></tr>
 <tr><td>Ideal unloaded runaway</td><td class="n">76,884 rpm</td></tr>
 </table>
-<p>Rotor 1 does about ¾ of the ideal work. That split is what made removing stage 2 an acceptable trade on Sunday.</p>
+<p>Rotor 1 does about ¾ of the ideal work. That split made dropping stage 2 an acceptable trade.</p>
 </div>
 </div>
 
@@ -145,7 +145,7 @@
 <figure><img src="../assets/figures/design_evolution.png"><figcaption>Designed vs as built, exploded CAD. The as-built STEP is cad/curtis_as_built_1stage.step.</figcaption></figure>
 
 <h3>What the change costs</h3>
-<p>The flow path is still nozzle, rotor, outlet, and the nozzle does all the expansion, so the rotor sees the jet it was designed for. We give up the second row: ideally 28 % of the blade work. The jet now leaves the single rotor faster and carries that energy out of the outlet. We have not re-run the CFD for one stage.</p>
+<p>The flow path is still nozzle, rotor, outlet, and the nozzle does all the expansion, so the rotor sees its design jet. We give up the second row, ideally 28 % of the blade work, which now leaves through the outlet. We have not re-run CFD for one stage.</p>
 
 <h2>7. Built to be changed</h2>
 <table>
@@ -155,7 +155,7 @@
 <tr><td>Nozzle throat cartridges</td><td>6, 7.5 and 9 mm² for a weaker or stronger supply.</td></tr>
 <tr><td>Output gears</td><td>200T, 240T, 304T on the same 16T pinion: 12.5, 15 or 19 : 1 to match the dyno.</td></tr>
 <tr><td>One shaft and bearing size</td><td>6 mm shaft, 626 bearings everywhere.</td></tr>
-<tr><td>CAD in code, small PRs</td><td>Geometry, nozzle, fits and gear options changed in reviewed PRs fast enough to keep the printers busy. The CAD viewer has an As built mode for this configuration.</td></tr>
+<tr><td>CAD in code, small PRs</td><td>Geometry, nozzle, fits and gears changed in small reviewed PRs while the printers ran. The CAD viewer has an As built mode for this configuration.</td></tr>
 </table>
 
 <h2>8. Results</h2>
@@ -171,7 +171,7 @@
 <li><b>Review assembly order, not just final fit.</b> Add a build-sequence check to CAD review: for each fastener, is there a tool path at the moment it's installed?</li>
 <li><b>Two-stage fix.</b> Mirror rotor 2 so its M3 screws face out the back, and add a radial access hole for the hub setscrew, or use an end-accessible clamp hub.</li>
 <li><b>Re-run CFD for one stage</b> and compare with the official run.</li>
-<li><b>Keep the modular split.</b> It turned a failed stage into a working turbine in an afternoon.</li>
+<li><b>Keep the modular split.</b> It turned a failed stage into a one-stage build with no reprints.</li>
 </ul>
 
 <h2>10. Files</h2>

@@ -7566,8 +7566,8 @@ main {
 <div>
 <ol class="steps">
 <li><b>The nozzle makes a jet.</b> Air expands through a converging-diverging nozzle and leaves at about <b>480 m/s (Mach 1.8)</b>. All of the pressure is spent here.</li>
-<li><b>The blades turn the jet around.</b> Curved blades catch the jet and send it back the way it came. Reversing the flow pushes the blade forward, like a hose jet spinning a paddle wheel.</li>
-<li><b>A second row catches what's left.</b> The jet still leaves rotor 1 fast. A fixed <b>stator</b> turns it back, and <b>rotor 2</b> on the same shaft takes a second bite. Two rows on one jet is a <b>Curtis stage</b>.</li>
+<li><b>The blades turn the jet around.</b> Curved blades reverse the jet. Turning it around pushes the blade forward.</li>
+<li><b>A second row catches what's left.</b> The jet still leaves rotor 1 fast. A fixed <b>stator</b> turns it, and <b>rotor 2</b> on the same shaft takes a second bite. Two rotor rows on one jet is a <b>Curtis turbine</b>.</li>
 </ol>
 </div>
 <div>
@@ -7603,7 +7603,7 @@ main {
 <div>
 <ul class="reasons">
 <li><b>Half the rpm.</b> A Curtis stage works best when the blades move at about <b>¼ of the jet speed</b>: ~38k rpm on our 56 mm rotor. One row of blades wants 77k; a reaction turbine wants 154k. Printed plastic can't survive those speeds.</li>
-<li><b>Made for a small flow.</b> Our air needs only 4 of the 17 nozzle passages. Impulse stages run happily part-fed; reaction stages don't.</li>
+<li><b>Made for a small flow.</b> Our air needs only 4 of the 17 nozzle passages. Impulse stages run part-fed; reaction stages don't.</li>
 <li><b>Easy on plastic.</b> The rotors sit at atmospheric pressure: no pressure load, little leakage, little thrust.</li>
 <li><b>Simple.</b> 5 flow regions in 3 printed parts. The four-stage reaction design we rejected needed 8 blade rows.</li>
 </ul>
@@ -7665,7 +7665,7 @@ main {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="How-we-adapted:-two-stages-down-to-one">How we adapted: two stages down to one<a class="anchor-link" href="#How-we-adapted:-two-stages-down-to-one">¶</a></h2><div class="chain">
-<div class="box"><div class="t">Saturday</div><div class="d">Measured the air supply. Sized a two-stage Curtis turbine around it: two rotor rows on one shaft.</div></div>
+<div class="box"><div class="t">Saturday</div><div class="d">Measured the air supply. Sized a two-stage Curtis turbine around it.</div></div>
 <div class="arr">→</div>
 <div class="box"><div class="t">Saturday night</div><div class="d">Iterated the CAD in small PRs. Printed the housing in three bolt-together sections.</div></div>
 <div class="arr">→</div>
@@ -7674,7 +7674,7 @@ main {
 <div class="box us"><div class="t">Sunday, as built</div><div class="d">Pulled it and rotor 2. Outlet bolts straight to the inlet. One stage.</div></div>
 </div>
 <img alt="Exploded CAD of the two-stage design next to the one-stage as-built turbine" src="assets/figures/design_evolution.png" style="display:block;max-height:300px;width:auto;margin:10px auto 0"/>
-<div class="key">Stage 2 couldn't be assembled, so we took it out. No reprints. Same nozzle, rotor, shaft, bearings, bolts and gears. The design was built to <b>lose a section and still run</b>.</div>
+<div class="key">Stage 2 couldn't be assembled, so we removed it. No reprints. The design was built to <b>lose a section and still run</b>.</div>
 </div>
 </div>
 </div>
@@ -7687,8 +7687,8 @@ main {
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>Why: see the next slide. Stage 2 had no assembly order that worked.</p>
 <p>What changed: the middle housing section (L3+L4: rotor-1 casing and redirect stator), rotor 2 and the rotor spacer came out. The outlet housing (L5+L6) bolts straight onto the inlet housing (L1), so everything downstream moves 26 mm toward the inlet and the single rotor runs in what was the rotor-2 pocket.</p>
-<p>Why it still works: the flow path is still nozzle, rotor, outlet. The nozzle does all the expansion, so the rotor sees the same jet it was designed for.</p>
-<p>What it costs: rotor 1 does about three quarters of the ideal blade work (impulse slide), so losing rotor 2 gives up roughly the last quarter at best. Our CFD and model numbers are for the two-stage design.</p>
+<p>Why it still works: the flow path is still nozzle, rotor, outlet, and the nozzle does all the expansion. The rotor sees the jet it was designed for.</p>
+<p>What it costs: rotor 1 does about 72 % of the ideal blade work, so we give up the other 28 % at best. Our CFD and model numbers are for the two-stage design.</p>
 <p>The CAD viewer has an "As built" button that shows this configuration.</p>
 </div>
 </div>
@@ -7702,7 +7702,7 @@ main {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="Why-stage-2-came-out:-an-assembly-order-deadlock">Why stage 2 came out: an assembly-order deadlock<a class="anchor-link" href="#Why-stage-2-came-out:-an-assembly-order-deadlock">¶</a></h2><iframe class="viewer" src="assets/assembly_deadlock.html" style="height:400px" title="Animated section through the two-stage rotor stack showing why it could not be assembled"></iframe>
-<div class="key">Every part fit in its final position. <b>No order of assembly</b> could get them there with a key on every screw. One rotor removes the wall that caused it.</div>
+<div class="key">Every part fit in its final position. <b>No assembly order</b> got them there with a key on every screw. One stage removes the wall that caused it.</div>
 </div>
 </div>
 </div>
@@ -7772,7 +7772,7 @@ main {
 <div class="cap">The as-built stack, 240T output gear and 16T pinion. Same configuration as the CAD viewer's As built mode.</div>
 </div>
 </div>
-<div class="key">Every interface was a decision we could undo. That's what let an assembly deadlock cost us a stage, not the project.</div>
+<div class="key">Every interface could be undone. The deadlock cost us one stage and nothing else.</div>
 </div>
 </div>
 </div>
@@ -7804,7 +7804,7 @@ main {
 <tr><td>Three-part bolted housing</td><td>Print the parts in parallel and check each joint. Lipped joints locate the parts; 8 through-bolts clamp the stack. On Sunday it let us pull the middle section and keep going.</td></tr>
 <tr><td>Herringbone gears, 16T : 240T</td><td>The V-shaped teeth cancel axial thrust. 15 : 1 brings 36,000 rpm down to the dyno's range. Gears swap without new parts.</td></tr>
 </table>
-<div class="key">The pattern: keep <b>pressure and speed off the plastic</b>, and keep the build simple enough to <b>print, assemble and fix in a weekend</b>.</div>
+<div class="key">Keep <b>pressure and speed off the plastic</b>. Keep the build simple enough to <b>print, assemble and fix in a weekend</b>.</div>
 </div>
 </div>
 </div>
@@ -7831,7 +7831,7 @@ main {
 <h2 id="Carbon-fibre:-the-hoop-that-holds-the-rotor-together">Carbon fibre: the hoop that holds the rotor together<a class="anchor-link" href="#Carbon-fibre:-the-hoop-that-holds-the-rotor-together">¶</a></h2><div class="cols">
 <div>
 <ul class="reasons">
-<li><b>The problem.</b> At 36,000 rpm the rotor rim is pulled outward. Printed parts are weakest in exactly that direction, across the layers.</li>
+<li><b>The problem.</b> At 36,000 rpm the rotor rim is pulled outward. Printed parts are weakest in that direction, across the layers.</li>
 <li><b>The fix.</b> A <b>1 mm carbon-fibre band</b> around each rotor (Ø 69 mm) carries that hoop load. Carbon is many times stiffer and stronger than PETG.</li>
 <li><b>The result.</b> PETG safety factor goes <b>1.8 → 2.4</b> at our 127 m/s tip speed. The band itself runs at a safety factor of about 20.</li>
 <li><b>Bonuses.</b> Carbon barely shrinks in the cold exhaust (about −100 °C), and the band doubles as a tip seal and a containment ring.</li>
@@ -7854,7 +7854,7 @@ main {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>The stress numbers come from the earlier 2 in rotor geometry, compared at the same tip speed. The current rotor has a larger, 6 mm flanged bore, so treat SF 2.4 as indicative.</p>
-<p>Cold running: the expanded air is about 150–180 K. The band doesn't shrink but the PETG does, so a bonded ring can lose some margin when cold (phase-2 thermal table). Worth knowing if asked.</p>
+<p>Cold running: the expanded air is about 150–180 K. The band doesn't shrink but the PETG does, so a bonded ring can lose some margin when cold (phase-2 thermal table).</p>
 <p>Our first trial print of the two rotors was PLA on a Bambu H2C; the design material is PETG.</p>
 </div>
 </div>
@@ -7941,9 +7941,9 @@ main {
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="Results">Results<a class="anchor-link" href="#Results">¶</a></h2><div class="muted">Measured on the as-built one-stage turbine. Predictions are for the two-stage design, so expect less.</div>
 <div class="cmp">
-<div class="stat"><div class="l">Peak power</div><div class="v">— W</div><div class="m">predicted 205 W (3D CFD) · simple model 490–730 W</div></div>
-<div class="stat"><div class="l">Energy in 30 s</div><div class="v">— J</div><div class="m">predicted 6 kJ (3D CFD) · simple model 15–22 kJ</div></div>
-<div class="stat"><div class="l">Turbine speed at peak</div><div class="v">— rpm</div><div class="m">design 36,000 rpm</div></div>
+<div class="stat"><div class="l">Peak power</div><div class="v">pending</div><div class="m">predicted 205 W (3D CFD) · simple model 490–730 W</div></div>
+<div class="stat"><div class="l">Energy in 30 s</div><div class="v">pending</div><div class="m">predicted 6 kJ (3D CFD) · simple model 15–22 kJ</div></div>
+<div class="stat"><div class="l">Turbine speed at peak</div><div class="v">pending</div><div class="m">design 36,000 rpm</div></div>
 </div>
 <div class="placeholder" style="height:330px; margin-top:22px">Test-stand results go here</div>
 </div>
