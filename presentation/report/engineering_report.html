@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Just Impulse: Curtis Air Turbine, Engineering Report (as built)</title>
+<style>
+  @page { size: Letter; margin: 16mm 15mm 16mm 15mm; }
+  :root { --ink:#121826; --ink2:#4b5567; --acc:#e05a00; --line:#d9dee7; --bg2:#f5f7fa; }
+  * { box-sizing: border-box; }
+  body { font: 10.5pt/1.45 -apple-system, "Inter", "Helvetica Neue", Arial, sans-serif; color: var(--ink); margin: 0; }
+  h1 { font-size: 22pt; margin: 0 0 4px; letter-spacing: -.01em; }
+  h2 { font-size: 14pt; margin: 22px 0 8px; padding-bottom: 4px; border-bottom: 2px solid var(--acc); break-after: avoid; }
+  h3 { font-size: 11pt; margin: 14px 0 4px; color: var(--acc); text-transform: uppercase; letter-spacing: .05em; break-after: avoid; }
+  p { margin: 0 0 8px; }
+  ul, ol { margin: 0 0 8px 1.2em; padding: 0; } li { margin: 2px 0; }
+  .kicker { color: var(--acc); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: 8.5pt; }
+  .meta { color: var(--ink2); font-size: 9.5pt; margin-bottom: 12px; }
+  .box { background: var(--bg2); border-left: 4px solid var(--acc); padding: 9px 12px; margin: 10px 0; break-inside: avoid; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 9.5pt; break-inside: avoid; }
+  th, td { text-align: left; vertical-align: top; padding: 5px 7px; border-bottom: 1px solid var(--line); }
+  th { background: var(--bg2); font-weight: 700; }
+  td.n { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  figure { margin: 8px 0 12px; break-inside: avoid; }
+  figure img { width: 100%; display: block; border-radius: 4px; }
+  figcaption { color: var(--ink2); font-size: 8.8pt; margin-top: 4px; }
+  .g2 { break-inside: avoid; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 10px 0; }
+  .stat { border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; }
+  .stat .v { font-size: 15pt; font-weight: 750; } .stat .l { font-size: 8.5pt; color: var(--ink2); }
+  .timeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 8px 0; }
+  .timeline div { border: 1px solid var(--line); border-radius: 6px; padding: 7px 9px; font-size: 9pt; }
+  .timeline b { display: block; font-size: 9.5pt; }
+  .timeline .now { border-color: var(--acc); background: #fff4ec; }
+  .pb { break-before: page; }
+  .muted { color: var(--ink2); font-size: 9pt; }
+</style>
+</head>
+<body>
+
+<div class="kicker">Team Just Impulse · Hackallax 30-Second Air Motor Challenge · December 6, 2026</div>
+<h1>Curtis Air Turbine: engineering report, as built</h1>
+<div class="meta">Benjamin Shyong · Fan Wang · Jascha Wilcox · Claire Traweek &nbsp;|&nbsp; Repository: github.com/benikigai/Hackallax &nbsp;|&nbsp; Deck: presentation/slides.html</div>
+
+<h2>1. Summary</h2>
+<p>We built a 3D-printed impulse air turbine sized around the one air supply we'd actually get: a 15 gal tank feeding 25 ft of ¼ in hose. We designed it as a two-stage Curtis turbine, two rotor rows on one shaft, because that extracts the most from a small, fast jet at an rpm printed plastic can survive.</p>
+<p>At assembly on Sunday we found that stage 2 had no assembly order that worked. Every path left a screw we couldn't reach. Because the housing bolts together in sections and the rotors are one shared part, we removed the middle section and rotor 2 and built a working one-stage turbine with no reprints.</p>
+<div class="stats">
+  <div class="stat"><div class="v">~10.5 g/s</div><div class="l">air at the turbine, ~85 psia (supply model, measured dump test)</div></div>
+  <div class="stat"><div class="v">36,000 rpm</div><div class="l">design speed, 127 m/s tip</div></div>
+  <div class="stat"><div class="v">205 W</div><div class="l">3D CFD, two-stage design (18 % of ideal)</div></div>
+  <div class="stat"><div class="v">15 : 1</div><div class="l">16T : 240T drive, ~2,400 rpm at the dyno</div></div>
+</div>
+<div class="box">All predictions in this report are for the two-stage design. The as-built turbine has one stage, so expect less. Measured results from the official rig: <b>pending</b>.</div>
+
+<h2>2. Requirement: a hose-limited air supply</h2>
+<p>Each run is 30 s, scored on peak watts and total joules. We measured the supply with an open-hose dump test: the tank fell from 200 to 120 psig in 30 s. A hose-and-fittings model calibrated to that test gives about <b>85 psia and 10.5 g/s at the motor</b> (band 9 to 12 g/s). Expanding that to atmosphere is 116 kJ/kg of isentropic work, so <b>~1.2 kW is in the air</b> if converted perfectly. The tank stays above the regulator set point for about 28 of the 30 s, so a run is close to constant pressure.</p>
+<p><b>Design consequence:</b> the hose, not the tank, limits us. We get a small, fast stream, so we need a machine that makes torque from a small, fast jet.</p>
+
+<h2>3. Design</h2>
+<h3>Why an impulse Curtis stage</h3>
+<div class="g2">
+<div>
+<ul>
+<li><b>Half the rpm.</b> A Curtis stage peaks at blade speed ≈ 0.24 × jet speed: ~38k rpm on our 56 mm mean diameter. A single impulse row wants 77k and a 50 % reaction stage 154k. Printed plastic can't survive those.</li>
+<li><b>Partial admission.</b> Our flow needs only 4 of the 17 nozzle passages. Impulse stages run part-fed; reaction stages don't.</li>
+<li><b>No pressure on the plastic.</b> All expansion happens in the nozzle, so the rotors sit at atmospheric pressure: no pressure load, little leakage or thrust.</li>
+</ul>
+</div>
+<figure><img src="../assets/figures/turbine_type_efficiency.png"><figcaption>Lossless blade efficiency vs blade-speed ratio, nozzle at 70° from axial. rpm from our 482 m/s ideal jet on a 56 mm mean diameter.</figcaption></figure>
+</div>
+
+<h3>Key decisions</h3>
+<table>
+<tr><th style="width:32%">Decision</th><th>Reason</th></tr>
+<tr><td>All the pressure drop in the nozzle</td><td>Blades only harvest fast gas. The rotors sit at atmospheric pressure, so the plastic carries no pressure load.</td></tr>
+<tr><td>Choked converging-diverging nozzle, 7.5 mm² throat</td><td>Supersonic jet (design Mach 1.8, ~480 m/s). A choked throat sets the flow, so the turbine holds up when hose pressure sags. 6 and 9 mm² throats swap in.</td></tr>
+<tr><td>36,000 rpm on a 2.5 in rotor</td><td>Blade speed 0.22 × jet speed, near the Curtis optimum, at a 127 m/s tip speed a wrapped printed rotor can take.</td></tr>
+<tr><td>Rotor 2 is the same part as rotor 1</td><td>One print file, interchangeable spares. Costs some rotor-2 incidence loss.</td></tr>
+<tr><td>Three-section bolted housing</td><td>Print in parallel, check each joint. Lipped joints locate; 8 × ¼-20 through-bolts clamp. This is what let us remove a section on Sunday.</td></tr>
+<tr><td>1 mm carbon-fibre hoop on each rotor</td><td>Printed layers are weakest in the hoop direction. The band carries the rim load.</td></tr>
+<tr><td>Herringbone gears, 16T : 240T (15 : 1)</td><td>V teeth cancel axial thrust. 200T and 304T outputs fit for 12.5 or 19 : 1.</td></tr>
+<tr><td>6 mm shaft and 626 bearings everywhere</td><td>One shaft size across turbine and gear train, so spares fit anywhere.</td></tr>
+</table>
+
+<h2>4. Analysis</h2>
+<h3>Ideal stage</h3>
+<div class="g2">
+<figure><img src="../assets/figures/impulse_stages.png"><figcaption>Pressure and gas speed through the stage. Ideal, lossless velocity triangles at 85 psia, 36,000 rpm.</figcaption></figure>
+<div>
+<table>
+<tr><th>Quantity</th><th>Ideal value</th></tr>
+<tr><td>Rotor 1 work</td><td class="n">73.5 kJ/kg (72 %)</td></tr>
+<tr><td>Rotor 2 work</td><td class="n">28.6 kJ/kg (28 %)</td></tr>
+<tr><td>Blade efficiency, two rows</td><td class="n">88 %</td></tr>
+<tr><td>Leaving velocity</td><td class="n">167 m/s</td></tr>
+<tr><td>Ideal unloaded runaway</td><td class="n">76,884 rpm</td></tr>
+</table>
+<p>Rotor 1 does about ¾ of the ideal work. That split is what made removing stage 2 an acceptable trade on Sunday.</p>
+</div>
+</div>
+
+<h3>3D CFD of the two-stage design</h3>
+<div class="g2">
+<figure><img src="../assets/figures/cfd_mach_midspan.png"><figcaption>Mid-span Mach number around the full wheel, unrolled. The jet leaves four nozzle passages and slows through each row.</figcaption></figure>
+<div>
+<p>OpenFOAM, full 360° mesh with true blade counts (17 nozzle / 18 rotor / 17 redirect / 14 exit vanes), 297k cells, frozen rotor at 36,000 rpm, inlet matched to the supply model at 63 psia and 11.4 g/s.</p>
+<ul>
+<li>Nozzle jet <b>Mach 1.7, 458 m/s</b>: the nozzle works as designed.</li>
+<li>Net shaft power <b>205 W</b>, <b>18 %</b> of the 1.14 kW ideal. Losses: blade friction, shocks at rotor 1, rotor-2 incidence, and mixing of a jet that covers part of the wheel.</li>
+<li>At the dyno through 15 : 1: <b>0.79 N·m at 2,400 rpm</b>. 30 s energy <b>6.2 kJ</b>.</li>
+</ul>
+<p class="muted">Frozen-rotor model on a coarse mesh. An estimate, not a measurement.</p>
+</div>
+</div>
+
+<h3>Rotor structure</h3>
+<div class="g2">
+<figure><img src="../assets/figures/cf_safety_factor.png"><figcaption>Closed-form spinning disc and ring model (no FEA), re-plotted against tip speed. Indicative.</figcaption></figure>
+<div><p>At 127 m/s tip speed the PETG safety factor rises from <b>1.85 bare to 2.43 wrapped</b> (+32 %) with a 1 mm carbon-fibre hoop band. The band itself runs at a safety factor of about 20 and doubles as a tip seal and containment ring. The as-built rotor is PLA, so the margin is lower than the PETG design value.</p>
+<p><b>Never run unloaded.</b> Ideal runaway is about twice design speed, and rotor stress scales with speed squared.</p></div>
+</div>
+
+<h2>5. As built</h2>
+<figure><img src="../assets/figures/photo_parts_vs_cad.png"><figcaption>The three as-built pieces, labeled, next to the CAD in as-built mode.</figcaption></figure>
+<figure><img src="../assets/figures/photo_assembled_vs_cad.png"><figcaption>Assembled one-stage stack with the 240T output gear and 16T pinion. We confirmed the gear is the 240T by counting teeth in the top-down photo (Fourier count around the rim peaks at 236 to 241, ruling out the 200T).</figcaption></figure>
+
+<h2>6. The failure, and how we adapted</h2>
+<div class="timeline">
+  <div><b>Saturday</b>Measured the supply. Sized a two-stage Curtis turbine around it.</div>
+  <div><b>Saturday night</b>Iterated the CAD in small PRs. Printed the three-section housing and carbon-wrapped rotors.</div>
+  <div><b>Sunday, assembly</b>No assembly order for stage 2 worked. Every path left a screw we couldn't reach.</div>
+  <div class="now"><b>Sunday, as built</b>Removed the middle section and rotor 2. Outlet bolts straight to the inlet. One stage, no reprints.</div>
+</div>
+
+<h3>Assembly-order deadlock</h3>
+<p>Rotor 2 bolts to a metal hub (Ø22 flange, Ø10 barrel) that locks to the 6 mm shaft with a radial setscrew. The redirect-stator wall in the middle housing (L3+L4) has a Ø12 bore.</p>
+<div class="g2">
+<figure><img src="img/deadlock-1.png"><figcaption><b>Path 1: bolt rotor 2 to its hub first.</b> The rotor covers the setscrew. No key can reach it, so the hub spins loose on the shaft.</figcaption></figure>
+<figure><img src="img/deadlock-2.png"><figcaption><b>Path 2: lock the hub first.</b> The Ø12 stator bore can't pass the Ø22 hub, so L3+L4 must already be on. Its wall then sits where rotor 2's M3 screws go in.</figcaption></figure>
+<figure><img src="img/deadlock-3.png"><figcaption><b>Why CAD missed it.</b> Every part sits in a legal final pocket with 0 mm overlap. Nothing in a static assembly checks order, pass-through or tool reach.</figcaption></figure>
+<figure><img src="img/deadlock-4.png"><figcaption><b>The fix today.</b> Drop L3+L4 and rotor 2. L5+L6 plugs straight onto L1, 26 mm shorter. The single rotor runs in the old rotor-2 pocket.</figcaption></figure>
+</div>
+<p class="muted">Interactive version: presentation/assets/assembly_deadlock.html (four tabs, animated).</p>
+
+<figure><img src="../assets/figures/design_evolution.png"><figcaption>Designed vs as built, exploded CAD. The as-built STEP is cad/curtis_as_built_1stage.step.</figcaption></figure>
+
+<h3>What the change costs</h3>
+<p>The flow path is still nozzle, rotor, outlet, and the nozzle does all the expansion, so the rotor sees the jet it was designed for. We give up the second row: ideally 28 % of the blade work. The jet now leaves the single rotor faster and carries that energy out of the outlet. We have not re-run the CFD for one stage.</p>
+
+<h2>7. Built to be changed</h2>
+<table>
+<tr><th style="width:28%">Interface</th><th>What it let us do</th></tr>
+<tr><td>Bolt-together housing (L1, L3+L4, L5+L6)</td><td>Lipped joints and 8 through-bolts. Remove any section and the stack still locates and seals. On Sunday, L5+L6 mated directly to L1.</td></tr>
+<tr><td>One rotor part</td><td>Rotors 1 and 2 are the same print, flange-clamped with M3 screws, so the remaining rotor fits either pocket.</td></tr>
+<tr><td>Nozzle throat cartridges</td><td>6, 7.5 and 9 mm² for a weaker or stronger supply.</td></tr>
+<tr><td>Output gears</td><td>200T, 240T, 304T on the same 16T pinion: 12.5, 15 or 19 : 1 to match the dyno.</td></tr>
+<tr><td>One shaft and bearing size</td><td>6 mm shaft, 626 bearings everywhere.</td></tr>
+<tr><td>CAD in code, small PRs</td><td>Geometry, nozzle, fits and gear options changed in reviewed PRs fast enough to keep the printers busy. The CAD viewer has an As built mode for this configuration.</td></tr>
+</table>
+
+<h2>8. Results</h2>
+<table>
+<tr><th>Metric</th><th>Measured (as built)</th><th>Predicted (two-stage design)</th></tr>
+<tr><td>Peak power</td><td>pending</td><td class="n">205 W (CFD) · 490 to 730 W (simple model, upper bound)</td></tr>
+<tr><td>Energy in 30 s</td><td>pending</td><td class="n">6.2 kJ (CFD) · 15 to 22 kJ (simple model)</td></tr>
+<tr><td>Turbine speed at peak</td><td>pending</td><td class="n">36,000 rpm design</td></tr>
+</table>
+
+<h2>9. Lessons and next revision</h2>
+<ul>
+<li><b>Review assembly order, not just final fit.</b> Add a build-sequence check to CAD review: for each fastener, is there a tool path at the moment it's installed?</li>
+<li><b>Two-stage fix.</b> Mirror rotor 2 so its M3 screws face out the back, and add a radial access hole for the hub setscrew, or use an end-accessible clamp hub.</li>
+<li><b>Re-run CFD for one stage</b> and compare with the official run.</li>
+<li><b>Keep the modular split.</b> It turned a failed stage into a working turbine in an afternoon.</li>
+</ul>
+
+<h2>10. Files</h2>
+<table>
+<tr><td>presentation/final_presentation.ipynb, slides.html</td><td>Slide deck (Jupyter, exported to reveal.js, works offline)</td></tr>
+<tr><td>presentation/assets/cad_viewer.html</td><td>Interactive exploded CAD with Section, X-ray, Dyno and As built modes</td></tr>
+<tr><td>presentation/assets/assembly_deadlock.html</td><td>Interactive assembly-deadlock animation</td></tr>
+<tr><td>cad/curtis_blockout.step</td><td>Two-stage design assembly</td></tr>
+<tr><td>cad/curtis_as_built_1stage.step</td><td>One-stage as-built assembly (generated by presentation/build/make_as_built_step.py)</td></tr>
+<tr><td>cad/curtis_output_gear_*.step, curtis_pinion_16T.step</td><td>Gear options</td></tr>
+</table>
+
+</body>
+</html>
