@@ -144,8 +144,20 @@
 
 <figure><img src="../assets/figures/design_evolution.png"><figcaption>Designed vs as built, exploded CAD. The as-built STEP is cad/curtis_as_built_1stage.step.</figcaption></figure>
 
-<h3>What the change costs</h3>
-<p>The flow path is still nozzle, rotor, outlet, and the nozzle does all the expansion, so the rotor sees its design jet. We give up the second row, ideally 28 % of the blade work, which now leaves through the outlet. We have not re-run CFD for one stage.</p>
+<h3>Two-stage design vs one-stage as built</h3>
+<table>
+<tr><th style="width:24%"></th><th>Two-stage design</th><th>One-stage as built</th></tr>
+<tr><td>Rotor rows</td><td>2 (rotor 1 + rotor 2, same part)</td><td>1</td></tr>
+<tr><td>Flow path</td><td>nozzle → rotor 1 → redirect stator → rotor 2 → outlet vanes</td><td>nozzle → rotor → outlet vanes</td></tr>
+<tr><td>Housing sections</td><td>3 (L1, L3+L4, L5+L6)</td><td>2 (L1, L5+L6)</td></tr>
+<tr><td>Turbine stack length</td><td>116 mm</td><td>90 mm (−26 mm)</td></tr>
+<tr><td>Parts removed</td><td></td><td>L3+L4, rotor 2 with its carbon wrap, hub and 4 M3 screws, rotor spacer</td></tr>
+<tr><td>Ideal blade work</td><td>102 kJ/kg (73.5 + 28.6)</td><td>73.5 kJ/kg, 72 % of the two-row ideal</td></tr>
+<tr><td>Ideal blade efficiency</td><td>88 %</td><td>63 %</td></tr>
+<tr><td>3D CFD (205 W, 18 %)</td><td>applies</td><td>not run; don't scale it</td></tr>
+<tr><td>Nozzle, shaft, bearings, gears, plate</td><td>same</td><td>same</td></tr>
+</table>
+<p>Ideal values are lossless at 85 psia and 36,000 rpm; blade efficiency is ideal blade work over the 116 kJ/kg jet energy. The CFD modeled the two-stage design only. One stage has no stator or rotor-2 losses but sends more energy out the exhaust, so we do not scale the 205 W. The official run is the measurement.</p>
 
 <h2>7. Built to be changed</h2>
 <table>
