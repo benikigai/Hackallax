@@ -6,7 +6,7 @@
 <meta content="yes" name="apple-mobile-web-app-capable"/>
 <meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/>
 <title>final_presentation slides</title><script src="assets/vendor/jquery.min.js"></script><script src="assets/vendor/require.js"></script><script type="module">
-  import mermaid from 'https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.7.0/mermaid.esm.min.mjs';
+  import mermaid from 'https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.10.0/mermaid.esm.min.mjs';
   mermaid.initialize({ startOnLoad: true });
 </script>
 <!-- General and theme style sheets -->
@@ -7653,11 +7653,35 @@ main {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="CFD-analysis">CFD analysis<a class="anchor-link" href="#CFD-analysis">¶</a></h2><div class="placeholder">CFD results go here</div>
+<h2 id="CFD-analysis">CFD analysis<a class="anchor-link" href="#CFD-analysis">¶</a></h2><div class="cols" style="grid-template-columns:1.2fr 1fr;gap:24px;align-items:center">
+<iframe class="viewer" src="assets/cfd_flow.html?noui" style="height:410px" title="3D CFD flow animation of the Curtis turbine"></iframe>
+<img alt="Mid-span Mach number, full wheel" src="assets/figures/cfd_mach_midspan.png"/>
+</div>
+<div class="stats" style="margin:16px 0 8px">
+<div class="stat"><div class="v">Mach 1.7</div><div class="l">nozzle jet</div></div>
+<div class="stat"><div class="v">458 m/s</div><div class="l">jet speed</div></div>
+<div class="stat"><div class="v">63 psia</div><div class="l">turbine inlet at 11.4 g/s</div></div>
+<div class="stat"><div class="v">205 W</div><div class="l">net shaft power at 36,000 rpm</div></div>
+</div>
+<p class="cap">3D CFD (OpenFOAM), full 360° mesh, 297k cells, four adjacent nozzle passages, frozen-rotor model.</p>
 </div>
 </div>
 </div>
-</div></section></section><section><section>
+</div><aside class="notes">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c6notes01">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Method: 3D CFD (OpenFOAM) of the latest CAD, full 360 degree mesh with the true blade counts 17/18/17/14, 297k cells. Four adjacent nozzle passages are open. The inlet is supply-matched: 63 psia at 11.4 g/s.</p>
+<p>Result at 36,000 rpm: the nozzle jet reaches Mach 1.7 (458 m/s) and the net shaft power is 205 W.</p>
+<p>This is a frozen-rotor estimate, so the test stand is the real measure.</p>
+</div>
+</div>
+</div>
+</div>
+</aside></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6b559c03">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">

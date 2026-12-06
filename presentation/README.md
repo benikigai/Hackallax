@@ -6,6 +6,7 @@ Jupyter slide deck for the Parallax Hackathon final: the Curtis air turbine.
 |---|---|
 | `final_presentation.ipynb` | **The deck. Edit this.** One markdown cell per slide (View → Cell Toolbar → Slideshow shows slide types); speaker notes are `notes` cells. |
 | `slides.html` | Exported reveal.js deck. Open in a browser; works offline. `S` = speaker notes, `F` = full screen. |
+| `assets/cfd_flow.html` | Self-contained 3D CFD flow animation, embedded on slide 6 (`?noui` hides the controls). |
 | `assets/cad_viewer.html` | Self-contained 3D viewer (exploded, rotating, section cut), embedded on slide 2. Also works on its own. |
 | `assets/figures/` | Chart PNGs; `numbers.txt` lists every number quoted on the slides. |
 | `build.sh` | Re-exports `slides.html` from the notebook. `./build.sh --all` also regenerates figures and the viewer. |
@@ -18,7 +19,7 @@ Jupyter slide deck for the Parallax Hackathon final: the Curtis air turbine.
 3. Why a Curtis turbine: characteristics, and why we picked it
 4. Engineering highlights: carbon-fibre hoop wrap, printed bolted stack
 5. Motor selection logic and projected power
-6. CFD analysis: **blank, to fill in**
+6. CFD analysis: 3D flow animation (`assets/cfd_flow.html`, iframe), mid-span Mach map (`assets/figures/cfd_mach_midspan.png`), key numbers
 7. Results: **blank, to fill in**
 
 Still to fill in: team names (slide 1), dyno motor model / Kv (slide 5).
