@@ -13,15 +13,20 @@ Jupyter slide deck for the Parallax Hackathon final: the Curtis air turbine.
 
 ## Slides
 
-1. Title
-2. The device: interactive exploded CAD
-3. Why a Curtis turbine: characteristics, and why we picked it
-4. Engineering highlights: carbon-fibre hoop wrap, printed bolted stack
-5. Motor selection logic and projected power
-6. CFD analysis: **blank, to fill in**
-7. Results: **blank, to fill in**
+1. Title: team, headline numbers
+2. The challenge: the air supply and what reaches the turbine
+3. How an impulse turbine works: nozzle, blades, second row
+4. Why a Curtis turbine
+5. The device: interactive exploded CAD
+6. Key design decisions, and why
+7. Carbon-fibre hoop wrap
+8. From air to the dyno: speed, power and gearing
+9. CFD: 3D flow animation (`assets/cfd_flow.html`, iframe), mid-span Mach map, key numbers (from the `feat/cfd-slide` branch)
+10. Results: predicted values shown, measured values **to fill in**
 
-Still to fill in: team names (slide 1), dyno motor model / Kv (slide 5).
+Each content slide ends with an orange `key` box: the one point to remember.
+
+Still to fill in: dyno motor model / Kv (slide 8), measured results (slide 10).
 
 ## Editing
 

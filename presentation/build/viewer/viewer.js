@@ -16,8 +16,8 @@ const role = (p) => {
   if (/^L1 /.test(n)) return r({ off: -115, mat: 'housing', label: 'Inlet + C-D nozzle ring' });
   if (/^L3\+L4/.test(n)) return r({ off: 12, mat: 'housing', label: 'Redirect stator' });
   if (/^L5\+L6/.test(n)) return r({ off: 100, mat: 'housing', label: 'Outlet + de-swirl vanes' });
-  if (/^Case bolt/.test(n)) return r({ off: -190 });
-  if (/^Case nut/.test(n)) return r({ off: 140 });
+  if (/^Case bolt/.test(n)) return r({ off: 205 });   // heads in the rear pockets
+  if (/^Case nut/.test(n)) return r({ off: -150 });   // nuts on the inlet side
   if (/^Bearing inlet/.test(n)) return r({ off: -75 });
   if (/^Bearing outlet/.test(n)) return r({ off: 74 });
   if (/^Thrust shim/.test(n)) return r({ off: 64, spin: 1 });

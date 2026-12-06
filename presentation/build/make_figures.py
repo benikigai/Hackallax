@@ -70,6 +70,8 @@ def save(fig, name):
     plt.close(fig)
 
 
+CFD_P0, CFD_MDOT, CFD_W = 63.0, 11.4e-3, 205.0   # 3D CFD at 36,000 rpm (see the CFD block at the end)
+
 # ---------- 1. Why Curtis: blade efficiency vs blade-speed ratio ----------
 s = np.linspace(0, 1.0, 400)
 fig, ax = plt.subplots(figsize=(7.6, 4.6))
@@ -127,14 +129,17 @@ fig, ax = plt.subplots(figsize=(6.6, 4.4))
 ax.fill_between(N / 1000, P_ideal * ETA_LO * shape, P_ideal * ETA_HI * shape, color=S2, alpha=0.25, lw=0)
 ax.plot(N / 1000, P_ideal * 0.5 * shape, color=S2, lw=2.4)
 ax.plot(N_DES / 1000, P_ideal * 0.5, "o", ms=9, color=S2, mec=BG, mew=2)
-ax.annotate(f"design point\n36k rpm · {P_ideal*ETA_LO:.0f}–{P_ideal*ETA_HI:.0f} W", (36, P_ideal * 0.5),
-            xytext=(-30, 70), textcoords="offset points", fontsize=11, color=INK)
+ax.annotate(f"simple model\n36k rpm · {P_ideal*ETA_LO:.0f}–{P_ideal*ETA_HI:.0f} W", (36, P_ideal * 0.5),
+            xytext=(-40, 36), textcoords="offset points", fontsize=11, color=INK)
 ax.axhline(P_ideal, color=INK2, lw=1, ls=(0, (4, 3)))
 ax.text(79, P_ideal + 25, f"ideal (isentropic) {P_ideal/1000:.2f} kW", ha="right", fontsize=11, color=INK2)
+ax.plot(N_DES / 1000, CFD_W, "D", ms=9, color=S1, mec=BG, mew=2)
+ax.annotate(f"3D CFD: {CFD_W:.0f} W", (N_DES / 1000, CFD_W), xytext=(12, -4), textcoords="offset points",
+            fontsize=11, color=INK, weight="bold", va="top")
 ax.set_xlim(0, 80); ax.set_ylim(0, 1400)
 ax.set_xlabel("turbine speed, krpm")
 ax.set_ylabel("shaft power, W")
-ax.set_title("Projected shaft power (40–60 % band)")
+ax.set_title("Shaft power: 3D CFD vs simple model (40–60 % band)", fontsize=14)
 save(fig, "projected_power.png")
 
 # ---------- 4. Torque the dyno sees for each gear option ----------
@@ -148,10 +153,60 @@ for (name, r), col in zip(GEARS.items(), (S1, S2, S3)):
     ax.plot(d, td, "o", ms=8, color=col, mec=BG, mew=2)
     off = {"200T": (14, 0), "240T": (14, 14), "304T": (-60, 16)}[name[:4]]
     ax.annotate(f"{d:,.0f} rpm · {td:.1f} N·m", (d, td), xytext=off, textcoords="offset points", fontsize=10.5, color=INK)
+d = N_DES / GEARS["240T · 15:1 (built)"]; tc = CFD_W * ETA_GEAR / (2 * np.pi * d / 60)
+ax.plot(d, tc, "D", ms=9, color=S2, mec=BG, mew=2)
+ax.annotate(f"3D CFD: {tc:.1f} N·m", (d, tc), xytext=(12, -4), textcoords="offset points", fontsize=11,
+            color=INK, weight="bold", va="top")
+print(f"CFD torque at the dyno (240T) {tc:.2f} N m at {d:,.0f} rpm")
 ax.set_xlim(0, 5000); ax.set_ylim(0, 6)
 ax.set_xlabel("dyno speed, rpm")
 ax.set_ylabel("torque at dyno, N·m")
-ax.set_title("Gear ratio sets where the dyno runs (50 % case)")
+ax.set_title("Torque at the dyno (model lines: 50 % case)", fontsize=14)
 ax.legend(loc="upper right", fontsize=11)
 save(fig, "gear_options_torque.png")
+# ---------- 5. How an impulse stage works: pressure and gas speed through the machine ----------
+# Ideal (lossless) velocity triangles at the design point: symmetric impulse blades,
+# nozzle at ALPHA from the wheel plane, U/c = SIGMA_DES.
+cu, ca = c_is * np.cos(ALPHA), c_is * np.sin(ALPHA)
+c2u = -(cu - U_des) + U_des                  # leaving rotor 1 (relative swirl reversed)
+c3u = -c2u                                   # redirect stator turns it back
+c4u = -(c3u - U_des) + U_des                 # leaving rotor 2
+w_r1, w_r2 = U_des * (cu - c2u), U_des * (c3u - c4u)
+speeds = [0, c_is, np.hypot(c2u, ca), np.hypot(c3u, ca), np.hypot(c4u, ca)]
+press = [P0, PA, PA, PA, PA]
+print(f"ideal stage: rotor 1 {w_r1/1e3:.1f} kJ/kg, rotor 2 {w_r2/1e3:.1f} kJ/kg "
+      f"({w_r1/(w_r1+w_r2)*100:.0f} / {w_r2/(w_r1+w_r2)*100:.0f} %), leaving {speeds[-1]:.0f} m/s, "
+      f"blade efficiency {(w_r1+w_r2)/dh_is*100:.0f} %")
+
+x = np.arange(5)
+regions = [("Nozzle", INK2), ("Rotor 1", S2), ("Stator", INK2), ("Rotor 2", S2)]
+fig, (a1, a2) = plt.subplots(2, 1, figsize=(7.2, 5.0), sharex=True, gridspec_kw={"height_ratios": [1, 1.5], "hspace": 0.12})
+for ax in (a1, a2):
+    for i, (nm, col) in enumerate(regions):
+        ax.axvspan(i + 0.04, i + 0.96, color=col, alpha=0.10 if col == S2 else 0.05, lw=0)
+    ax.grid(axis="x", visible=False)
+for i, (nm, col) in enumerate(regions):
+    a1.text(i + 0.5, 104, nm, ha="center", va="bottom", fontsize=12, weight="bold", color=INK if col == S2 else INK2)
+a1.plot(x, press, color=S1, marker="o", ms=8, mec=BG, mew=2)
+a1.set_ylim(0, 100); a1.set_yticks([0, 50, 100]); a1.set_ylabel("pressure, psia")
+a1.annotate(f"{P0:.0f} psia in", (0, P0), xytext=(12, 0), textcoords="offset points", fontsize=11, color=INK, va="center")
+a1.text(2.5, 42, "atmospheric from here on: the rotors feel no pressure", ha="center", fontsize=11, color=INK2)
+a2.plot(x, speeds, color=S2, marker="o", ms=8, mec=BG, mew=2, lw=2.4)
+for xi, v, dy in zip(x, speeds, (10, 10, 10, 10, 10)):
+    a2.annotate("≈ 0" if v == 0 else f"{v:.0f} m/s", (xi, v), xytext=(14, 2) if v == 0 else (0, dy),
+                textcoords="offset points", ha="left" if v == 0 else "center", va="bottom", fontsize=11, color=INK)
+a2.text(1.5, 60, f"work out\n{w_r1/1e3:.0f} kJ/kg", ha="center", fontsize=11, color=INK, weight="bold")
+a2.text(3.5, 60, f"work out\n{w_r2/1e3:.0f} kJ/kg", ha="center", fontsize=11, color=INK, weight="bold")
+a2.set_ylim(0, 600); a2.set_yticks([0, 200, 400, 600]); a2.set_ylabel("gas speed, m/s")
+a2.set_xlim(-0.15, 4.15); a2.set_xticks(x, ["supply", "jet", "after R1", "after stator", "exhaust"])
+a1.set_title("Pressure becomes speed, then speed becomes torque", pad=26)
+save(fig, "impulse_stages.png")
+# ---------- CFD numbers quoted on the CFD slide (from the feat/cfd-slide branch) ----------
+# Source: reaction-turbine-mvp cadcfd results_pa4b.json, 3D CFD of cad/curtis_blockout.step at 51fb160.
+# OpenFOAM, full 360 deg mesh, 297k cells, blade counts 17/18/17/14, four adjacent nozzle passages open,
+# frozen rotor, 36,000 rpm. Figures: assets/figures/cfd_mach_midspan.png, assets/cfd_flow.html.
+dh_cfd = CP * T0 * (1 - (PA / CFD_P0) ** ((G - 1) / G))
+print(f"CFD: jet Mach 1.7, 458 m/s; inlet {CFD_P0:.0f} psia at {CFD_MDOT*1e3:.1f} g/s; net shaft power {CFD_W:.0f} W")
+print(f"  ideal at that inlet {CFD_MDOT*dh_cfd:.0f} W -> overall efficiency {CFD_W/(CFD_MDOT*dh_cfd)*100:.0f} %; "
+      f"30 s energy {CFD_W*30/1e3:.1f} kJ")
 print("figures ->", os.path.abspath(OUT))

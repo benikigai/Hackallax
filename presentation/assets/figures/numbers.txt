@@ -8,4 +8,8 @@ shaft power 487-731 W; runaway (ideal, unloaded) 76,884 rpm
   240T · 15:1 (built)    dyno 2,400 rpm, torque 1.88-2.82 N m
   304T · 19:1            dyno 1,895 rpm, torque 2.38-3.57 N m
 tip speed 127 m/s: PETG SF bare 1.85, wrapped 2.43 (+32 %)
+CFD torque at the dyno (240T) 0.79 N m at 2,400 rpm
+ideal stage: rotor 1 73.5 kJ/kg, rotor 2 28.6 kJ/kg (72 / 28 %), leaving 167 m/s, blade efficiency 88 %
+CFD: jet Mach 1.7, 458 m/s; inlet 63 psia at 11.4 g/s; net shaft power 205 W
+  ideal at that inlet 1142 W -> overall efficiency 18 %; 30 s energy 6.2 kJ
 figures -> /Users/ctraweek/Documents/airmotor-out/Hackallax/presentation/assets/figures
