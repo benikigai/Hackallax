@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Two-stage assembly deadlock</title>
+  <!-- Made by the team with Gemini; Tailwind and theme variables replaced with plain CSS so it runs offline in the deck. -->
+  <style>
+    html, body { margin: 0; padding: 0; height: 100%; background: #111622; color: #f1f5f9;
+      font: 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; user-select: none; -webkit-font-smoothing: antialiased; }
+    #wrap { display: flex; flex-direction: column; height: 100%; }
+    #topBar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; padding: 6px 4px; border-bottom: 1px solid rgba(148,163,184,0.24); }
+    .grp { display: flex; align-items: center; gap: 4px; white-space: nowrap; overflow-x: auto; }
+    button { font: inherit; color: #f1f5f9; background: #192030; border: 1px solid rgba(148,163,184,0.24); border-radius: 4px; padding: 4px 8px; cursor: pointer; }
+    button.on { background: #ff6a00; border-color: #ff6a00; color: #fff; font-weight: 600; }
+    input[type=range] { width: 110px; accent-color: #ff6a00; cursor: pointer; }
+    #stage { position: relative; flex: 1; min-height: 300px; overflow: hidden; }
+    canvas { display: block; width: 100%; height: 100%; }
+  </style>
+</head>
+<body>
+  <div id="wrap">
+    <div id="topBar">
+      <div class="grp">
+        <button data-tab="0" type="button" class="t-btn on">1. Bolt rotor first</button>
+        <button data-tab="1" type="button" class="t-btn">2. Hub setscrew first</button>
+        <button data-tab="2" type="button" class="t-btn">3. Why CAD missed it</button>
+        <button data-tab="3" type="button" class="t-btn">4. How one rotor fixes it</button>
+      </div>
+      <div class="grp">
+        <button id="playBtn" type="button">Pause</button>
+        <input id="stepSlider" type="range" min="0" max="1" step="0.01" value="0" />
+      </div>
+    </div>
+    <div id="stage"><canvas id="cv"></canvas></div>
+  </div>
+
+  <script>
+  (() => {
+    const stage = document.getElementById('stage');
+    const cv = document.getElementById('cv');
+    const ctx = cv.getContext('2d');
+    const playBtn = document.getElementById('playBtn');
+    const stepSlider = document.getElementById('stepSlider');
+    const tBtns = Array.from(document.querySelectorAll('.t-btn'));
+
+    let tab = 0;
+    let u = 0.0; // 0..1 animation progress
+    let playing = true;
+    let lastTS = performance.now();
+
+    function syncTabs() { tBtns.forEach((b, idx) => b.classList.toggle('on', idx === tab)); }
+    syncTabs();
+
+    tBtns.forEach(b => {
+      b.addEventListener('click', () => {
+        tab = parseInt(b.dataset.tab, 10);
+        u = 0.0; playing = true; playBtn.textContent = 'Pause';
+        syncTabs(); draw();
+      });
+    });
+
+    playBtn.addEventListener('click', () => {
+      playing = !playing;
+      playBtn.textContent = playing ? 'Pause' : 'Play';
+      if (playing && u >= 0.99) u = 0.0;
+    });
+
+    stepSlider.addEventListener('input', (e) => {
+      u = parseFloat(e.target.value);
+      playing = false; playBtn.textContent = 'Play';
+      draw();
+    });
+
+    // Forward slide-navigation keys to the reveal.js deck that hosts this iframe.
+    addEventListener('keydown', (e) => {
+      const next = ['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key);
+      const prev = ['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key);
+      if ((next || prev) && window.parent !== window) {
+        window.parent.postMessage(JSON.stringify({ method: next ? 'next' : 'prev' }), '*');
+        e.preventDefault();
+      }
+    });
+
+    window.addEventListener('resize', draw);
+
+    const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+    const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+    const mix = (a, b, t) => a + (b - a) * t;
+
+    // Symmetric upper + lower half-section rectangle around the shaft centreline cy. CAD mm, scale S px/mm.
+    function drawSymRect(zx0, zx1, r0, r1, cx0, cy, S, fill, stroke, lw = 1.2) {
+      const x = cx0 + zx0 * S, w = (zx1 - zx0) * S, h = (r1 - r0) * S;
+      ctx.fillStyle = fill; ctx.strokeStyle = stroke; ctx.lineWidth = lw;
+      ctx.beginPath(); ctx.rect(x, cy - r1 * S, w, h); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.rect(x, cy + r0 * S, w, h); ctx.fill(); ctx.stroke();
+    }
+
+    // Metal hub (Flange_Bracket_v5): 2 mm x Ø22 flange + 10 mm x Ø10 barrel + radial setscrew
+    function drawMetalFlange(zFront, cx0, cy, S, setScrewIn = false, highlightSetscrew = false) {
+      drawSymRect(zFront, zFront + 2.0, 3.0, 11.0, cx0, cy, S, '#94a3b8', '#334155', 1.3);
+      drawSymRect(zFront + 2.0, zFront + 12.0, 3.0, 5.0, cx0, cy, S, '#94a3b8', '#334155', 1.3);
+      const sx = cx0 + (zFront + 6.5) * S;
+      ctx.fillStyle = highlightSetscrew ? '#ef4444' : '#1e293b';
+      ctx.fillRect(sx - 1.5 * S, cy - 5.1 * S, 3.0 * S, 2.2 * S);
+      const sy = setScrewIn ? cy - 4.9 * S : cy - 6.8 * S;
+      ctx.fillStyle = highlightSetscrew ? '#f87171' : '#e2e8f0';
+      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1;
+      ctx.fillRect(sx - 1.2 * S, sy, 2.4 * S, 1.9 * S);
+      ctx.strokeRect(sx - 1.2 * S, sy, 2.4 * S, 1.9 * S);
+    }
+
+    // Printed rotor: 12 mm wide, Ø24 front pocket, Ø10.16 bore, blades r 26.75..31.75, CF shroud r 31.75..34.75
+    function drawRotor(zFront, cx0, cy, S, label, alpha = 1.0) {
+      ctx.save(); ctx.globalAlpha = alpha;
+      drawSymRect(zFront + 2.0, zFront + 12.0, 5.15, 26.75, cx0, cy, S, '#eab308', '#854d0e', 1.2);
+      drawSymRect(zFront, zFront + 2.0, 12.0, 26.75, cx0, cy, S, '#eab308', '#854d0e', 1.2);
+      drawSymRect(zFront + 0.5, zFront + 11.5, 26.75, 31.75, cx0, cy, S, '#fde047', '#a16207', 1.0);
+      drawSymRect(zFront, zFront + 12.0, 31.75, 34.75, cx0, cy, S, '#1e293b', '#0f172a', 1.2);
+      if (label) {
+        ctx.font = '700 11px -apple-system, sans-serif';
+        const tx = cx0 + (zFront + 6.0) * S;
+        const tw = ctx.measureText(label).width;
+        ctx.fillStyle = 'rgba(15,23,42,0.78)';
+        ctx.beginPath(); ctx.roundRect(tx - tw * 0.5 - 4, cy - 21 * S - 9, tw + 8, 15, 3); ctx.fill();
+        ctx.fillStyle = '#fde047';
+        ctx.fillText(label, tx - tw * 0.5, cy - 21 * S + 2);
+      }
+      ctx.restore();
+    }
+
+    // M3x10 cap screws at r = 7.85 mm
+    function drawM3Screws(zHeadFront, cx0, cy, S, col = '#cbd5e1', conflict = false) {
+      const f = conflict ? '#ef4444' : col, st = conflict ? '#991b1b' : '#334155';
+      drawSymRect(zHeadFront, zHeadFront + 3.0, 5.4, 10.3, cx0, cy, S, f, st, 1.1);
+      drawSymRect(zHeadFront + 3.0, zHeadFront + 13.0, 6.35, 9.35, cx0, cy, S, f, st, 1.1);
+    }
+
+    // L3+L4 middle housing: rotor-1 casing z 57..73, redirect stator z 73..85 with a Ø12 centre hole
+    function drawL3L4(zShift, cx0, cy, S, highlightHole = false) {
+      const z0 = 57.0 + zShift;
+      drawSymRect(z0, z0 + 28.0, 35.55, 43.0, cx0, cy, S, '#cbd5e1', '#475569', 1.3);
+      drawSymRect(z0 + 16.0, z0 + 28.0, 26.75, 35.55, cx0, cy, S, '#94a3b8', '#475569', 1.2);
+      const wallCol = highlightHole ? 'rgba(239, 68, 68, 0.35)' : '#e2e8f0';
+      const wallStroke = highlightHole ? '#ef4444' : '#475569';
+      drawSymRect(z0 + 16.0, z0 + 25.0, 6.0, 26.75, cx0, cy, S, wallCol, wallStroke, highlightHole ? 2.0 : 1.3);
+      drawSymRect(z0 + 25.0, z0 + 28.0, 11.7, 26.75, cx0, cy, S, wallCol, wallStroke, 1.2);
+      const tx = cx0 + (z0 + 21.0) * S;
+      ctx.font = '700 11px -apple-system, sans-serif';
+      const lbl = 'L3+L4 stator wall';
+      const lw = ctx.measureText(lbl).width;
+      ctx.fillStyle = 'rgba(15,23,42,0.82)';
+      ctx.beginPath(); ctx.roundRect(tx - lw * 0.5 - 4, cy - 41 * S, lw + 8, 15, 3); ctx.fill();
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillText(lbl, tx - lw * 0.5, cy - 41 * S + 11);
+    }
+
+    function drawAllenWrenchRadial(xPx, yTipPx, blocked) {
+      ctx.save();
+      ctx.strokeStyle = blocked ? '#ef4444' : '#22c55e';
+      ctx.lineWidth = 4.5; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.beginPath(); ctx.moveTo(xPx, yTipPx); ctx.lineTo(xPx, yTipPx - 46); ctx.lineTo(xPx + 34, yTipPx - 46); ctx.stroke();
+      if (blocked) {
+        ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.moveTo(xPx - 7, yTipPx - 7); ctx.lineTo(xPx + 7, yTipPx + 7);
+        ctx.moveTo(xPx + 7, yTipPx - 7); ctx.lineTo(xPx - 7, yTipPx + 7);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function draw() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = stage.clientWidth, h = stage.clientHeight;
+      if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) {
+        cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const bg = '#111622', cardBg = '#192030', borderCol = 'rgba(148,163,184,0.24)', fg = '#f1f5f9', muted = '#94a3b8';
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+      stepSlider.value = u.toFixed(2);
+
+      const headers = [
+        { kicker: 'PATH 1 · BOLT ROTOR 2 TO ITS HUB FIRST, THEN SLIDE ONTO THE SHAFT', col: '#ef4444',
+          msg: 'Fails: once Rotor 2 is bolted to the Ø10 mm hub barrel, it covers the side setscrew. The hub can\'t be locked to the 6 mm shaft.' },
+        { kicker: 'PATH 2 · LOCK THE HUB SETSCREW FIRST, THEN ADD ROTOR 2', col: '#ef4444',
+          msg: 'Fails: the L3+L4 Ø12 mm hole can\'t pass the Ø22 mm hub, so L3+L4 goes on first. Then it blocks Rotor 2\'s front-facing M3x10 screws.' },
+        { kicker: 'WHY CAD MISSED IT · FINAL POSITIONS VS REAL TOOL ACCESS', col: '#f59e0b',
+          msg: 'In the CAD every part sits in a legal final pocket with 0 mm overlap. Nothing checks assembly order, the Ø22 > Ø12 pass-through or Allen key reach.' },
+        { kicker: 'HOW ONE ROTOR FIXES IT TODAY, AND HOW TO FIX TWO ROTORS NEXT TIME', col: '#10b981',
+          msg: 'Dropping L3+L4 and Rotor 2 removes the Ø12 mm middle wall. For two rotors: mirror Rotor 2 so its M3 screws face out the back.' }
+      ][tab];
+
+      ctx.fillStyle = cardBg; ctx.strokeStyle = borderCol; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.roundRect(10, 8, w - 20, 46, 7); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = headers.col;
+      ctx.font = '700 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+      ctx.fillText(headers.kicker, 20, 23);
+      ctx.fillStyle = fg;
+      ctx.font = '500 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+      ctx.fillText(headers.msg, 20, 42, w - 38);
+
+      const cy = 54 + (h - 96) * 0.49;
+      const S = Math.min((h - 118) / 88.0, (w - 80) / 112.0);
+      const cx0 = w * 0.5 - 86 * S; // centre on z = 86 mm
+
+      ctx.strokeStyle = 'rgba(148,163,184,0.28)';
+      ctx.setLineDash([6, 4]);
+      ctx.beginPath(); ctx.moveTo(16, cy); ctx.lineTo(w - 16, cy); ctx.stroke();
+      ctx.setLineDash([]);
+
+      // 6 mm steel shaft
+      ctx.fillStyle = '#64748b'; ctx.strokeStyle = '#334155'; ctx.lineWidth = 1.2;
+      const shStart = 46, shEnd = tab === 3 ? 114 : 134;
+      ctx.fillRect(cx0 + shStart * S, cy - 3.0 * S, (shEnd - shStart) * S, 6.0 * S);
+      ctx.strokeRect(cx0 + shStart * S, cy - 3.0 * S, (shEnd - shStart) * S, 6.0 * S);
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = '600 10.5px ui-monospace, SFMono-Regular, monospace';
+      ctx.fillText('Ø 6.0 mm steel shaft', cx0 + (shStart + 3) * S, cy + 3.5);
+
+      if (tab === 0) {
+        drawMetalFlange(60, cx0, cy, S, true, false);
+        drawRotor(60, cx0, cy, S, 'Rotor 1');
+        drawM3Screws(57, cx0, cy, S);
+        drawL3L4(0, cx0, cy, S, false);
+        drawSymRect(72, 86, 3.1, 5.0, cx0, cy, S, '#94a3b8', '#475569'); // spacer
+
+        const slideT = smooth(0.18, 0.62, u);
+        const zR2 = mix(114.0, 86.0, slideT);
+        const screwSeatT = smooth(0.0, 0.22, u);
+        const zM3 = zR2 - mix(9.0, 3.0, screwSeatT);
+        drawMetalFlange(zR2, cx0, cy, S, false, u > 0.65);
+        drawRotor(zR2, cx0, cy, S, 'Rotor 2', u > 0.68 ? 0.82 : 1.0);
+        drawM3Screws(zM3, cx0, cy, S, '#86efac', false);
+
+        if (u > 0.64) {
+          const wDrop = smooth(0.64, 0.82, u);
+          const wx = cx0 + (zR2 + 6.5) * S;
+          const wy = mix(cy - 46 * S, cy - 34.8 * S, wDrop);
+          drawAllenWrenchRadial(wx, wy, wDrop > 0.85);
+          ctx.strokeStyle = '#ef4444'; ctx.setLineDash([3, 3]); ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.moveTo(wx, cy - 34.5 * S); ctx.lineTo(wx, cy - 5.0 * S); ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = '#ef4444';
+          ctx.font = '700 11.5px -apple-system, sans-serif';
+          ctx.fillText('✗ Allen key blocked by 30 mm of solid Rotor 2.', wx - 85, h - 25);
+          ctx.fillText('Setscrew buried in the bore → hub spins loose on the shaft.', wx - 85, h - 10);
+        }
+      } else if (tab === 1) {
+        drawMetalFlange(60, cx0, cy, S, true, false);
+        drawRotor(60, cx0, cy, S, 'Rotor 1');
+        drawM3Screws(57, cx0, cy, S);
+        drawL3L4(0, cx0, cy, S, true);
+        drawSymRect(72, 86, 3.1, 5.0, cx0, cy, S, '#94a3b8', '#475569');
+
+        const setTight = u > 0.22;
+        drawMetalFlange(86.0, cx0, cy, S, setTight, false);
+        if (u < 0.36) {
+          const wx = cx0 + 92.5 * S;
+          drawAllenWrenchRadial(wx, cy - 5.2 * S, false);
+          ctx.fillStyle = '#22c55e';
+          ctx.font = '700 11.5px -apple-system, sans-serif';
+          ctx.fillText('✓ Step 1 works: bare hub setscrew tightened on the shaft.', wx - 65, h - 16);
+        }
+        ctx.fillStyle = '#f87171';
+        ctx.font = '600 11px ui-monospace, monospace';
+        ctx.fillText('Ø12 mm hole < Ø22 mm hub', cx0 + 68 * S, cy + 16 * S);
+
+        if (u >= 0.34) {
+          const rSlide = smooth(0.34, 0.62, u);
+          drawRotor(mix(118.0, 86.0, rSlide), cx0, cy, S, 'Rotor 2');
+        }
+        if (u >= 0.62) {
+          const mTry = smooth(0.62, 0.85, u);
+          drawM3Screws(mix(75.0, 81.5, mTry), cx0, cy, S, '#ef4444', true);
+          const cxCrash = cx0 + 83.0 * S;
+          ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2.6;
+          ctx.beginPath(); ctx.arc(cxCrash, cy - 8.0 * S, 10, 0, Math.PI * 2); ctx.stroke();
+          ctx.fillStyle = '#ef4444';
+          ctx.font = '700 11.5px -apple-system, sans-serif';
+          ctx.fillText('✗ The M3x10 screws (13 mm long) go in from the front (z = 83),', 22, h - 25);
+          ctx.fillText('where the L3+L4 stator wall sits (z = 73..85). No room for the screws or the key.', 22, h - 10);
+        }
+      } else if (tab === 2) {
+        const ex = Math.sin(u * Math.PI) * 26.0;
+        drawMetalFlange(60 - ex * 0.5, cx0, cy, S, true, false);
+        drawRotor(60 - ex * 0.5, cx0, cy, S, 'Rotor 1');
+        drawM3Screws(57 - ex * 0.5, cx0, cy, S);
+        drawL3L4(0, cx0, cy, S, ex > 6);
+        drawSymRect(72, 86, 3.1, 5.0, cx0, cy, S, '#94a3b8', '#475569');
+        drawMetalFlange(86 + ex * 0.6, cx0, cy, S, true, false);
+        drawRotor(86 + ex * 0.6, cx0, cy, S, 'Rotor 2');
+        drawM3Screws(83 + ex * 0.6, cx0, cy, S, '#38bdf8', false);
+
+        const rx = cx0 + 83.5 * S, ry = cy - 9.0 * S;
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(rx, ry, 11, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = '#38bdf8';
+        ctx.font = '600 11.5px -apple-system, sans-serif';
+        ctx.fillText('1. The CAD has a 3 mm pocket (z = 82..85) for the M3 heads, so the static model shows no clash.', 22, h - 25);
+        ctx.fillStyle = '#f59e0b';
+        ctx.fillText('2. It never checks assembly order, the Ø22 > Ø12 pass-through, or Allen key reach.', 22, h - 10);
+      } else {
+        const closeT = smooth(0.15, 0.75, u);
+        const zL1 = mix(40.0, 59.0, closeT);
+        const zOut = mix(92.0, 73.0, closeT);
+        drawMetalFlange(60, cx0, cy, S, true, false);
+        drawRotor(60, cx0, cy, S, 'Single rotor');
+        drawM3Screws(57, cx0, cy, S, '#4ade80', false);
+        drawSymRect(72, 73, 3.1, 5.0, cx0, cy, S, '#fbbf24', '#b45309'); // thrust shim
+
+        drawSymRect(zL1 - 14, zL1, 35.55, 43.0, cx0, cy, S, '#cbd5e1', '#475569', 1.3);
+        drawSymRect(zL1 - 9, zL1, 26.75, 31.75, cx0, cy, S, '#94a3b8', '#475569', 1.2);
+        drawSymRect(zL1 - 10, zL1 - 4, 3.0, 8.5, cx0, cy, S, '#64748b', '#1e293b', 1.2);
+
+        const zLip = mix(77.0, 57.0, closeT);
+        drawSymRect(zLip, zOut + 17.0, 35.55, 43.0, cx0, cy, S, '#cbd5e1', '#475569', 1.3);
+        drawSymRect(zOut, zOut + 17.0, 26.75, 35.55, cx0, cy, S, '#94a3b8', '#475569', 1.2);
+        drawSymRect(zOut, zOut + 6.0, 3.0, 8.5, cx0, cy, S, '#64748b', '#1e293b', 1.2);
+
+        ctx.fillStyle = '#22c55e';
+        ctx.font = '700 11.5px -apple-system, sans-serif';
+        ctx.fillText('✓ One rotor: no L3+L4 middle wall. L5+L6 plugs straight onto L1, 26 mm shorter.', 22, h - 25);
+        ctx.fillStyle = muted;
+        ctx.fillText('Two-rotor fix for next time: mirror Rotor 2 so its M3 screws face out the back, and add a radial hex access hole.', 22, h - 10);
+      }
+    }
+
+    function tick(now) {
+      const dt = Math.min(0.05, (now - lastTS) * 0.001);
+      lastTS = now;
+      if (playing) { u += dt * 0.24; if (u > 1.12) u = 0.0; draw(); }
+      requestAnimationFrame(tick);
+    }
+    draw();
+    requestAnimationFrame(tick);
+  })();
+  </script>
+</body>
+</html>
