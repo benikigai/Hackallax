@@ -85,6 +85,8 @@ Practical notes:
 
 ## Folder map
 - `README.md`, `WIP_NOTICE.md`, `AGENTS.md`: this notice/overview.
+- `SUPPLY_TEST_DATA.md`: real air supply spec, measured dump test, calibrated model and the current operating point (85 psia at the motor, 7.5 mm² throat, about 10.5 g/s). Scripts in `scripts/supply/`. **This supersedes the 175 psig inlet listed above.**
+- `DESIGN_DECISIONS.md`: design decisions for the five-region Curtis machine, who made them, and open questions.
 - `geometry/`: blade CSVs, design.json, cascade images per design; `geometry/README.md` has the table.
 - `scripts/`: generators, drivers, post-processing, `case_skeletons/`.
 - `results/`: results JSON/markdown and images per phase; `LARGE_FILES.md` lists what stayed on the original host.
