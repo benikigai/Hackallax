@@ -20,15 +20,16 @@ Jupyter slide deck for the Parallax Hackathon final: the Curtis air turbine.
 5. The device: interactive exploded CAD
 6. How we adapted: two stages down to one (timeline + designed vs as-built CAD)
 7. Why stage 2 came out: assembly-order deadlock animation (`assets/assembly_deadlock.html`, iframe)
-8. What we built, next to the CAD (labeled photo of the three as-built pieces)
-9. Built to be changed: the modular choices, with the labeled assembled photo
-10. The plate: one part, three gear ratios
-11. How we used Claude Code for CAD and design
-12. Key design decisions, and why
-13. Carbon-fibre hoop wrap
-14. From air to the dyno: speed, power and gearing
-15. CFD: 3D flow animation (`assets/cfd_flow.html`, iframe), mid-span Mach map, key numbers (from the `feat/cfd-slide` branch)
-16. Results: predicted values shown, measured values **to fill in**
+8. Two-stage design vs one-stage as built (table)
+9. What we built, next to the CAD (labeled photo of the three as-built pieces)
+10. Built to be changed: the modular choices, with the labeled assembled photo
+11. The plate: one part, three gear ratios
+12. How we used Claude Code for CAD and design
+13. Key design decisions, and why
+14. Carbon-fibre hoop wrap
+15. From air to the dyno: speed, power and gearing
+16. CFD: 3D flow animation (`assets/cfd_flow.html`, iframe), mid-span Mach map, key numbers (from the `feat/cfd-slide` branch)
+17. Results: predicted values shown, measured values **to fill in**
 
 Each content slide ends with an orange `key` box: the one point to remember.
 

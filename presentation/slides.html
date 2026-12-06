@@ -7503,6 +7503,8 @@ main {
 .reveal .slides section .jp-RenderedHTMLCommon .cmp { display: flex; gap: 18px; margin-top: 22px; }
 .reveal .slides section .jp-RenderedHTMLCommon .cmp .stat { flex: 1; }
 .reveal .slides section .jp-RenderedHTMLCommon .cmp .m { font-size: 15px !important; color: #ffd38a; margin-top: 6px; }
+.reveal .slides section .jp-RenderedHTMLCommon table.dec.cmp3 td { font-size: 16px !important; padding: 6px 10px; }
+.reveal .slides section .jp-RenderedHTMLCommon table.dec.cmp3 td:first-child { width: 24%; }
 </style>
 <div class="kicker">Team Just Impulse · Hackallax 30-Second Air Motor Challenge · December 2026</div>
 <h1 id="Curtis-Air-Turbine">Curtis Air Turbine<a class="anchor-link" href="#Curtis-Air-Turbine">¶</a></h1><div class="sub">A 3D-printed, carbon-wrapped <b>impulse</b> turbine that turns 30 seconds of shop air into shaft power. Designed with two stages, built with one.</div>
@@ -7721,6 +7723,43 @@ main {
 <li>The fix today: drop the middle housing and rotor 2. The outlet bolts straight to the inlet. The fix for two rotors next time: mirror rotor 2 so its screws face out the back, and add a radial hole to reach the setscrew.</li>
 </ol>
 <p>The animation was made with Gemini from our CAD dimensions.</p>
+</div>
+</div>
+</div>
+</div>
+</aside></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fec340c7">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Two-stage-design-vs-one-stage-as-built">Two-stage design vs one-stage as built<a class="anchor-link" href="#Two-stage-design-vs-one-stage-as-built">¶</a></h2><table class="dec cmp3">
+<tr><td></td><td><b>Two-stage design</b></td><td><b>One-stage as built</b></td></tr>
+<tr><td>Rotor rows</td><td>2 (rotor 1 + rotor 2, same part)</td><td>1</td></tr>
+<tr><td>Flow path</td><td>nozzle → rotor 1 → redirect stator → rotor 2 → outlet vanes</td><td>nozzle → rotor → outlet vanes</td></tr>
+<tr><td>Housing sections</td><td>3 (L1, L3+L4, L5+L6)</td><td>2 (L1, L5+L6)</td></tr>
+<tr><td>Turbine stack length</td><td>116 mm</td><td>90 mm (−26 mm)</td></tr>
+<tr><td>Parts removed</td><td></td><td>L3+L4, rotor 2 with its carbon wrap, hub and 4 M3 screws, rotor spacer</td></tr>
+<tr><td>Ideal blade work</td><td>102 kJ/kg (73.5 + 28.6)</td><td>73.5 kJ/kg, 72 % of the two-row ideal</td></tr>
+<tr><td>Ideal blade efficiency</td><td>88 %</td><td>63 %</td></tr>
+<tr><td>3D CFD (205 W, 18 %)</td><td>applies</td><td>not run; don't scale it</td></tr>
+<tr><td>Nozzle, shaft, bearings, gears, plate</td><td>same</td><td>same</td></tr>
+</table>
+<div class="key">Same jet, one fewer bite. The ideal ceiling drops by <b>28 %</b>. The parts on either side of the rotor are unchanged.</div>
+</div>
+</div>
+</div>
+</div><aside class="notes">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=22958985">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Ideal values are lossless, at the 85 psia design point and 36,000 rpm (impulse slide). Ideal blade efficiency is the ideal blade work over the jet's kinetic energy, 116 kJ/kg at 482 m/s: 102.1/116 = 88 % for two rows, 73.5/116 = 63 % for one.</p>
+<p>Stack length is the CAD from the inlet face to the outlet face: 116 mm designed, 90 mm as built.</p>
+<p>The 205 W CFD is a frozen-rotor model of the two-stage design. Losses in one stage differ (no stator or rotor-2 incidence loss, but more energy leaves in the exhaust), so we don't scale it. The official run is the measurement.</p>
 </div>
 </div>
 </div>
