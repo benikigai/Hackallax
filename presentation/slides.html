@@ -7743,7 +7743,8 @@ main {
 <tr><td>Parts removed</td><td></td><td>L3+L4, rotor 2 with its carbon wrap, hub and 4 M3 screws, rotor spacer</td></tr>
 <tr><td>Ideal blade work</td><td>102 kJ/kg (73.5 + 28.6)</td><td>73.5 kJ/kg, 72 % of the two-row ideal</td></tr>
 <tr><td>Ideal blade efficiency</td><td>88 %</td><td>63 %</td></tr>
-<tr><td>3D CFD (205 W, 18 %)</td><td>applies</td><td>not run; don't scale it</td></tr>
+<tr><td>3D CFD (205 W, 18 %)</td><td>applies</td><td>not run</td></tr>
+<tr><td>Rotor 2 share of shaft work (estimate)</td><td>~15–30 %, ~30–60 W of the 205 W</td><td>keeps ~70–85 %, roughly 145–175 W</td></tr>
 <tr><td>Nozzle, shaft, bearings, gears, plate</td><td>same</td><td>same</td></tr>
 </table>
 <div class="key">Same jet, one fewer bite. The ideal ceiling drops by <b>28 %</b>. The parts on either side of the rotor are unchanged.</div>
@@ -7759,7 +7760,7 @@ main {
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>Ideal values are lossless, at the 85 psia design point and 36,000 rpm (impulse slide). Ideal blade efficiency is the ideal blade work over the jet's kinetic energy, 116 kJ/kg at 482 m/s: 102.1/116 = 88 % for two rows, 73.5/116 = 63 % for one.</p>
 <p>Stack length is the CAD from the inlet face to the outlet face: 116 mm designed, 90 mm as built.</p>
-<p>The 205 W CFD is a frozen-rotor model of the two-stage design. Losses in one stage differ (no stator or rotor-2 incidence loss, but more energy leaves in the exhaust), so we don't scale it. The official run is the measurement.</p>
+<p>The 205 W CFD is a frozen-rotor model of the two-stage design. Losses in one stage differ (no stator or rotor-2 incidence loss, but more energy leaves in the exhaust), so it can't simply be scaled. The CFD reports total power only, not torque by rotor, so the rotor-2 row is a velocity-triangle estimate: Jascha's mean-line gives rotor 2 14 % of the work (same blade as rotor 1), and our triangle at the design point with an incidence loss gives 26–28 %. Rotor 2 adds torque on the same shaft at the same rpm, so its torque is power. It adds little because rotor 1 has already taken most of the jet's energy and the same-part blade meets the flow at a poor angle. The official run is the measurement.</p>
 </div>
 </div>
 </div>
@@ -7978,7 +7979,7 @@ main {
 <h2 id="From-air-to-the-dyno:-speed,-power-and-gearing">From air to the dyno: speed, power and gearing<a class="anchor-link" href="#From-air-to-the-dyno:-speed,-power-and-gearing">¶</a></h2><ol class="steps row three">
 <li><b>Energy.</b> 10.5 g/s × 116 kJ/kg = <b>1.22 kW</b> ideal.</li>
 <li><b>Speed.</b> The Curtis sweet spot sets <b>36,000 rpm</b>. 3D CFD gives <b>205 W</b> there, 18 % efficient.</li>
-<li><b>Gearing.</b> 15 : 1 puts the dyno at <b>2,400 rpm and ~0.8 N·m</b>. 200T / 304T gears also fit. <span class="todo">Dyno motor model / Kv: fill in</span></li>
+<li><b>Gearing.</b> 15 : 1 puts the dyno at <b>2,400 rpm and ~0.8 N·m</b>. 200T / 304T gears also fit. Dyno: a <b>1 hp</b> (~746 W) motor, well above our output.</li>
 </ol>
 <div class="cols2 short">
 <img alt="Projected shaft power versus turbine speed" src="assets/figures/projected_power.png"/>

@@ -32,7 +32,6 @@ Jupyter slide deck for the Parallax Hackathon final: the Curtis air turbine.
 
 Each content slide ends with an orange `key` box: the one point to remember.
 
-Still to fill in: dyno motor model / Kv.
 
 ## Editing
 
