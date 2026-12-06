@@ -29,15 +29,14 @@ Jupyter slide deck for the Parallax Hackathon final: the Curtis air turbine.
 14. Carbon-fibre hoop wrap
 15. From air to the dyno: speed, power and gearing
 16. CFD: 3D flow animation (`assets/cfd_flow.html`, iframe), mid-span Mach map, key numbers (from the `feat/cfd-slide` branch)
-17. Results: predicted values shown, measured values **to fill in**
 
 Each content slide ends with an orange `key` box: the one point to remember.
 
-Still to fill in: dyno motor model / Kv (slide 8), measured results (slide 10).
+Still to fill in: dyno motor model / Kv.
 
 ## Editing
 
-Fill in the blank slides: replace the `<div class="placeholder">…</div>` in the CFD / Results cell with your content, for example
+Fill in the blank slides: replace the `<div class="placeholder">…</div>` in the CFD cell with your content, for example
 `<img src="assets/figures/cfd_mach.png">`. Put images in `assets/figures/`. Then run `./build.sh`.
 
 To present from Jupyter instead (RISE / JupyterLab slideshow), the notebook works as is. The exported `slides.html` is the reliable option: it has no internet dependency.
