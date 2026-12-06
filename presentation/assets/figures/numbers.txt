@@ -1,0 +1,11 @@
+isentropic work 116.1 kJ/kg, ideal jet 482 m/s, ideal power 1219 W
+design U 106 m/s -> mean diameter 56.2 mm
+  optimum U/c curtis  0.235 -> 38,442 rpm at the same diameter
+  optimum U/c single  0.470 -> 76,884 rpm at the same diameter
+  optimum U/c react   0.940 -> 153,768 rpm at the same diameter
+shaft power 487-731 W; runaway (ideal, unloaded) 76,884 rpm
+  200T · 12.5:1          dyno 2,880 rpm, torque 1.57-2.35 N m
+  240T · 15:1 (built)    dyno 2,400 rpm, torque 1.88-2.82 N m
+  304T · 19:1            dyno 1,895 rpm, torque 2.38-3.57 N m
+tip speed 127 m/s: PETG SF bare 1.85, wrapped 2.43 (+32 %)
+figures -> /Users/ctraweek/Documents/airmotor-out/Hackallax/presentation/assets/figures

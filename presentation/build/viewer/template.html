@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Curtis air turbine — exploded CAD</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: radial-gradient(ellipse at 50% 40%, #1b2638 0%, #0b1220 70%); font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; }
+  #stage, #stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  #labels { position: absolute; inset: 0; pointer-events: none; }
+  .label { position: absolute; transform: translate(-50%, -100%); color: #e9eef6; font-size: 13px; font-weight: 600;
+           letter-spacing: .02em; white-space: nowrap; text-shadow: 0 1px 4px #000c; transition: opacity .2s; padding-bottom: 6px; }
+  .label .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #ff9a3d; margin-right: 6px; vertical-align: middle; }
+  .label.below { transform: translate(-50%, 0); padding: 6px 0 0; }
+  #hud { position: absolute; left: 14px; bottom: 12px; display: flex; gap: 8px; align-items: center;
+         background: #0d1626cc; border: 1px solid #ffffff1f; border-radius: 10px; padding: 6px 10px; color: #c9d3e1; font-size: 12px; }
+  #hud button { background: #ffffff14; color: #e9eef6; border: 1px solid #ffffff26; border-radius: 6px; padding: 4px 9px; font-size: 12px; cursor: pointer; }
+  #hud button.on { background: #ff7a1a; border-color: #ff7a1a; color: #111; }
+  #hud input { width: 110px; accent-color: #ff7a1a; }
+  #legend { position: absolute; right: 14px; bottom: 12px; color: #9fb0c6; font-size: 11px; text-align: right; line-height: 1.5; }
+  #legend i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin: 0 4px 0 10px; vertical-align: -1px; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="labels"></div>
+<div id="hud">
+  <button id="play" title="Pause / play the animation">❚❚</button>
+  <label>Explode <input id="explode" type="range" min="0" max="1" step="0.001" value="0" title="Drag to explode; double-click to return to auto"></label>
+  <button id="section" title="Cut along the shaft axis">Section</button>
+  <button id="xray" title="See-through housings">X-ray</button>
+  <button id="dyno" title="Show the test-stand dyno motor and mount">Dyno</button>
+</div>
+<div id="legend">
+  <i style="background:#ff6a00"></i>PETG rotors<i style="background:#2a2d34;border:1px solid #666"></i>Carbon-fibre wrap<i style="background:#dfe4ec"></i>Printed stack<i style="background:#ffc23d"></i>Gear train<br>
+  drag to orbit · scroll to zoom
+</div>
+<script>window.__CAD_PARTS__ = /*PARTS*/; window.__CAD_BIN__ = "/*BIN*/";</script>
+<script>/*BUNDLE*/</script>
+</body>
+</html>
