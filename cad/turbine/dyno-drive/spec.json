@@ -1,0 +1,61 @@
+{
+ "ratio": 20.0,
+ "module": 1.0,
+ "teeth": [
+  12,
+  240
+ ],
+ "centre_distance_mm": 126.0,
+ "face_mm": 10.0,
+ "turbine_rpm_at_2400": 48000.0,
+ "helix_deg": 25.0,
+ "note": "wheel is STL only (OCC twist-extrude fails at 240T); socket-boss.step is its CAD reference",
+ "source": "Hackallax Challenge Specs (organizer Google Doc) + Spline Geometry.step",
+ "open": [
+  "Baldor mount face assumed same as small-motor mount (150 face, 4xM5 on 130 BC)",
+  "turbine housing to plate standoffs"
+ ],
+ "z_mount_face": 46.5,
+ "parts": {
+  "gear-pinion-12t": {
+   "valid": true,
+   "kind": "herringbone",
+   "size_mm": [
+    14.0,
+    14.0,
+    10.0
+   ],
+   "volume_cm3": 0.9
+  },
+  "dyno-flange-plate": {
+   "valid": true,
+   "kind": "",
+   "size_mm": [
+    150.0,
+    221.0,
+    8.0
+   ],
+   "volume_cm3": 146.5
+  },
+  "socket-boss": {
+   "valid": true,
+   "kind": "",
+   "size_mm": [
+    44.0,
+    44.0,
+    35.5
+   ],
+   "volume_cm3": 30.3
+  },
+  "gear-wheel-240t-socket": {
+   "valid": true,
+   "kind": "herringbone (mesh sweep, STL only)",
+   "size_mm": [
+    242.0,
+    242.0,
+    45.0
+   ],
+   "volume_cm3": 402.5
+  }
+ }
+}

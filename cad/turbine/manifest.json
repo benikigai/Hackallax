@@ -1,0 +1,244 @@
+{
+ "design_point": {
+  "rows": 2,
+  "rpm": 45000.0,
+  "nozzles": 4,
+  "throat_d_mm": 2.1,
+  "mdot_g_s": 13.44,
+  "plenum_psig": 55.4,
+  "u_mean_m_s": 75.4,
+  "peak_W": 613.2,
+  "E30_J": 18148
+ },
+ "blade_angles_deg": {
+  "rotor1": 24.3,
+  "rotor2": 54.3,
+  "stator_in": 32.8,
+  "stator_out": 25.0
+ },
+ "shaft_d_mm": 6.0,
+ "bearing": [
+  "626",
+  19.0,
+  6.0
+ ],
+ "blade_beta_deg": 24.3,
+ "parts": {
+  "inlet-cap": {
+   "kind": "",
+   "material": "PLA",
+   "valid": true,
+   "volume_cm3": 57.42,
+   "size_mm": [
+    76.0,
+    76.0,
+    31.0
+   ],
+   "watertight": true
+  },
+  "nozzle-plate": {
+   "kind": "",
+   "material": "PLA",
+   "valid": true,
+   "volume_cm3": 27.35,
+   "size_mm": [
+    76.0,
+    76.0,
+    12.0
+   ],
+   "watertight": true
+  },
+  "rotor-1": {
+   "kind": "",
+   "material": "PLA + CF overwrap",
+   "valid": true,
+   "volume_cm3": 5.26,
+   "size_mm": [
+    40.0,
+    40.0,
+    7.0
+   ],
+   "watertight": true
+  },
+  "rotor-ring-1": {
+   "kind": "",
+   "material": "PLA",
+   "valid": true,
+   "volume_cm3": 20.2,
+   "size_mm": [
+    76.0,
+    76.0,
+    7.0
+   ],
+   "watertight": true
+  },
+  "stator-redirect": {
+   "kind": "",
+   "material": "PLA",
+   "valid": true,
+   "volume_cm3": 28.01,
+   "size_mm": [
+    76.0,
+    76.0,
+    7.0
+   ],
+   "watertight": true
+  },
+  "rotor-2": {
+   "kind": "",
+   "material": "PLA + CF overwrap",
+   "valid": true,
+   "volume_cm3": 5.17,
+   "size_mm": [
+    40.0,
+    40.0,
+    7.0
+   ],
+   "watertight": true
+  },
+  "rotor-ring-2": {
+   "kind": "",
+   "material": "PLA",
+   "valid": true,
+   "volume_cm3": 20.2,
+   "size_mm": [
+    76.0,
+    76.0,
+    7.0
+   ],
+   "watertight": true
+  },
+  "rotor-spacer": {
+   "kind": "",
+   "material": "PLA (or brass tube 9.5 OD)",
+   "valid": true,
+   "volume_cm3": 0.28,
+   "size_mm": [
+    9.5,
+    9.5,
+    7.0
+   ],
+   "watertight": true
+  },
+  "exhaust-outlet-vanes-2stage": {
+   "kind": "",
+   "material": "PLA",
+   "valid": true,
+   "volume_cm3": 26.96,
+   "size_mm": [
+    76.0,
+    76.0,
+    8.0
+   ],
+   "watertight": true
+  },
+  "exhaust-outlet-vanes-1stage": {
+   "kind": "",
+   "material": "PLA",
+   "valid": true,
+   "volume_cm3": 26.96,
+   "size_mm": [
+    76.0,
+    76.0,
+    8.0
+   ],
+   "watertight": true
+  },
+  "shaft-6mm-2stage": {
+   "kind": "",
+   "material": "6 mm steel rod, cut 60 mm",
+   "valid": true,
+   "volume_cm3": 1.7,
+   "size_mm": [
+    6.0,
+    6.0,
+    60.0
+   ]
+  },
+  "test-rotor-6mm": {
+   "kind": "",
+   "material": "PLA (CF wrap trial)",
+   "valid": true,
+   "volume_cm3": 5.26,
+   "size_mm": [
+    40.0,
+    40.0,
+    7.0
+   ],
+   "watertight": true
+  },
+  "test-rotor-8mm": {
+   "kind": "",
+   "material": "PLA (CF wrap trial)",
+   "valid": true,
+   "volume_cm3": 5.11,
+   "size_mm": [
+    40.0,
+    40.0,
+    7.0
+   ],
+   "watertight": true
+  },
+  "spin-fixture-6mm": {
+   "kind": "",
+   "material": "PLA/PETG",
+   "valid": true,
+   "volume_cm3": 113.11,
+   "size_mm": [
+    150.0,
+    70.0,
+    60.0
+   ],
+   "watertight": true
+  },
+  "spin-fixture-8mm": {
+   "kind": "",
+   "material": "PLA/PETG",
+   "valid": true,
+   "volume_cm3": 116.44,
+   "size_mm": [
+    150.0,
+    70.0,
+    60.0
+   ],
+   "watertight": true
+  },
+  "gear-pinion-12t": {
+   "kind": "herringbone",
+   "material": "PETG/PLA, 2 off",
+   "valid": true,
+   "volume_cm3": 0.71,
+   "size_mm": [
+    14.0,
+    14.0,
+    8.0
+   ],
+   "watertight": true
+  },
+  "gear-wheel-60t": {
+   "kind": "herringbone",
+   "material": "PLA, stage 1 (5:1)",
+   "valid": true,
+   "volume_cm3": 18.72,
+   "size_mm": [
+    62.0,
+    62.0,
+    8.0
+   ],
+   "watertight": true
+  },
+  "gear-wheel-54t": {
+   "kind": "herringbone",
+   "material": "PLA, stage 2 (4.5:1)",
+   "valid": true,
+   "volume_cm3": 15.12,
+   "size_mm": [
+    56.0,
+    56.0,
+    8.0
+   ],
+   "watertight": true
+  }
+ },
+ "clashes_2stage_mm3": []
+}
